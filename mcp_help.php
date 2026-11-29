@@ -6,13 +6,16 @@
  */
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
+require_once __DIR__ . '/lang.php';
+// 英文/俄文正文片段（含全部工具条目）；没有译文时使用页面内置中文内容
+$npLangFile = np_lang_content('mcp_help');
 ?>
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="<?php echo np_html_lang(); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NP Manager MCP 使用帮助</title>
+    <title><?php echo np_t('NP Manager MCP 使用帮助', 'NP Manager MCP Help', 'Руководство по MCP в NP Manager'); ?></title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -388,9 +391,11 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
             }
         }
     </style>
+    <?php require __DIR__ . '/theme.php'; ?>
 </head>
 <body>
     <div class="container">
+<?php if ($npLangFile !== null) { include $npLangFile; } else { ?>
 
         <!-- ========== Header ========== -->
         <div class="header">
@@ -554,7 +559,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_open</div>
-                    <div class="tool-desc">打开 APK 建立工作区，先准备类列表再后台预热搜索；可查看排队原因，切换 APK 会保留旧工作区和未保存的编辑。</div>
+                    <div class="tool-desc">打开 APK 建立工作区，先准备类列表再后台预热搜索；可查看排队原因，切换 APK 会保留旧工作区和未保存的编辑。XML 解码缓存状态如实分三档：没扫过、扫了一部分、已扫完——扫完也会点名解码失败的条目并给名单，纯文本 XML 按文本参与搜索，绝不把没覆盖到说成 100% 覆盖。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -595,7 +600,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_get_apk_info</div>
-                    <div class="tool-desc">看一个 APK 的基本档案：包名、版本、大小、权限、组件。拿到 APK 先摸底就用它。</div>
+                    <div class="tool-desc">看一个 APK 的基本档案：包名、版本、大小、权限、组件。拿到 APK 先摸底就用它。.apks/.xapk/.apkm 读包内主 APK。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -613,7 +618,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_search</div>
-                    <div class="tool-desc">搜索 APK 里的代码、资源和 SO 符号；大包首次预热与索引错峰，内存不足时提供失败阶段和重试建议。smali 正则支持 ^/$ 行首行尾锚定。</div>
+                    <div class="tool-desc">搜索 APK 里的代码、资源和 SO 符号；大包首次预热与索引错峰，内存不足时提供失败阶段和重试建议。smali 正则支持 ^/$ 行首行尾锚定。搜 XML 布局冷态有扫描预算：超时返回 partial 和覆盖率，0 命中会明说“覆盖不完整”，按提示原样重跑即可续扫收敛；传“不限预算”一次拿全量，冷态大包自动转后台任务（返回任务号、耗时估算区间和实时解码进度），不会卡到客户端超时。查看单个布局文件不用等预热——按需只解那一个条目，毫秒级返回。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -655,7 +660,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_signature</div>
-                    <div class="tool-desc">看应用是谁签的名、用的什么证书、有没有被二次打包。</div>
+                    <div class="tool-desc">看应用是谁签的名、用的什么证书、有没有被二次打包。.apks/.xapk/.apkm 同样读取包内主 APK。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -667,9 +672,14 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_diff</div>
-                    <div class="tool-desc">对比两个 APK 差在哪：类、方法、文件逐项列差异，改完前后对比用它。注意结果按新增/删除/修改分类展示，看修改要按提示切换类别；大包比 dex 可以传 dexEntries 只比变更的 dex（构建响应里直接给名单），全量太慢时开后台模式跑完再取结果。</div>
+                    <div class="tool-desc">对比两个 APK 差在哪：类、方法、文件逐项列差异，改完前后对比用它。注意结果按新增/删除/修改分类展示，看修改要按提示切换类别；大包比 dex 可以传 dexEntries 只比变更的 dex（构建响应里直接给名单），全量太慢时开后台模式跑完再取结果。diffType=so 只读对比原生库：两侧可以是独立 ELF 或压缩包内精确条目（entryA/entryB 区分大小写、不自动挑第一个 SO），分别给出文件字节、结构、函数三个独立结论与分域覆盖；函数只比较符号确认且 size 完整映射到可执行字节的范围，零 size/重名/未知范围一律标"待核实"，不会假装相同。压缩包+独立文件混比也支持。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_so_diff_read</div>
+                    <div class="tool-desc">读取 np_apk_diff diffType=so 得到的 comparisonId：可按域/分类/搜索词翻页，按 itemId 看元信息、十六进制字节或函数汇编（有界窗口），用完 close 释放。结果绑定当前 MCP 会话，15 分钟无访问或 2 小时后失效；翻页走同一份快照，不重跑分析。跨架构时结构/依赖/符号/字节仍可读，函数域明确标"不可比"。</div>
+                    <span class="tool-tag">只读</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_xref_resource</div>
@@ -707,7 +717,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_package_name</div>
-                    <div class="tool-desc">改应用的包名（身份标识）。测试时要同时装多个版本时用。旧包名在 Manifest 里的逐处残留（文件、行号、属性）会一并列出，不用再手动全文搜。</div>
+                    <div class="tool-desc">改应用的包名（身份标识）。测试时要同时装多个版本时用。旧包名在 Manifest 里的逐处残留（文件、行号、属性）会一并列出，不用再手动全文搜。想直接来一个与原包名无关的随机包名时，把“随机包名”开关打开即可（生成的包名同样合法，Android 5 以上可用）。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -901,13 +911,13 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sign_apk</div>
-                    <div class="tool-desc">给 APK 签名，装手机必须有签名；构建完想换签名时用。</div>
+                    <div class="tool-desc">给 APK 签名，装手机必须有签名；构建完想换签名时用。.apks/.xapk/.apkm 会统一重签内部 APK 后再打包。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_install</div>
-                    <div class="tool-desc">安装或重装 APK，系统确认框需要人工处理；结果保留安装前后状态及任务关联，无法确认时明确说明。</div>
+                    <div class="tool-desc">安装或重装 APK，系统确认框需要人工处理；结果保留安装前后状态及任务关联，无法确认时明确说明。可以直接装 .apks/.xapk/.apkm 分包。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -916,6 +926,24 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                     <div class="tool-desc">启动已安装应用并核对前台；若启动输出明确提示系统限制，会附上依据和排查建议。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_device_display_open</div>
+                    <div class="tool-desc">在后台虚拟屏打开应用，主屏继续给你用。需要 Root 或 Shizuku，以及 Android 11 或更高。Shizuku 为 root 时另起宿主，不改它的 uid。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-11-18</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_device_display_close</div>
+                    <div class="tool-desc">关闭虚拟副屏，并把被挪走的应用送回主屏。送不回去时保持副屏不关，避免丢掉正在用的任务。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-11-18</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_device_display_action</div>
+                    <div class="tool-desc">在已打开的虚拟副屏上点击、滑动、按键或输入。失败不会落到主屏。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-11-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_screenshot</div>
@@ -1120,6 +1148,24 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
+                    <div class="tool-name">np_download_add</div>
+                    <div class="tool-desc">把 HTTP、HLS、DASH 链接加入下载队列，可批量，并自动带上来源页和请求头；HLS 可限制画质上限，任务在后台下载，完成情况用列表查看。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-11-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_download_list</div>
+                    <div class="tool-desc">查看下载队列和已完成任务：进度、字节进度、速度、状态、分类、合并情况一目了然，只读不改。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-11-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_download_control</div>
+                    <div class="tool-desc">控制某个下载任务：暂停、继续、重试、置顶、删除，或按 SHA-256 校验文件；删除文件必须明确确认，不会误删。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-11-29</span>
+                </div>
+                <div class="tool-item">
                     <div class="tool-name">np_write_file</div>
                     <div class="tool-desc">把文字保存成手机文件，不指定编码默认按 UTF-8（老编码文件仍要求写明编码）；覆盖已有文件需要显式确认，系统保护目录写不进去。</div>
                     <span class="tool-tag destructive">写入</span>
@@ -1182,9 +1228,10 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
                 </div>
             </div>
         </div>
+<?php } ?>
         <div class="footer">
-            NP Manager &mdash; MCP 服务 v1.1<br>
-            <span style="font-size:13px;color:#9ca3af;">最后更新：2026-10-07</span>
+            NP Manager &mdash; <?php echo np_t('MCP 服务 v1.1', 'MCP Service v1.1', 'Служба MCP v1.1'); ?><br>
+            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-10-07', 'Last updated: 2026-10-07', 'Последнее обновление: 2026-10-07'); ?></span>
         </div>
 
     </div>
@@ -1194,7 +1241,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
             var badge = document.getElementById("tool-count-badge");
             if (!badge) return;
             var count = document.querySelectorAll(".tool-name").length;
-            badge.textContent = count + " 个可用工具";
+            badge.textContent = (<?php echo json_encode(np_t('%d 个可用工具', '%d tools available', '%d инструментов доступно')); ?>).replace("%d", count);
         })();
 
         // 分组手风琴 + 锚点导航：默认展开第一组，点标题切换，点导航跳组
