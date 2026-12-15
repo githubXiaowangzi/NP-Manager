@@ -533,6 +533,15 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
             </div>
 
+            <h3>访问令牌认证（可选）</h3>
+            <p>在 <span class="code">工具 → APK MCP</span> 的 <span class="code">设置</span> 中打开 <span class="code">访问令牌认证</span>，创建一个或多个命名令牌并启用。启用后，客户端每次请求都要携带令牌：</p>
+            <ul>
+                <li>支持 Bearer Token 输入框的客户端：直接粘贴令牌（以 <span class="code">npmcp_</span> 开头）。</li>
+                <li>手动配置请求头的客户端：<span class="code">Authorization: Bearer &lt;令牌&gt;</span>。</li>
+                <li><span class="code">/mcp/health</span> 健康检查在启用认证后也需要同样的请求头。</li>
+            </ul>
+            <div class="highlight">令牌只用于识别客户端，不会加密通信，请只在可信局域网中使用。创建后仍可在令牌列表中点击查看详情、复制或重命名；撤销令牌后，使用该令牌的客户端会立即失去访问权限。</div>
+
             <div class="divider">· · ·</div>
 
             <h3>小提示</h3>
@@ -550,7 +559,7 @@ $npLangFile = np_lang_content('mcp_help');
         <!-- ========== Part 2: 工具介绍 ========== -->
         <div class="card">
             <h2>可用工具一览</h2>
-            <p style="margin-bottom:16px;">NP Manager MCP 服务提供了以下工具，AI 助手可以在对话中直接调用：</p>
+            <p style="margin-bottom:16px;">默认启用所有工具。可在 MCP 设置 → 工具分组中点「仅基础」，再按需开启其他分组。找不到 Python 工具时，开启「Shell 与 Python」并刷新客户端工具列表。分组更改立即生效，调用已关闭的工具会返回 TOOL_DISABLED。</p>
 
             <div class="tool-grid">
                 <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">打开应用</a><a href="#grp-2" data-target="grp-2">查看分析</a><a href="#grp-3" data-target="grp-3">内容编辑</a><a href="#grp-4" data-target="grp-4">Dex 操作</a><a href="#grp-5" data-target="grp-5">SO 库</a><a href="#grp-6" data-target="grp-6">构建装机</a><a href="#grp-7" data-target="grp-7">会话管理</a><a href="#grp-8" data-target="grp-8">文件通用</a><a href="#grp-9" data-target="grp-9">辅助</a></nav>
@@ -816,43 +825,43 @@ $npLangFile = np_lang_content('mcp_help');
                     <div class="tool-group-body">
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_inspect</div>
-                    <div class="tool-desc">分析 SO 原生库的整体结构：架构、节数、依赖哪些库。</div>
+                    <div class="tool-desc">查看 SO 架构和符号概况，识别 Flutter 快照并统计可分析的 Dart 数据。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_read_items</div>
-                    <div class="tool-desc">列出 SO 库里的函数、符号、依赖等明细。</div>
+                    <div class="tool-desc">分页查看 SO 结构、符号及 Dart 类、方法、字段、对象池、字符串引用和调用点。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_map_address</div>
-                    <div class="tool-desc">把一个或多个 SO 地址和文件位置互相换算。</div>
+                    <div class="tool-desc">在 SO 文件偏移和虚拟地址之间换算，查看所在的 ELF 或 Dart 函数。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_disassemble</div>
-                    <div class="tool-desc">把 SO 里的机器码翻译成汇编指令，可按地址或符号名定位；地址错位或指令模式冲突时会明确提示。</div>
+                    <div class="tool-desc">按地址或函数名查看汇编，支持 Dart 别名和对象池字符串标注。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_xref</div>
-                    <div class="tool-desc">查 SO 里谁引用了某个精确字节地址或符号，既可查代码也可查数据；不同架构的指令模式不能混用。</div>
+                    <div class="tool-desc">查找 SO 地址或函数的直接引用，支持按 Dart 方法名或别名定位。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_function_cfg</div>
-                    <div class="tool-desc">查看 SO 函数的执行流程，识别返回、分支和间接调用；可按正确对齐的地址或函数符号定位。</div>
+                    <div class="tool-desc">查看函数基本块和跳转关系，支持按 Dart 方法名和别名查看控制流。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_pseudocode</div>
-                    <div class="tool-desc">把 native 函数翻译成人能读的伪代码，方便看懂逻辑；只能看不能改，改动用补丁工具。个别复杂写法可能渲染失真，存疑时用反汇编交叉核对。</div>
+                    <div class="tool-desc">将单个 SO 函数显示为伪代码，支持 Dart 函数和字符串标注。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-10-06</span>
                 </div>
@@ -864,7 +873,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_native_patch_string</div>
-                    <div class="tool-desc">修改 SO 中的字符串，保留原始地址并核对完整字节范围。短值以空字符补齐，可能覆盖换行时会提醒。</div>
+                    <div class="tool-desc">在编辑会话中修改 SO 字符串。Dart 常量要求等长，修改后需验证共享引用。</div>
                     <span class="tool-tag">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -953,7 +962,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_device_status</div>
-                    <div class="tool-desc">一键查看 Root、Shizuku 等后端是否可用、有哪些能力；设备情况不明时先调它。</div>
+                    <div class="tool-desc">查看 Root、Shizuku 等后端是否可用，以及最近一次网页调试连接的状态。连接成功后仍须逐项确认命令是否可用。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-10-03</span>
                 </div>
@@ -1148,6 +1157,121 @@ $npLangFile = np_lang_content('mcp_help');
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
+                    <div class="tool-name">np_storage_analyze</div>
+                    <div class="tool-desc">查看目录占用、最大文件和空文件夹。可开启回收站统计并查看这部分耗时。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-12-11</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_file_transfer_create</div>
+                    <div class="tool-desc">创建文件上传或下载票据，支持续传和校验。下载前可查询文件大小。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-12-11</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_file_transfer_status</div>
+                    <div class="tool-desc">查看上传续传位置，或查询下载最近一次请求的字节数。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-12-11</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_dir_diff</div>
+                    <div class="tool-desc">对比两个目录的增删、大小及文件内容。选择仅比较大小时，结果会注明。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-12-11</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_batch_task</div>
+                    <div class="tool-desc">批量改名、移动、复制、删除或修改时间。先预览并检查冲突，再确认执行。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-12-11</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_session</div>
+                    <div class="tool-desc">打开网页或连接当前标签，可选择模拟设备。默认需手机确认，完全访问允许所有已连接客户端免确认操作已登录网站。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>令牌认证跟随 MCP 全局开关。用 start 指定网址启动浏览器，或用 attach 连接当前网页。start 可带 emulation：devicePreset（desktop-1920x1080、iphone-15 等）、viewport{width,height}、deviceScaleFactor、mobile、uaPreset（mobile/desktop/tablet/custom）、userAgent、language、timezone、colorScheme。传入后按模拟视口渲染并回读真实生效的 cssViewport、screen、dpr、ua、mobile，start 无论是否模拟都会返回 environment。视口与 UA 不依赖额外通道；模拟视口按 CSS 尺寸 1:1 铺设，不再受手机面板物理宽限制（1920×1080 等桌面分辨率可直接打开，超屏部分缩放显示）；start 的 requested 只回显本次显式参数。显式 deviceScaleFactor、language、timezone、colorScheme 需要 WebView 调试通道（CDP），无法生效时返回 EMULATION_UNSUPPORTED 并带上真正生效的 active，不再静默只给警告。devicePreset 自带的缩放只是建议值（environment.presetScaleAdvisory 标注），要强制 DPR 请显式传 deviceScaleFactor。environment 中 screenEmulated 表示 screen 是否随模拟变化，mode 为 native/density/density+cdp/cdp。若系统限制后台启动，请点通知，在手机确认后开始。默认只授权当前标签页和同源网站，点停止、切换标签、离开浏览器或闲置五分钟后结束，之后调用返回 SESSION_EXPIRED。 出现 BROWSER_FOREGROUND_REQUIRED 时切回 NP 后重试即可。未授权或跨站时返回 BROWSER_DENIED，忙碌时返回 BROWSER_BUSY。遇到 BROWSER_STALE_REF 请刷新快照，BROWSER_TIMEOUT 或 BROWSER_FAILED 后先检查结果再重试。 start 与 emulate 共用同一采样策略：最多等 6 秒（模拟）或 3 秒（原生），不死等进度 100，等文档高度稳定后返回，超时按当前状态返回并标 environment.sampledEarly；innerWidth 与文档宽都在请求值 ±1 内时 cssViewport 按请求值回显（1366 不会读成 1365）。 视口宽高超出 200~10000 或 DPR 超出 0.5~5 返回 VIEWPORT_OUT_OF_RANGE；UA 非法返回 UA_REJECTED；设备无法承载该分辨率时返回 EMULATION_UNSUPPORTED 并保留原值。 可在 MCP 设置或授权弹窗勾选“允许完全访问内置浏览器”（默认关闭）。开启后能连接 MCP 的客户端都可跨网站读写已登录页面，不再弹窗。授权超时返回 BROWSER_APPROVAL_TIMEOUT。 attach 重新校验授权并返回 environment。documentWidth 保留实测值，与 cssViewport.width 相差 1px 时无需告警。 closeAll 关闭本次 MCP 会话与用户脚本打开的标签并返回 closedTabs，不影响用户手动打开的标签；release 只释放授权、不关标签。 attach 继承当前页面的模拟状态，恢复原生请调用 np_browser_emulate 并传 reset=true。closeAll 返回 closedTabs 和 skippedUserTabs，后者统计保留的非脚本标签，不披露网址。retrySameArguments=false 表示不要自动重放。BROWSER_DENIED 请确认授权，BROWSER_NOT_READY 先查看 status，仍绑定则 wait，否则 start。空闲五分钟后 SESSION_EXPIRED 需重新 start。VIEWPORT_OUT_OF_RANGE 或 UA_REJECTED 需改参数，EMULATION_UNSUPPORTED 请核对 active 和 cdpFailureReason，去掉不支持的字段。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_tabs</div>
+                    <div class="tool-desc">查看已授权标签的网站、加载进度、可视区域和屏幕尺寸。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_emulate</div>
+                    <div class="tool-desc">在当前标签模拟不同设备、语言、时区和配色，查看实际效果，或恢复原有显示。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>不重开标签即可切换渲染环境。参数与 session.start 的 emulation 相同，可直接平铺传入：viewport{width,height}、deviceScaleFactor、mobile、uaPreset（mobile/desktop/tablet/custom）、userAgent、language、timezone、colorScheme、devicePreset。返回 requested、实际生效的 environment 与 warnings；宽度被页面 viewport meta 改写会写进 warnings，requested 只含本次显式字段。显式 deviceScaleFactor、language、timezone、colorScheme 依赖 WebView 调试通道（CDP），无法生效时返回 EMULATION_UNSUPPORTED 并带 active（真正生效值）；devicePreset 的缩放是建议值，由 environment.presetScaleAdvisory 标注，不强制。warnings 只在本次响应返回一次，不会粘到后续调用。宽高超出 200~10000、DPR 超出 0.5~5 返回 VIEWPORT_OUT_OF_RANGE，不做静默钳制；UA 非法返回 UA_REJECTED。 指定 language 时首个请求发送 Accept-Language，回读 navigator.language。timezoneApplied 表示时区是否匹配，screenEmulated 以实际屏幕尺寸为准。renderingScale 和 panelClamped 描述预览缩放。文档宽超过目标与实测视口宽度中的较小值 1px 以上时，overflowX 为 true。新增 mobile-320x568、mobile-390x844、mobile-430x932、tablet-1024x768、desktop-1440x900 和 desktop-1536x864。 CDP 模拟会重新应用目标视口，宽元素可在窄视口内横向溢出。请以 cssViewport 核对实际尺寸，结合 documentWidth 与 overflowX 判断溢出。environment.dpr 四舍五入至小数点后四位。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_sweep</div>
+                    <div class="tool-desc">检查网页在不同屏幕尺寸下是否横向溢出，可查看各尺寸的预览图。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>先授权当前标签并等待加载完成。默认扫描 8 组断点，从 320×568 到 1920×1080。可传 viewports 数组指定 1~8 组 {width,height}，每边为 200~4096 的整数，每组不超过 840 万像素。uaPreset 支持 mobile、desktop、tablet 和默认的 auto（宽度小于 768 时使用 mobile，其余用 desktop）。临时视图按顺序重新加载同一网址，共享站点存储，保留原标签和模拟设置。只扫描可安全重复加载的页面。跨源跳转会中止扫描，失败时 failedIndex 从 0 开始。总时限 30 秒，慢站可减少断点数。results 按输入顺序返回实测视口、文档尺寸和 overflowX。issues 标记横向溢出、采样过早及视口偏差。默认不附图，screenshots=true 会按顺序附加最长边 640 像素的 JPEG 预览，imageIndex 从第 0 张图算起。图片可能包含个人信息。</details>
+                    <span class="tool-birth">2026-12-14</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_navigate</div>
+                    <div class="tool-desc">打开网址、刷新、停止加载或关闭当前标签。跨网站跳转需要开启完全访问。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>请串行调用。跨源 open 需要完全访问权限，跳转结束后先 wait ready，再调用 emulate。若授权已失效，请查 session status，确认目标标签可见后再 attach 并重新授权。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_snapshot</div>
+                    <div class="tool-desc">读取可见文字、控件编号和页面显示设置，也可包含屏幕外的内容。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_action</div>
+                    <div class="tool-desc">点击控件或关联标签、填写、选择或滚动。标签被短暂遮挡时，点击前会再检查一次，不会重复点击。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>点击控件或关联标签、填写、按值或唯一显示文本选择、滚动。不可操作返回 BROWSER_NOT_ACTIONABLE，选项不匹配返回 BROWSER_INVALID_OPTION。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_wait</div>
+                    <div class="tool-desc">等待当前文档加载完成或指定文字出现、消失。动态网页建议等待目标文字，区分大小写。</div>
+                    <span class="tool-tag">只读</span>
+                    <details><summary>使用说明与错误提示</summary>ready 等待浏览器进度达到 100% 且当前文档加载完成。动态内容请等待指定文字出现或消失，区分大小写。快照和正文遇到空结果会短暂重试，加载超时返回 BROWSER_NOT_READY。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_screenshot</div>
+                    <div class="tool-desc">截取整页或选定区域，可调整图片尺寸、格式和质量。截图可能含有个人信息。</div>
+                    <span class="tool-tag">只读</span>
+                    <details><summary>使用说明与错误提示</summary>原生会话无参截图沿用最长边 1280 像素的兼容缩放，标记 legacyScale。模拟会话默认按设备像素截图。显式传 scale=pixel 可跳过兼容缩放，scale=css 按 CSS 像素输出。fullPage 截取整页高度，region 按 CSS 像素裁切 {x,y,width,height}。format 支持 png 和 jpeg，quality 取 1~100。可用整数 maxSide（1~8192，默认 4096）和 maxPixels（1~8400000，默认 8400000）设置单张图片的最长边和总像素上限。整页长图可传 maxSide=8192 保留更高倍率，页面布局上限仍为 4096。触及限制需要缩小时会下调 scaleFactor，并返回 pixel-clamped 警告。返回的 pixel 为取整后的实际尺寸，每边至少 1 像素，另含 css、dpr、scaleFactor、fullPage、format 和 capturedAt。整页和离屏区域依赖 WebView 调试通道（CDP），不可用时返回 EMULATION_UNSUPPORTED。视口内区域可回退到本地位图裁切。CDP 对高 DPR、整页和离屏截图按输出像素分片，最多 32 片。动态内容可能在片间变化。超限时请缩小区域。</details>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_inspect</div>
+                    <div class="tool-desc">查看控件的位置、尺寸、字体和颜色，以及页面当前的显示设置。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_console</div>
+                    <div class="tool-desc">查看授权后最近的控制台警告和错误，注意日志可能含隐私。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_network</div>
+                    <div class="tool-desc">查看近期网页资源的路径、耗时和可用的状态码。部分请求可能未被记录。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_extract</div>
+                    <div class="tool-desc">读取网页正文，最多 8000 个字符。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
                     <div class="tool-name">np_download_add</div>
                     <div class="tool-desc">把 HTTP、HLS、DASH 链接加入下载队列，可批量，并自动带上来源页和请求头；HLS 可限制画质上限，任务在后台下载，完成情况用列表查看。</div>
                     <span class="tool-tag destructive">写入</span>
@@ -1185,9 +1309,14 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">执行 shell 命令，返回结构化的标准输出、错误输出和退出码；可先 dryRun 预览风险分类，高风险操作仍需明确确认。</div>
+                    <div class="tool-desc">用设备命令行运行 Shell 命令并查看输出。运行内置 Python 请用 np_python_run。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_python_run</div>
+                    <div class="tool-desc">经你确认后，用终端内置的 Python 运行代码或脚本并返回输出。32 位版使用 Python 3.11，64 位版使用 3.13。</div>
+                    <span class="tool-tag destructive">写入</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
@@ -1231,7 +1360,7 @@ $npLangFile = np_lang_content('mcp_help');
 <?php } ?>
         <div class="footer">
             NP Manager &mdash; <?php echo np_t('MCP 服务 v1.1', 'MCP Service v1.1', 'Служба MCP v1.1'); ?><br>
-            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-10-07', 'Last updated: 2026-10-07', 'Последнее обновление: 2026-10-07'); ?></span>
+            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-12-15', 'Last updated: 2026-12-15', 'Последнее обновление: 2026-12-15'); ?></span>
         </div>
 
     </div>
