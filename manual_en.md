@@ -1,0 +1,932 @@
+# NP Manager User Manual
+
+- Version v3.2.21
+- Updated on 2026-12-16
+- Android 5.0 or later
+
+This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature check removal are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
+
+## Ask an AI assistant about this manual
+
+Download this file and attach it to a chat with an AI assistant that can read files, such as Doubao, DeepSeek or ChatGPT. Ask a question in your own words.
+
+- “Can I give a folder a nickname in NP Manager? How?”
+- “How do I transfer files from my phone to my computer?”
+- “Why won’t my edited APK install?”
+
+The assistant can use the manual to find menus and steps. For details beyond this guide, check the app itself.
+
+Try this prompt.
+
+> Read the attached NP Manager User Manual and use only the manual to answer my question. Where do I go and what steps should I follow to …?
+
+## 1. Quick start
+
+### 1.1 Main screen
+
+NP Manager opens with two file panes side by side.
+
+- Tap either file list to make that pane active.
+- Use the top toolbar to change paths, search, sort, select all, show hidden files, filter, add bookmarks, go home or open Settings. The Tasks menu appears while jobs are running.
+- Tap the top-left menu button to open the sidebar with Local, Network, Bookmarks, Tools and Global sections.
+- Selecting files brings up the action bar at the bottom.
+
+### 1.2 File access methods
+
+Choose the access method in Settings.
+
+- Normal mode uses standard Android permissions for shared storage.
+- Root. Open Settings → Request root access and grant permission to access system directories and other apps’ data.
+- Shizuku. Enable Settings → Use Shizuku to access files on a device with Shizuku installed and running. Root is optional.
+- SAF. For restricted folders such as Android/data and Android/obb, follow the prompts to grant access in the system file picker.
+
+Accessible folders vary by Android version, vendor firmware and permissions.
+
+### 1.3 Opening files
+
+Tap a file to open the built-in viewer or editor for its type. Tapping an APK first opens the app information window.
+
+Long-press a file or folder for Copy, Move, Rename, Delete, Compress, Properties, Share, Tools and other actions.
+
+### 1.4 Selecting multiple files
+
+- Swipe across a row to select or deselect it. Swipe across one row and then another to select the whole range.
+- With a selection active, tap other rows to toggle them.
+- Select all in the top menu selects the entire list.
+- Use the bottom bar to copy, move or delete the selection.
+
+## 2. File management
+
+### 2.1 Browsing folders
+
+- Tap a folder to enter it. Tap the path at the top or press Back to go up one level.
+- Choose Set as home in the top menu to start here next time.
+- Keep frequently used folders in Bookmarks in the sidebar. Long-press a bookmark to rename or remove it.
+
+### 2.2 Copying and moving
+
+1. Select files or folders in one pane.
+2. Long-press the selection and choose Copy or Move.
+3. The destination is the folder open in the opposite pane. The arrow on the button points toward it.
+4. Between local and network locations, the same actions may be labeled Download, Upload or Transfer.
+
+- You can usually copy or extract archive entries. Moving them directly is generally unavailable.
+- Android restricts writes to Android/data and Android/obb. Grant access first or use Root or Shizuku if needed.
+
+### 2.3 Renaming one or more files
+
+- Long-press a file and choose Rename.
+- With several files selected, the same command opens batch rename.
+- If renaming fails, check for invalid characters, duplicate names in the folder and missing write access.
+
+### 2.4 Deleting files and using the Recycle Bin
+
+- Long-press a file and tap Delete. If the Recycle Bin is enabled, choose Move to Recycle Bin in the confirmation dialog.
+- Open Sidebar → Tools → Recycle Bin. In Settings you can also display it in the two-pane file list.
+- Select a file in the bin and tap Restore to return it to its original path.
+- Browse by deletion time, clear selected items or empty the bin.
+- Under Settings → Recycle Bin, enable the bin, set it as the default, configure deletion warnings, set how many days to keep files and choose a display mode.
+
+When the bin is off, the deletion dialog no longer offers Move to Recycle Bin. If restoring fails, check for a name conflict or missing write access at the original location.
+
+### 2.5 Creating and extracting archives
+
+**Create an archive**
+
+1. Long-press a file or folder and tap Compress.
+2. In Create archive, set the name, format, compression level, password and volume size as needed.
+3. To encrypt file names, choose 7z and enter a password.
+4. Optionally delete the originals after compression or save the archive to the other pane’s folder.
+
+**Extract or browse**
+
+- Long-press the archive, choose Extract to… and select a destination.
+- Choose Browse archive from the same menu to explore it like a folder.
+- Images have thumbnails. Very large or undecodable images show a file type icon instead.
+- Keep all volumes of a split archive together. If a ZIP or APK lacks a central directory or end record, try Repair archive on a copy. Check each recovered entry. Damaged data may be lost.
+- Sorting by size uses the total size of the files in each folder.
+- Supported formats include ZIP, 7Z, TAR variants, GZ, BZ2, XZ, ZSTD and RAR. Available operations depend on the format and condition of the archive.
+- Saving changes inside an archive or APK also updates the container’s modification time.
+
+### 2.6 Search
+
+Open Search in the top menu. Search the current folder alone or include subfolders.
+
+- Search names by one or more keywords. Require all keywords or accept any match.
+- Search for text inside files.
+- Use regular expressions, set size limits or exclude folders.
+- Jump from a result to its location.
+- Results appear in a dialog by default. Choose Main list in the search window to show them in the active pane. Long-press actions then depend on what that pane supports.
+
+Searching contents reads the files and can take much longer in large folders.
+
+### 2.7 Sorting, filtering and hidden files
+
+- In the top menu, choose Sort by name, size, time or type. Select Applies only to this folder to remember the order and reverse setting here. Other folders keep each pane’s default order. Reopen the sort menu and clear the override to reset it.
+- Inside archives, folder size includes all files within the folder.
+- Top menu → Filter narrows the list by file type.
+- Toggle Hidden files in the top menu to show or hide names beginning with a dot.
+- Hold a file or folder and choose Tools → Hide in NP. NP omits the path from file lists and searches. Its name and contents stay intact and other apps can still access it. To restore one or more items, select them under Settings → Appearance settings → Items hidden in NP. The Hidden files toggle only controls names starting with a dot.
+
+### 2.8 Folder aliases
+
+An alias changes only the displayed name. The real name and path stay the same.
+
+1. Enable Settings → Appearance settings → Show folder aliases.
+2. Return to the file list and long-press a local folder.
+3. Choose Tools → Set folder alias.
+4. Enter a name and confirm. Leave it blank or tap Clear to restore the preset or actual name.
+
+- Aliases apply only to local folders. Network locations and archive entries are excluded.
+- Display names must be unique within a folder.
+- You can save aliases while display is off. NP Manager will ask whether to show them now.
+- Aliases live in app settings. Clearing app data or uninstalling NP Manager removes them.
+
+### 2.9 Folder badges
+
+1. Enable Settings → Appearance settings → Show custom folder badges.
+2. Long-press a folder and choose Tools → Set folder badge.
+3. Use a built-in icon, an installed app’s icon or a local image, or remove the custom badge.
+
+### 2.10 Properties and permissions
+
+Long-press a file and choose Properties.
+
+- View the name, full folder path, size and times. Long-press the name or folder to copy the full absolute path.
+- For folders and multiple selections, NP Manager counts files and folders recursively. Large trees may take time.
+- View read, write and execute permissions, owner and group. Changing them on ordinary local folders requires Root or Shizuku. Android simulates permissions on shared storage such as /storage/emulated, so those values are read-only.
+- Owner and group lists show names and numeric IDs. SFTP supports viewing and editing these values, subject to server permissions for `chown`.
+- APKs and archive entries may show extra details such as resource IDs.
+- Tap a symbolic link’s target to go there. Back returns from a linked folder to the original folder.
+
+### 2.11 Network storage
+
+Open Sidebar → Network → Add storage. Choose FTP, FTPS, SFTP, SMB, WebDAV or local storage via Android’s SAF file picker.
+
+Enter the server address, port, username, password and path as prompted. FTPS also offers a certificate verification setting. Save the connection to browse, download, upload, rename and delete files from the network list.
+
+The Add storage window also lets you group connections, import settings from a file and export all connections for migration.
+
+WebDAV requires a server that provides this protocol. Baidu Netdisk and Alibaba Cloud Drive lack official standard WebDAV endpoints. To access them, deploy a compatible third-party gateway yourself. NP Manager does not include or host one.
+
+Connection credentials stay in private app storage on your device. Normal use does not send them to the developer. Exported settings may contain credentials, so keep them safe.
+
+- For SFTP, tap More beside a connection → Open SSH to use its address and credentials in the built-in terminal. When adding or editing SFTP, you can also save it to the terminal’s SSH profiles.
+- SFTP Properties loads permissions in the background and lets you edit permissions, owner and group.
+- In a network folder, choose Add bookmark from the top menu. Open it from Bookmarks in the sidebar. Network bookmarks have a network icon and support renaming, removal, copying paths and creating shortcuts.
+
+### 2.12 Accessing Android/data and Android/obb
+
+When prompted for access on your first visit, choose an available method.
+
+1. Grant access to the root of Android/data or Android/obb in the system file picker.
+2. Use Shizuku or Root.
+3. For an authorized app with the NP file provider added, use Add storage → Local storage to grant access to its data.
+
+Restrictions vary by Android version. Renew the grant if a previously authorized folder becomes inaccessible.
+
+### 2.13 LAN transfer
+
+Open Sidebar → Tools → LAN transfer to find devices on the same local network and exchange files.
+
+- Long-press a file → Send to device and select the recipient.
+- Paste and send clipboard text, up to 1 MiB per message. The recipient can copy it or save it as TXT.
+- The recipient must accept the transfer. Progress is shown during the transfer.
+- Enable Save directly to the receive folder in LAN transfer settings to skip the NP-xxx subfolder. Duplicate names get (1), (2) and so on, leaving existing files intact. After receiving, use Locate to find the first file saved.
+- You can also use the FTP or HTTP service to access phone files from a computer.
+
+### 2.14 Other file tools
+
+Long-press a file and open Tools.
+
+- Encrypt or decrypt files.
+- Split or merge files.
+- Create symbolic links here or in the New dialog. Root, Shizuku and SFTP folders are supported.
+- Add or remove NP protection.
+- Add a home screen shortcut to a file or folder. For files, choose an action as described in section 2.17.
+- Compress, convert or strip metadata from one image. Select several to open batch processing in Image tools. These options appear only under Tools.
+- Long-press a `.sh` file to run it, optionally with Root. Script shortcuts can exit automatically. In the run dialog’s settings, choose Check syntax now or enable checking before execution. The check reads the script without running it and flags syntax errors, CRLF, BOM and mismatches between the declared and actual interpreter.
+- Run Python from the local terminal with `python "path to script"` (section 5.10).
+- Export a file list.
+- Set a folder alias or badge.
+
+**Folder comparison**. Select two folders in one pane or one in each. Long-press and choose Folder comparison to see added, removed and changed files. Long-press a difference to sync it to the other side. Folders inside archives also work.
+
+### 2.15 Background tasks
+
+Copying, moving, transfers, compression, extraction, APK obfuscation and protection show a progress window. Tap Hide on the right of its title bar to keep working in both panes while the task runs.
+
+- Open Tasks in the top menu to list running jobs and reopen a progress window.
+- The notification shows the task count and, for transfers, progress and speed. Tap it to open the list.
+- Tasks continue when you switch apps. Wait for them to finish before exiting NP Manager to avoid interrupted writes.
+- Tap Stop in the progress window for copy, move, compression, extraction, adding to archives, batch deletion or moving to the bin. Reopen hidden jobs from Tasks first.
+- Hide keeps the task running. Stop leaves completed changes in place. Wait for the task to end and check both folders before retrying. When moving to a bin on another volume, NP Manager keeps the source if it changes during copying.
+- The downloader has its own pause and queue controls. NP Manager tries to keep jobs running with the screen off, subject to system background limits.
+
+### 2.16 SD cards and USB drives
+
+After Android mounts a removable drive, it appears in the sidebar, even if read-only. This may take a few seconds.
+
+- Tap a volume to open its root. The sidebar shows used and total space.
+- On first access or write, grant permission in the system picker. Choose the volume root or a writable folder. If Android blocks the root, choose an accessible subfolder.
+- Connecting or removing drives refreshes the list. Other mounted drives stay visible and Shizuku access stays enabled.
+- Return to a local folder before removing a drive.
+- Use Android settings or a computer for formatting, partitioning or manual mounting and unmounting. NP Manager has no such controls.
+
+### 2.17 Opening files from the home screen
+
+1. Long-press one file → Tools → Create shortcut. Extract archived files first.
+2. Under Action, choose Show in folder or Text editor. Depending on the type, you can also play music or video, open PDF and other documents in the document reader, read TXT or EPUB in the e-book reader or run a local script.
+3. Set a name and icon, then follow the system prompts. Choose an icon from the built-in library, gallery, system file manager or built-in picker. SVG is supported.
+
+For example, choose the e-book reader for a novel’s shortcut and keep TXT files opening in the editor from the file list. The action applies only to this shortcut.
+
+Recreate the shortcut after moving or renaming the file. Network files need the saved connection. Shortcuts cannot run remote scripts directly.
+
+## 3. APK tools
+
+### 3.1 Opening the APK menu
+
+1. Tap an APK in the file list to see app information.
+2. Tap Function at the bottom.
+3. Choose a tool and follow the prompts to configure it.
+
+Some tools require a signing key, output folder or mode. Back up the original APK before you start.
+
+When installing from network storage, NP Manager reads the remote file again and reopens app information if the preview cache has expired. Check the package name, version and signature before tapping Install again.
+
+### 3.2 Common actions
+
+**Sign APK**
+
+- Sign again with an existing key or create a new one.
+- Choose signature schemes and whether to retain the original v1 signature data.
+- For incremental installation on Android 11 or later, enable V4 to generate a companion `.idsig` file. Enable V2 or V3 as well.
+- In Manage keys, tap a key name to rename or delete it, or select multiple keys to delete together.
+- Split packages in `.apks`, `.xapk` and `.apkm` use the same dialog. Repacking preserves the V4 companion file for each split.
+- Under Settings → APK settings, enable automatic signing and alignment on signing to apply both when saving edits.
+
+**Inspect and compare**
+
+- View signature shows signature schemes, certificates, fingerprints and V4 file status.
+- Select two APKs in one pane or one in each, long-press and choose APK comparison. The app saves and opens a text report of added, removed, changed, moved and unchanged entries.
+
+**Other actions**
+
+- APK Cloner changes the package name so both versions can be installed together.
+- The signature check test removes verification to evaluate the strength of your own app’s checks. Use it only with authorization.
+- One-click random signing generates random signing details and signs the APK again.
+- APK alignment uses zipalign to improve loading and reduce memory use.
+- APK pseudo-encryption and its reverse change or restore ZIP encryption flags.
+- Remove debugging information strips DEX debug data to reduce size and make analysis harder.
+- Data reuse stores identical APK data once to save space.
+- Change entry timestamps in bulk. The earliest allowed date, 1980-01-01, is the default.
+- Inject file provider adds the NP file provider to an APK. After installing and starting the authorized app, grant access to its data through Add storage → Local storage without Root.
+
+### 3.3 App management
+
+Open Sidebar → Tools → App Management.
+
+- Browse, sort and search installed apps. Show or hide system apps.
+- Tap the button beside an app to extract its APK. If a file has the same name, tap Locate to inspect it. Replacement requires confirmation. Rename the existing file first to keep both.
+- Long-press or use the menu to share an app, open Android app details or export an app inventory.
+- The top menu lets you select all, invert or clear the selection and sort.
+- Hiding or restoring installed apps requires Root or Dhizuku. Restore an app using the same access method used to hide it. Hide in NP in the file list applies only to files and folders.
+
+### 3.4 Editing files inside an APK
+
+Tap View in the APK information window to browse the archive.
+
+- `classes.dex` opens the DEX editor for reading and editing Smali and searching classes and methods.
+- `resources.arsc` opens the ARSC resource editor.
+- `AndroidManifest.xml` and other XML files open in the AXML editor to inspect and edit attributes.
+- `lib/**/*.so` opens the SO editor with an ELF overview, symbols, disassembly and hex view.
+- Browse, replace, add and remove files in `assets`, `res` and other folders as usual.
+
+Follow the prompts to save and update the APK. Automatic signing uses your current settings.
+
+NP Manager verifies the written content and checks the signature after automatic signing. If verification fails, it attempts to restore the original package. Check the original and backup for damage before continuing to edit or install.
+
+### 3.5 Obfuscation and protection
+
+The APK menu also includes these advanced tools.
+
+- APK obfuscation, Super obfuscation 4.0, control flow obfuscation 8.0 and milk, control flow deobfuscation.
+- RES obfuscation, deobfuscation and trimming.
+- DEX string decryption, deobfuscation and obfuscation dictionary extraction.
+- Resource file encryption 3.0, asset content encryption and APK string encryption.
+- APK SO protection, DEX virtualization, APK DEX2C, APK DEX2C PRO and APK VM protection.
+- Function extraction protection, one-click app protection, signature verification, randomized SourceFile names, restoring entry information from the original APK and both one-click tool groups.
+- General editor, XML translation, XML decompilation under RES, DEX splitting and merging, package and class name replacement.
+- The DEX virtualization options let you choose whether to use reflection for fields, methods and constructors.
+
+These tools have many options and can affect APK structure, signatures and runtime behavior. Keep the original and verify results in a test environment first.
+
+## 4. Editors and viewers
+
+### 4.1 Text editor
+
+Tap a text file or long-press a file and choose Edit text.
+
+- Adjust syntax highlighting, line numbers, wrapping, font size and line spacing. In XML/AXML, CSS, HTML, JavaScript, PHP, JSON, Markdown and similar files, recognized hex colors appear as backgrounds with contrasting black or white text.
+- Open Code completion in the editor menu. Choose keywords, words in the document or snippets, set the minimum prefix length and number of rows, and decide whether Enter accepts the first suggestion. Type a prefix, tap a suggestion and use Undo to revert. XML suggests tags and attributes. Smali suggests registers, labels and members from the current DEX session according to the instruction.
+- Expand groups in the symbols panel, including in night mode.
+- Undo, redo, search, replace and go to a line.
+- Detect encoding, save as a new file and reset the encoding used to load or save.
+- Preview Markdown and HTML. Disable automatic preview in Settings. In Markdown, tap the compass for the contents. Long names and links wrap in tables. Swipe across wide tables to scroll.
+- Compare text side by side or in compact view. Ignore leading and trailing whitespace, spaces, blank lines or case.
+- The translation button offers online translation and, on supported devices, system translation via Xiaomi XiaoAI Vision. Other devices show only online translation.
+- Convert between Java and Smali.
+- Other tools include import, export, statistics, automatic drafts, magnification, guides and symbol input.
+
+### 4.2 Hex editor
+
+Long-press a file and choose Hex edit.
+
+- View hex and text side by side, even for large files.
+- Undo, redo, save, search and jump to an address.
+- View checksums, paste from a file or replace bytes with zeros.
+- Changed bytes are highlighted.
+
+### 4.3 DEX and Smali editor
+
+Open a DEX file directly or tap it inside an APK.
+
+- Browse packages and classes, read and edit Smali.
+- Search all classes, methods, fields and strings.
+- For DEX comparison, select two DEX files or two APKs, long-press and choose DEX comparison. Browse and filter added, removed and changed classes and view Smali on both sides. DEX entries in archives are supported.
+- Repair DEX files or select several to merge them.
+- Export content using rules.
+- After another search in DEX or ARSC, tap Back to previous search results to revisit the preceding matches.
+
+### 4.4 ARSC editor
+
+Tap `resources.arsc`.
+
+- Browse resources by type.
+- Inspect and edit values, names and configurations.
+- Search resources, copy resource IDs and jump to references.
+- Compare ARSC files.
+
+### 4.5 SO editor
+
+Tap an SO file.
+
+- The ELF overview shows architecture, entry point, segments, sections and library dependencies.
+- Browse and search symbols.
+- Disassemble, assemble, view and edit hex data.
+- Compare SO files and group results by file, function or difference type.
+- Open functions or constants from the structural overview. Scroll across functions in assembly, follow a branch or tap a string preview to see the full text or its hex location. Assembly and pseudocode stay linked in full screen.
+- Filter cross-references by type and select one to locate it in the assembly pane. Previous and Next stay within the filter. Collapse the list to read more and return to the highlighted call site. Filter constants by section or jump to an address. Check the UTF-8 byte limit when editing strings.
+
+The function view links positions across pseudocode, assembly and the control flow graph. In the hex editor, jump to offsets, replace bytes without changing length and undo changes in groups. Apply changes sends edits back to the SO editor. Save the SO to write them to disk.
+
+**Inspect Dart information in Flutter apps**
+
+1. Open an SO with a Dart AOT snapshot, usually `libapp.so`, and choose Browse Dart in the browser view.
+2. Choose classes, methods, fields, strings, object pool, references or calls and filter by keyword. If several names refer to the same code, tap an alias to view or copy it.
+3. Only strings marked Edit can be changed. Keep the encoding and byte length, avoid control characters and duplicate constants. All references to the string are affected. Hash lookups may change, so test on a copy first.
+
+Available details depend on the snapshot version and remaining symbols. If the instruction table cannot be parsed, the ELF index is still available.
+
+### 4.6 Viewing and editing images
+
+- Tap an image to open the viewer. Swipe between images in the folder, pinch to zoom, tap to toggle the toolbar or tap the page number to jump.
+- The menu offers compression, conversion, location removal, sharing, background color, copying, saving to the gallery, Save as, wallpaper, details and opening the containing folder. For online images you can download or copy the link.
+- Tap Edit to crop, rotate, flip, resize or adjust brightness. Undo and redo are available. Save a copy, use Save as or overwrite the original. Choose JPEG, PNG or WebP, quality, longest edge or target file size, and whether to keep metadata.
+- After editing, drag the comparison divider to see before and after, including in full screen. To compare files, open image comparison in the image toolbox, pick two pictures and use the slider or side-by-side view. For equal dimensions, switch to differences, set a tolerance and export the difference image at original size.
+- Mark frequently used image tools as favorites. The viewer remembers whether the thumbnail strip is visible, including for GIF and SVG images.
+- For GIFs, play or pause, check the current frame and total count or save a frame. Edit opens GIF tools for the animation (section 5.6).
+- The standard editor handles still images. HEIC requires Android 9 or later. Overwriting the original is irreversible.
+- See Sidebar → Tools → Image tools for more options (sections 5.2 and 5.3).
+
+### 4.7 E-book reader
+
+- EPUB and FB2 (.fb2/.fbz/.fb2.zip) open in the reader. TXT opens in the editor by default. Enable the TXT reader option under Settings → Text editor or choose Reading mode in the editor menu.
+- The toolbar includes contents, font, brightness and More. Reading settings cover theme, font and size, line and paragraph spacing, margins, page turns and animation (slide, cover or none), volume key navigation, landscape two-page view and white margin trimming.
+- Set screen timeout to system default, 2, 5 or 10 minutes or always on. Toggle the system status bar.
+- In scrolling mode, turn on automatic scrolling and adjust its speed. Scrolling past a chapter boundary opens the next or previous chapter.
+- Long-press to select text for copying, sharing, dictionary lookup or translation. The menu includes search, editing, reading aloud, sharing and recent books.
+- Choose a system speech engine and voice. The reader remembers speed and pitch and offers a sleep timer.
+- Large books or books with many chapters may load one chapter at a time.
+
+### 4.8 Comics
+
+- Tap a .cbz, .cbr, .cb7 or .cbt archive. Continuous scrolling is the default and your page is saved automatically.
+- The menu includes reading mode, settings, recent titles, right-to-left reading for manga and Exit.
+- The reader stays in the current archive. Open the next one manually. Enter a password for encrypted archives.
+
+### 4.9 PDF and OFD documents
+
+- Tap a PDF to zoom and pan. The menu offers rotation, page navigation, reading mode, contents, history, recent files, settings, text search, copying page text, thumbnails, reading aloud and exporting a page as an image.
+- Tools at the top lets you encrypt, split, delete pages, watermark, extract pages and decrypt. PDF conversion exports to Word, PPT, Excel or a long image.
+- OFD preview supports rotation, reading mode, search, settings, recent files and export. Export the current page as an image or PDF, or the document as a long image or full PDF.
+- You can read archived PDFs, but must extract them locally before changes such as encryption or page deletion. Scans need a text layer for search and copying. Complex OFD elements may render incompletely.
+
+### 4.10 Word and Office documents
+
+- DOC/DOCX opens in text preview. PPTX/PPSX and XLSX/XLSM/XLSB/XLS/CSV open in layout preview. RTF, ODT, ODS and ODP use a basic text view. First convert older PPT/PPS and WPS/ET/DPS files to the corresponding PPTX, DOCX or XLSX format.
+- Use the menu to rotate, jump, change reading mode, open contents, settings or recent documents, print or export PDF. Search within Word and spreadsheet pages or view slide notes.
+- Long-press to copy text. Word pagination and spacing, PPTX masters, SmartArt and gradient outlines may differ. Export a PDF from the original editor for fixed layout. Files over 48 MB or an old system WebView may prevent preview.
+
+### 4.11 Video playback
+
+- Tap a video. Double-tap the center to pause or resume, or the left or right side to seek back or forward 10 seconds. Swipe vertically on the left for brightness or on the right for volume. Swipe horizontally to preview a position. Hold for temporary 2× playback.
+- Drag to preview frames, slide up for finer seeking and pinch to zoom. Choose Listen in background to switch apps or enable Keep listening when leaving the player in playback settings.
+- Select audio and video files together, hold the selection and choose Tools → Listen to selected media in order. Tap a queue item to switch, drag to reorder or enable looping. Continue watching restores the queue and position. For batch conversion see 5.13.
+- The top-right menu offers link copying, direct-link downloads, properties, tools, tracks, subtitle loading and settings, Open with, Continue watching, playback settings, floating window and deletion.
+- Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation and aspect ratio.
+- Video tools support transcoding, trimming with optional precise re-encoding, stream extraction for audio or video and custom commands.
+- Auto-rotation starts off. Floating windows need overlay permission. Properties and video tools are unavailable for network video.
+
+### 4.12 Music player and library
+
+- Open My Music in the sidebar or find it in Tool center. The six tabs are Playlists, Recently played, All songs, Search, Folders and Cover wall.
+- From the top-right menu, create a playlist, use a folder as one, import a playlist or open the mini player. Long-press a playlist to play all, share, rename or delete.
+- After creating a playlist from a folder, open its folder sync settings. Enable automatic sync, include subfolders, filter by minimum duration and extension or restore excluded songs. Unlinking can keep the songs in the playlist and leaves source files intact.
+- Search with Pinyin, queue a song next or last and locate the current track. In player and lyrics settings choose a vinyl or minimal layout, change alignment and enable word highlighting. Translations and transliterations depend on the lyrics provided.
+- In Sidebar → Tools → Streaming, enter a URL. Automatic mode selects a player based on the tracks. Save online music to favorites or playlists. If a link expires, supply a working URL.
+- The player offers a queue, shuffle, repeat, lyrics (matching .lrc or embedded), equalizer, speed, sleep timer, favorites, playlists and background playback.
+- Tap the volume icon to change system media volume with the slider, plus and minus buttons or 20%, 40%, 60% and 80% presets. Tap mute again to restore the last audible level. Undo restores the level from before you opened the panel.
+- Tap lyrics to return to the record view. Double-tap a line to seek to it. Scrolling highlights a line, which you can tap to jump. Adjust timing in 0.5-second steps.
+- The top shows the file name by default, while the cover area prefers song tags. In the top-right menu → Title display, choose song info (title · artist) or file name without extension.
+- Open Audio tools from the library menu or Tools in the player. Convert to MP3, extract tracks, trim, merge, fade in or out, change speed, normalize loudness or split at silence. Tags and cover edits MP3 (ID3) and FLAC titles, artists, albums, years, track numbers, genres, composers, lyricists, comments and embedded lyrics.
+- The home screen widget shows cover art and lyrics in light and dark themes. Preview it when adding it.
+- Customize the mini player’s text and background colors.
+- Online songs cannot use local lyrics. Tags are read-only for unsupported formats. Download direct-link audio before using audio tools. The default Favorites playlist cannot be renamed or deleted.
+
+### 4.13 Database editor
+
+- Tap a .db, .sqlite, .sqlite3 or .db3 file, including inside an archive.
+- Inspect table structure and data. Sort, search, add, edit, clone or delete records, delete in bulk, import CSV, export CSV/JSON/SQL or clear a table.
+- Large tables open in pages. Jump to a displayed row number, freeze a column, include or exclude a cell value and save filters. Cancel a slow sort or filter if needed. Displayed row numbers change with sorting and filtering.
+- Editing and cloning use the stored value type. Preview large attachments or export them in chunks. Review pending changes before saving and undo or redo recent row operations. Correct constraint violations and retry. If another app changed the file, check the latest data first.
+- The top-right menu includes the SQL console, database export, information with integrity checks and VACUUM/ANALYZE, backup restoration, internal tables, settings and Exit.
+- On exit, confirm saving changes. For archived databases, confirm updating the archive as well.
+- SQLCipher databases are unsupported. Back up first. If the owning app is running, follow the prompt to force-stop it to prevent concurrent writes and data loss.
+
+### 4.14 Opening files in other apps
+
+- Long-press a file → Open with, or use the chooser when it appears after tapping a file. Search for an app or browse built-in tools, system suggestions, text, images, video, audio and all apps.
+- Long-press a tool or app icon to set the default for that extension. Matching files then open directly.
+- In the chooser, open Help → Manage to review or remove defaults.
+- Defaults require an extension and exclude network files, archive entries and APKs. Removing the selected app restores normal selection.
+
+## 5. Toolbox
+
+Open Tools in the sidebar. Use Tool center to choose which tools appear there.
+
+| Tool | Purpose |
+| --- | --- |
+| App Management | Manage installed apps and extract APKs. |
+| Toolbox | Open common file and encoding utilities. |
+| APK MCP | Let an AI assistant inspect, analyze or process APKs through an MCP client. Enable groups for file transfer, storage analysis, folder comparison, batch tasks, built-in Python and browser actions as needed. |
+| FTP service | Access device files from a computer over FTP. |
+| HTTP service | Access device files in a browser. |
+| Downloader | Run multithreaded, resumable HTTP/HTTPS downloads with HLS/DASH video, quality limits and remote tasks. |
+| Remote Payload | Enter a ROM URL to browse and download images from payload.bin without downloading the full ROM. |
+| LAN transfer | Find nearby devices on the LAN and exchange files. |
+| Recycle Bin | Browse, restore or clear deleted files. |
+| Storage analysis | Explore disk usage by folder, category, large files, empty folders and recycle bins. |
+| Metadata batch | Change modification times or remove GPS or all image metadata in bulk. |
+| GIF tools | Inspect, extract frames, create, compress, change speed, reverse and convert to video. |
+| VNC Remote Desktop | Connect to a VNC server to view and control a computer from your phone. |
+| Java2Smali | Compile Java code to Smali. |
+| Smali grammar | Look up instructions and syntax. |
+| Network tools | Build requests and inspect responses. |
+| Terminal emulator | Run commands and scripts. Adjust font size with the volume keys. Both 32-bit and 64-bit builds include Python (5.10). |
+| Activity recording | Record the foreground app’s current Activity. |
+| Layout Viewer | Inspect the screen layout hierarchy. Requires the accessibility service. |
+| Screen color picker | Read the color of a screen pixel. |
+| Screen ruler | Measure positions and dimensions on screen. |
+| Decibel meter | Measure ambient sound using the microphone. |
+| Text editor | Create and edit text. |
+| Reflection | Inspect fields and methods using reflection. |
+| Class analysis | Inspect a specified class. |
+| Timestamp conversion | Convert between timestamps and calendar dates and times. |
+| Stream player | Play media from a network URL. |
+| My Music | Play local and online music, manage playlists, edit tags and embedded lyrics, use the equalizer, mini player and widget. |
+| Audio toolbox | Convert, trim, merge, change speed, normalize loudness and edit tags and covers. |
+| Edit image | Crop, rotate, flip and resize. |
+| Image tools | Base64, compression, conversion, slicing, QR codes and barcodes, PDF creation, stitching, batch processing, SVG and EXIF. |
+| Crypto Box | Find encodings, ciphers, hashing, TOTP/HOTP, JWT, key conversion and RSA/ECC inspection in Tool center (5.1). |
+| Browser | Browse in WebView with tabs, bookmarks, user scripts, resource detection and page saving. |
+| Device info | Search specs, compare reports, monitor hardware, benchmark storage and run device checks. See 5.11. |
+| Battery monitor | Track charging, estimate capacity and compare battery usage. See 5.12. |
+| Process manager | Inspect and manage processes within Root or Shizuku permissions. |
+| Tool center | Manage sidebar tools and find tools such as Crypto Box even when hidden from the sidebar. |
+
+### 5.1 Tool center and Crypto Box
+
+Open Sidebar → Tools → Tool center to search by name, browse categories and manage sidebar visibility. You can open a tool here even when it is hidden in the sidebar.
+
+Search for Crypto Box or browse Basic encoding, Classical ciphers, Hashes, Modern encryption or Analysis. You can add Crypto Box to the sidebar from the management page.
+
+1. Choose a tool. Options include Base64/32/58, Base85/91, HEX, URL, Unicode, Morse, A1Z26, ROT13/47, text reversal, Caesar, Vigenère, Atbash, rail fence and Bacon ciphers, HTML entities, binary, MD5/SHA/CRC32/HMAC, AES/DES/XOR, TOTP/HOTP, JWT parsing, signing and verification, PEM/DER/JWK conversion, RSA/ECC key inspection, text statistics, hash identification and character frequency.
+2. If a Parameters field appears at the top, enter the requested shift, rail count, AES/DES/XOR key or passphrase, Base32 secret for TOTP/HOTP, JWT `algorithm:key` or target key format.
+3. Type or paste into Input and tap Run. You may leave the TOTP timestamp or HOTP counter blank.
+4. Review Output. Copy the result or send it back to Input for another operation.
+
+- All algorithms run locally. The app does not upload your input.
+- AES/DES ciphertext starts with `NPBOX1:`. Paste the entire ciphertext and use the original passphrase to decrypt.
+- Parsing JWT reads only the header and payload and leaves the signature unchecked. Signing and verification use `algorithm:key` with HS256, HS384 or HS512.
+- Convert public or private RSA/EC keys. DER output is Base64 text and JWK uses standard JSON fields.
+- TOTP and HOTP use Base32 secrets. TOTP defaults to 30 seconds and the HOTP counter starts at 0.
+- Reserve MD5, SHA-1 and DES for study, legacy compatibility or CTF exercises. They are unsuitable for protecting real data.
+- XOR outputs hex. Supply hex ciphertext for decryption.
+
+### 5.2 Slicing images
+
+Open Sidebar → Tools → Image tools → Split image.
+
+1. Choose an image from the gallery or files. Tap Replace to switch images later.
+2. Choose Grid or By pixels.
+3. For a grid, choose 2×1, 1×2, 3×1, 1×3, 2×2, 3×3 or 4×4, or enter columns and rows. Drag lines in the preview to adjust them.
+4. In pixel mode, enter tile width and height. Leave a dimension blank or enter 0 to keep that axis intact.
+5. Choose the original shape or 1:1, 4:5, 3:4 or 16:9, optionally reverse numbering to match the main screen, then select JPEG, PNG or WebP and quality.
+6. Tap Pack as ZIP for one archive or Save separately for individual files.
+
+- Output defaults to the `image` subfolder of the NP folder. For a file named photo, expect `photo_split.zip` or numbered files such as `photo_01.jpg`. JPEG is the default.
+- The original stays unchanged.
+- Create 2 to 100 tiles at once, with up to 30 rows and 30 columns.
+- Use the completion message to locate the output.
+
+### 5.3 QR codes and barcodes
+
+Open Sidebar → Tools → Image tools → QR code / Barcode.
+
+**Generate a code**
+
+1. Choose Text, URL, Wi-Fi or Contact.
+2. Enter text or a URL. For Wi-Fi, enter the network name, password and encryption type. For contacts, enter name, phone, email and organization.
+3. Text and URL support QR Code, Code 128, EAN-13 and Code 39. Wi-Fi and contacts use QR codes.
+4. Tap Generate and check the preview below.
+5. Tap Save to store the image in the NP folder’s `image` subfolder.
+
+**Read a code**
+
+1. Tap Select image to scan and pick an image from the gallery or files.
+2. Find the result below and tap Copy to copy the text.
+
+- EAN-13 accepts only 12 or 13 digits.
+- Wi-Fi passwords may be blank. Choosing No password omits the password from the code.
+- Scanning happens locally without uploading images. Try a sharper image or a tighter crop if recognition fails.
+
+### 5.4 Storage analysis
+
+Open Sidebar → Tools → Storage analysis. For an ordinary local folder, use Storage analysis in the top menu or long-press the folder → Tools → Storage analysis.
+
+Type a path in the folder picker or return to the internal storage root. Toggle hidden files at the bottom. In Large files, exit selection mode and tap Main list to open the results as a temporary list in the dual-pane manager. This leaves files in place.
+
+1. Choose a folder. The file list fills in the current folder. At a volume root, Android/data or Android/obb, this only sets the scope. A full scan waits for you to start it.
+2. Choose whether to include hidden folders, count recycle bins and include Android/data and Android/obb. All three options start off.
+3. Tap Start analysis. You can stop at any time and review the items already scanned.
+4. The top shows total size, free space, file and folder counts, elapsed time, category shares and a folder map. Below, switch between categories, folders, large files and empty folders.
+5. Tap an item to open its folder, locate it in the file manager, copy its path, view details or delete it. Long-press for multiple selection and batch deletion. Deletion follows Recycle Bin settings.
+6. On return, open Previous result. The app suggests rescanning if folder contents have changed.
+
+- By default, large files are at least 10 MB. The list shows up to 50 of the largest.
+- On Android 11 and later, without Root or Shizuku, Android/data and Android/obb are marked restricted and excluded. Enable access and rescan to include them.
+- Missing, inaccessible or unreadable folders appear separately and do not count toward totals.
+- If the results are truncated, scan a smaller subfolder for a complete list.
+- NP and MT bins appear separately. You can restore items from the NP bin. The MT bin is read-only.
+
+### 5.5 Batch metadata editing
+
+Open Sidebar → Tools → Metadata batch or search in Tool center.
+
+**Modification times**
+
+1. Select a folder to include its subfolders and files recursively.
+2. Set one absolute time or shift times forward or back by minutes, hours or days.
+3. Preview the plan to confirm the file count, then start the operation.
+
+**Image EXIF**
+
+1. Choose images.
+2. Clear GPS only or all metadata. Optionally keep Orientation.
+3. By default, copies go to a specified folder. You can choose to overwrite originals before starting.
+
+- Creation times stay unchanged.
+- EXIF editing supports JPEG, PNG and WebP. HEIF and AVIF are view-only. Removing all metadata skips motion photos and reports them.
+- Overwriting originals cannot be undone. Back up first.
+
+### 5.6 GIF tools
+
+Find GIF tools in Sidebar → Tools → Tool center, or open a GIF in the image viewer and tap Edit.
+
+- Info shows canvas dimensions, frame count, duration, average frame rate, loops, delay range and file size.
+- Extract a range of frames as a PNG sequence in a ZIP with delays.txt for the original timing.
+- Create a GIF from images. Set frame delays, looping and output width. The images share a common canvas before encoding.
+- Choose a compression preset, then adjust width, frame rate, color count, dithering and sharpening. A two-pass palette reduces color shifts.
+- Speed and loop changes alone update timing without re-encoding or changing file size. Reverse playback requires the FFmpeg plugin.
+- Choose the frame rate and video quality when converting to H.264 MP4.
+
+Creation, compression, reversal and video conversion require the same FFmpeg plugin as the audio and video tools. The app offers to download it if missing. Reversal loads all frames into memory, so compress very large GIFs first. Run FFmpeg tasks one at a time.
+
+### 5.7 VNC Remote Desktop
+
+Open Sidebar → Tools → VNC Remote Desktop. Change its visibility in Tool center.
+
+**Managing servers**
+
+- Add or edit a server’s name, address, port, VNC password and View only setting. Toggle password visibility in the field.
+- Discover servers advertising VNC on the LAN or add one manually. The username identifies the account in the list. Advanced options include adaptive quality, a wake-up MAC address and an UltraVNC repeater ID. Direct connections can reconnect automatically.
+- To connect over SSH, keep the destination VNC address and port. Enable SSH tunnel and enter the SSH host, port and username separately. Supply a password or private key when prompted. SSH credentials are used once, so reconnect manually if the tunnel drops.
+- Tap a device to connect. Long-press to edit, delete, create a home screen shortcut or move to a group. Green means online and gray means offline. Totals for all, online and offline devices appear at the top.
+- Open the top-right menu → Manage groups → New group. Tap a group heading to expand or collapse it. The app remembers this state. Long-press the heading to manage the group.
+- Deleting a group normally returns devices to Ungrouped. Selecting Delete devices in this group too permanently removes their local profiles and passwords.
+
+**Backup and migration**
+
+1. Choose Export all configurations in the top-right menu. The backup includes groups and their expanded or collapsed state.
+2. Use a backup password of at least six characters. Leaving it blank and confirming creates a plain text file. Anyone who gets it can read the server addresses and saved VNC passwords.
+3. On the other device, open the top-right menu → Import from file. For encrypted backups, enter the original password. Import merges groups, skips duplicates and reports counts.
+
+**Session controls**
+
+- The collapsible toolbar offers Fit to screen, orientation (automatic, portrait or landscape), View only, Send clipboard, Reconnect and Disconnect.
+- Choose the input method, shortcut keys or PC keyboard. In landscape, open the keyboard or precision mouse from the right-hand bar.
+- Tap to left-click, drag one finger to select text or drag objects, and long-press or tap with two fingers to right-click. Swipe two fingers vertically or horizontally to scroll. Pinch to zoom. An attached mouse supports right-click and the wheel.
+- Set the orientation and remote OS for this server and customize shortcuts to show the desktop or switch windows. In portrait, tap the keyboard on the bottom bar to type or open Actions to adjust gestures. Changing the remote resolution affects everyone sharing the desktop.
+
+VNC itself supports unauthenticated access or VNC password authentication. Server credentials are encrypted locally. Connect only to trusted servers.
+
+### 5.8 Browser and downloader
+
+- Start playback on a page in the built-in browser. Open media detection, select the loaded audio and tap Play. Choose the music or video player. If the list is empty, check that the page has started loading media.
+- Set an HLS quality limit in downloader settings. It applies to media detected in the browser and manually entered URLs. You can override it per task.
+- For a complete video, turn off Allow missing segments. If a task fails, keep the downloaded segments and retry to fetch only the missing ones. Skipping segments may leave gaps in the merged video.
+- User scripts support some GM APIs and cross-origin requests. Review requested permissions and enable only trusted scripts.
+
+### 5.9 Checking web layouts through APK MCP
+
+1. Start the service in Sidebar → Tools → APK MCP. Connect your MCP client to the address on the phone. If browser tools are missing, check Tool groups in MCP settings.
+2. Ask the client to open a URL or attach to the current tab and approve the request on the phone. By default, access covers only the current tab and pages of the same origin. Switching tabs, leaving the browser, five minutes of inactivity or tapping Stop AI control ends access.
+3. Try asking, “Check this page at phone, tablet and desktop widths. List the sizes that need horizontal scrolling and include previews.” Test 1–8 sizes at once. Each size reloads the URL, so choose a page that can be loaded repeatedly.
+4. Capture the full page or a region for details. The longest side can be set up to 8192 pixels, with at most 8.4 million pixels per image. Emulation of pixel ratio, language, time zone and color scheme depends on system WebView support.
+
+**Allow full access to the built-in browser** is off by default. Enabling it lets every connected MCP client read, capture and operate signed-in pages across sites without individual confirmations. Use it temporarily in a trusted environment and turn it off in MCP settings afterward.
+
+### 5.10 Running Python locally or through APK MCP
+
+Python is built in on phones and emulators. The interpreter depends on the running NP Manager build. The 32-bit build uses Python 3.11 even on a 64-bit system.
+
+| NP Manager architecture | Built-in version |
+| --- | --- |
+| 32-bit (armeabi-v7a, x86) | Python 3.11 |
+| 64-bit (arm64-v8a, x86_64) | Python 3.13 |
+
+Open Sidebar → Tools → Terminal emulator for a local terminal. SSH sessions use Python on the remote server.
+
+In local and SSH terminals, use font settings to import a TTF or OTF file. A failed import keeps your current font. You can switch back to the system monospace font.
+
+1. Run `python --version` to check the version.
+2. Enter `python` or `python3` for interactive mode. Type `print(6 * 7)` to see `42` and `exit()` to return to the shell.
+3. Run `python "/sdcard/Download/hello.py"` at the shell prompt. Substitute your script path and quote paths or arguments containing spaces.
+
+**Through APK MCP**, the client calls the same interpreter with `np_python_run`. If missing, enable Shell and Python under APK MCP → Settings → Tool groups, then refresh the client’s tool list. This also enables shell command tools.
+
+Scripts can access files available to NP Manager. Run only trusted scripts. Before each MCP run, review and confirm the code or script path and arguments.
+
+### 5.11 Device info and device check
+
+Open Sidebar → Tools → Device info. Search across categories and hold a row for its explanation and source. Model-based specifications such as chip process, RAM and flash may vary by configuration. Camera and codec details depend on what Android reports.
+
+- Hardware monitor samples once a second in the foreground. Pause to inspect the last 60 seconds of core frequencies, memory, temperature and system load.
+- In the display test, tap to switch solid colors and hold to exit. Trace several fingers across the screen to test touch. Display refresh rate and app frame callback frequency are shown separately. Sensor tests include a compass, a level and live readings.
+- Open Memory and storage to run the storage benchmark. Leave at least 192 MiB free. The test uses a 64 MiB temporary file in the app cache. Inspect sequential and random read/write charts and compare the last ten runs. Caching may affect reads.
+- In Device report, tap Compare JSON and select a complete JSON report previously exported here (up to 2 MB). Check changed, added and missing fields. Live readings vary over time. Some network details are only shown on this device.
+
+Device check covers dead pixels, touch, sensors, storage, speaker, earpiece, microphone, vibration and camera. Tap an item to begin and mark it as passed, faulty or skipped on the right. The sound meter asks for microphone access when you start measuring. Leaving Device check clears the results. Open the report first to save or share a full-page PNG or offline HTML file.
+
+### 5.12 Battery monitor
+
+Open Sidebar → Tools → Battery monitor or use the Device info menu. Positive current flows into the battery, negative current flows out. Estimated battery power uses voltage and current and cannot tell you the charger output.
+
+- Choose a 30-second quick test, a three-minute stability test or continuous logging. Unplug before a sleep drain test. Stop background logging from the notification. Drag on a chart to inspect values, pinch to zoom and double-tap to reset.
+- Full charge capacity estimation works without Root if the device reports valid charge readings. Enable continuous logging. Each session must charge for at least five minutes and gain at least 30 percentage points. After three qualifying sessions, the median is compared with design capacity to estimate capacity retention.
+- Open system battery usage from the ranking page. For in-app details, enable Root or Shizuku file access in Settings → Startup and restart NP as prompted. Apps sharing a UID are grouped. Process energy estimates use CPU time. Services show activity records only.
+
+### 5.13 Batch video compression and conversion
+
+1. Select one or more videos, hold the selection and choose Tools → Video compression and conversion. Both preview and export require the FFmpeg plugin. Install it when prompted.
+2. Choose quality, bitrate or target size. A target size requires a known video duration and either AAC audio or no audio. Adjust resolution, frame rate, sharpening and noise reduction.
+3. Tap Preview 5 s and drag the divider to compare with the original. Pinch to inspect details. In a batch the preview and estimate apply to the first video. Preview again after changing settings. The final size may differ.
+4. Choose an output folder and export copies. Transcoding keeps one video track and at most one audio track. Subtitles are omitted. Keep the originals until you have checked the results.
+
+Media tools retain metadata where supported. Trimming and speed changes also adjust the timing of supported embedded lyrics.
+
+## 6. Settings
+
+Open Sidebar → Global → Settings or use Settings in the main screen’s top menu.
+
+### 6.1 Startup
+
+- Request root access to use Root for file operations.
+- Use Shizuku to access protected folders.
+- Customize the path to the `su` command.
+- Install Shizuku opens the official Shizuku site.
+- For each pane, start in the home folder or the last visited path.
+
+### 6.2 Appearance settings
+
+- Let night mode follow the system dark theme.
+- Choose the theme color.
+- **Language**. Choose Automatically detect to follow the system or select one of 15 languages in menu order.
+
+Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, Korean, Spanish, Indonesian, Arabic, Persian, German and Ukrainian.
+
+- Set file list size and the maximum number of lines per file name.
+- Show folder aliases.
+- Show custom folder badges.
+- Adjust the bottom toolbar’s lower margin.
+- Items hidden in NP lets you restore multiple items at once. See 2.7.
+
+### 6.3 Network storage
+
+- Load thumbnails.
+- Load only over Wi-Fi.
+- Set an image size limit.
+- Set a loading timeout.
+
+### 6.4 Text editor
+
+- Open Markdown files in preview by default.
+- Open HTML files in preview by default.
+- Open TXT files in the reader by default.
+- Enable smooth editing mode.
+- Compare text side by side, in compact view or as a unified diff.
+
+### 6.5 General
+
+- Show a menu for video files or play them directly.
+- Create a `.bak` backup before modifying a file.
+- Customize the NP folder used as the default working directory.
+- Internal storage path only changes where the sidebar shortcut opens. Clear it to restore the system default. If the folder is inaccessible, NP opens the default folder.
+
+### 6.6 Recycle Bin
+
+- Display the bin separately or in the two-pane file list.
+- Enable the Recycle Bin.
+- Move files to the bin by default.
+- Automatically clear old items.
+- Show deletion warnings.
+
+### 6.7 APK settings
+
+- Sign APKs automatically.
+- Preserve original v1 signature data.
+- Generate a V4 `.idsig` file for incremental installation on Android 11 or later. Also enable V2 or V3.
+- Align APKs automatically when signing.
+- Install APK/APKS/XAPK/APKM with Shizuku.
+- Install APKs with Dhizuku.
+- Install APK/APKS/XAPK/APKM with Root.
+- Confirm the version before installation.
+- Customize the installation source and system installer app.
+- Show the APK function menu in one or two columns.
+- Configure Jar2Dex.
+
+### 6.8 Other
+
+- User manual and official website.
+- User agreement and privacy policy.
+- Community group and contact information.
+- Check for updates, changelog and About.
+
+## 7. Frequently asked questions
+
+### 7.1 Why can’t I see files in Android/data?
+
+Android 11 and later restrict access to Android/data and Android/obb. Try one of these options.
+
+1. Follow the SAF permission prompt when opening the folder.
+2. Enable Shizuku file access in Settings.
+3. Enable Root mode if you have root access.
+4. For an app with an authorized file provider added, use Add storage → Local storage.
+
+### 7.2 How do I give a folder a nickname or alias?
+
+Enable Settings → Appearance settings → Show folder aliases. Long-press a local folder, tap Tools → Set folder alias, enter a name and confirm. Only the displayed name changes. The path stays the same.
+
+### 7.3 Can I recover deleted files?
+
+If you chose Move to Recycle Bin, restore the files from Sidebar → Tools → Recycle Bin. NP Manager cannot restore permanently deleted files or items cleared from the bin.
+
+### 7.4 Why won’t an edited APK install?
+
+- An update must match the installed signature. Sign with the same key or uninstall the old version first. Back up app data before uninstalling.
+- If the signature scheme is incompatible, check the v1/v2/v3 options.
+- If the APK structure is damaged, start again with the original APK and make sure saving finishes.
+- Check your firmware’s installation restrictions and installer verification settings. Some devices require installation through Root or Shizuku.
+
+### 7.5 How do I open a password-protected archive?
+
+Enter the password when browsing or extracting. NP Manager supports password-protected ZIP, 7Z and other formats. For a damaged archive, try Repair archive on a copy.
+
+### 7.6 How can I transfer files from my phone to a computer?
+
+- Sidebar → Tools → FTP service. Connect a computer FTP client to the address shown on your phone.
+- Sidebar → Tools → HTTP service. Open the phone’s address in a computer browser. Enable Allow file editing to browse, download, upload, rename, delete, create folders and copy, cut or paste files on the page.
+- Sidebar → Tools → LAN transfer. Select a device on the same network. You can also send text.
+- Connect a USB data cable and use normal file transfer.
+
+### 7.7 How can an AI assistant analyze an APK?
+
+Start APK MCP and connect a compatible client to the address on the phone. Ask the assistant to inspect app information, resources, layouts, strings, DEX/Smali or supported Flutter/Dart snapshots. Under MCP settings → Tool groups, choose file transfer, storage analysis, folder comparison, batch tasks, built-in Python and browser tools. See section 5.9 for browser access and screenshots, 5.10 for Python and the Help button at the top right of APK MCP for the complete tool reference.
+
+### 7.8 How do I change the language or night mode?
+
+Go to Settings → Appearance settings → Language. Choose the first option, Automatically detect, to follow the system. See section 6.2 for available languages.
+
+Under Appearance settings, let night mode follow the system dark theme, or switch themes from the main screen.
+
+### 7.9 Why are some folders read-only?
+
+Check Android permissions, the scope of the SAF grant, network permissions and whether the file system is read-only. Review the access method, renew the grant or use Root or Shizuku where available.
+
+### 7.10 Which Android versions are supported?
+
+Android 5.0 and later. Features may vary by Android version and vendor firmware.
+
+### 7.11 Why do TXT files open in the editor?
+
+The text editor is the default. Under Settings → Text editor, enable opening TXT in the reader by default, or choose Reading mode in the editor menu.
+
+### 7.12 What are the video gestures?
+
+Double-tap the center to pause or resume, the left to rewind 10 seconds or the right to advance 10 seconds. Swipe up or down on the left for brightness or on the right for volume. Swipe sideways to preview a position. Hold for temporary 2× speed. Use the top-right menu for subtitles, audio tracks and playback settings.
+
+### 7.13 How do I choose a default app for a file type?
+
+Long-press a file → Open with. Long-press a built-in tool or app icon and choose Set as default. Files with that extension will open directly. To change or remove a default, open Help → Manage in the chooser.
+
+### 7.14 How do I import or export a playlist?
+
+In My Music, open the top-right menu → Import playlist and choose an NP playlist file. Long-press a playlist → Share playlist to export as an NP playlist or M3U8. Using a folder as a playlist references its songs and leaves the files in place.
+
+### 7.15 What should I check before editing a database?
+
+Back up the file. If the owning app is running, force-stop it when prompted to avoid overwriting fresh data. SQLCipher databases are unsupported. On exit, confirm saving and, for an archived database, updating the archive.
+
+### 7.16 Why do Baidu Netdisk or Alibaba Cloud Drive logins fail over WebDAV?
+
+These providers lack official standard WebDAV endpoints. NP Manager includes a standard WebDAV client. To connect, first deploy a compatible gateway yourself, then enter the gateway’s address, port and credentials.
+
+## 8. Complete APK tool index
+
+Tap an APK in the file list, then tap Function in the app information window.
+
+| Function | Description |
+| --- | --- |
+| APK Cloner | Change the package name to install alongside the original. |
+| Obfuscate APK | Obfuscate DEX names. |
+| General editor | Open the general APK editor. |
+| XML translation mode | Translate XML string resources in bulk. |
+| Test signature check strength | Remove the signature check to test its strength. |
+| RES resource trim | Remove unused resources. |
+| Control flow obfuscation 8.0 | Obfuscate DEX control flow. |
+| DEX virtualization | Protect DEX using virtualization. |
+| APK DEX2C | Convert DEX to C for protection. |
+| APK VM protection | Protect the APK using a virtual machine. |
+| APK SO protection | Protect SO libraries. |
+| APK DEX2C PRO | Use enhanced DEX2C mode. |
+| Sign APK | Sign again with a selected key. |
+| Control flow deobfuscation | Attempt to restore the original control flow. |
+| RES obfuscation | Obfuscate resource names. |
+| RES deobfuscation | Try to undo resource obfuscation. |
+| APK pseudo-encryption | Change ZIP encryption flags. |
+| Remove APK pseudo-encryption | Restore ZIP encryption flags. |
+| Super obfuscation 4.0 | Combine obfuscation methods. |
+| DEX string decryption | Decrypt encrypted DEX strings. |
+| Encrypt resource files 3.0 | Encrypt APK resources. |
+| Encrypt asset file contents | Encrypt resource file contents. |
+| APK function extraction protector | Protect functions by extracting them. |
+| Inject file provider | Add a provider for access to app data. |
+| One-click app protection | Combine several protections. |
+| One-click random signing | Sign again with a random signature. |
+| APK alignment optimization | Align the APK with zipalign. |
+| Data reuse optimization | Reuse duplicate data inside the APK. |
+| Control flow obfuscation (milk) | Use an alternative control flow obfuscation method. |
+| Modify APK file times | Change entry timestamps. |
+| DEX obfuscation dictionary extraction | Extract the dictionary of obfuscated names. |
+| DEX deobfuscation | Try to reverse DEX obfuscation. |
+| Change package or class names | Replace DEX package and class names in bulk. |
+| Split / merge DEX | Split or combine DEX files. |
+| View signature | Inspect signature schemes and certificates. |
+| Add signature verification | Add signature checking to the APK. |
+| Set Entry from original APK | Read entry information from the original APK. |
+| Random SourceFile name | Randomize DEX SourceFile names. |
+| Decompile XML under RES | Decompile XML files in the res folder. |
+| APK string encryption | Encrypt APK strings. |
+| Remove debugging information | Remove DEX debug data. |
+| One-click functions | Open common one-click actions. |
+| Useless one-click function | Open other one-click actions. |
+
+## 9. Feedback and updates
+
+- [Official website](http://normalplayer.top)
+- For release notes, open the changelog on the official website.
+- To report an issue, open Settings → Other → Contact us or email 2863678687@qq.com.
+
+This manual changes with each release. If the instructions differ from what you see, follow the interface in your installed version.
