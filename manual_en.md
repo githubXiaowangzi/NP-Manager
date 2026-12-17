@@ -1,7 +1,7 @@
 # NP Manager User Manual
 
-- Version v3.2.21
-- Updated on 2026-12-16
+- Version v3.2.22
+- Updated on 2026-12-17
 - Android 5.0 or later
 
 This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature check removal are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
@@ -61,7 +61,7 @@ Long-press a file or folder for Copy, Move, Rename, Delete, Compress, Properties
 
 - Tap a folder to enter it. Tap the path at the top or press Back to go up one level.
 - Choose Set as home in the top menu to start here next time.
-- Keep frequently used folders in Bookmarks in the sidebar. Long-press a bookmark to rename or remove it.
+- Keep frequently used folders in Bookmarks in the sidebar. Long-press a bookmark to rename or remove it. Enable Show bookmarks in the sidebar under Settings → Appearance settings, then tap Bookmarks in the sidebar to expand or collapse the list. Swipe up from the bottom toolbar to open the complete bookmarks panel.
 
 ### 2.2 Copying and moving
 
@@ -161,9 +161,11 @@ Long-press a file and choose Properties.
 
 ### 2.11 Network storage
 
-Open Sidebar → Network → Add storage. Choose FTP, FTPS, SFTP, SMB, WebDAV or local storage via Android’s SAF file picker.
+Open Sidebar → Network → Add storage. Choose FTP, FTPS, SFTP, SMB, WebDAV, local storage via Android’s SAF file picker, or object storage for S3-compatible services.
 
 Enter the server address, port, username, password and path as prompted. FTPS also offers a certificate verification setting. Save the connection to browse, download, upload, rename and delete files from the network list.
+
+**Object storage.** In Add storage, choose Object storage. Providers are AWS S3 (generic), Alibaba Cloud OSS, Tencent Cloud COS, Huawei Cloud OBS, Qiniu Kodo and Cloudflare R2. Use the key fields shown for the selected provider and toggle their visibility as needed; switching providers changes the credential labels. For supported providers, tap the magnifier beside Bucket to list buckets and fill in the name and endpoint. Bucket lookup requires account-level listing permission; for Cloudflare R2, enter the account’s S3 API endpoint first. With bucket-scoped credentials, enter the connection manually. Endpoints use HTTPS unless you explicitly write `http://`. Advanced options set the signing region, path-style access (puts the bucket name in the URL path), a custom download domain bound to the bucket for public reads, and an HTTP proxy such as `192.168.1.100:8973`. Before saving, Test checks whether the initial path can be listed, or the bucket root when left blank. Provider permissions and charges for requests and data transfer still apply.
 
 The Add storage window also lets you group connections, import settings from a file and export all connections for migration.
 
@@ -255,6 +257,8 @@ Some tools require a signing key, output folder or mode. Back up the original AP
 
 When installing from network storage, NP Manager reads the remote file again and reopens app information if the preview cache has expired. Check the package name, version and signature before tapping Install again.
 
+To use another installer, long-press Install in the APK information window and select an app from the list. Long-press an app in that list to set it as the default system installer or open its app details. You can also change the default under Settings → APK settings → Custom system installer app.
+
 ### 3.2 Common actions
 
 **Sign APK**
@@ -333,7 +337,7 @@ Tap a text file or long-press a file and choose Edit text.
 - Expand groups in the symbols panel, including in night mode.
 - Undo, redo, search, replace and go to a line.
 - Detect encoding, save as a new file and reset the encoding used to load or save.
-- Preview Markdown and HTML. Disable automatic preview in Settings. In Markdown, tap the compass for the contents. Long names and links wrap in tables. Swipe across wide tables to scroll.
+- Preview Markdown and HTML. Disable automatic preview in Settings. In Markdown, tap the compass for the contents. Long names and links wrap in tables. Swipe across wide tables to scroll. Markdown preview supports offline LaTeX math with KaTeX (`$...$` inline and `$$...$$` display) and Pandoc-style simple tables. Inline math is parsed only within one line and outside inline code. Long formulas scroll horizontally, and exported HTML inlines the math styles.
 - Compare text side by side or in compact view. Ignore leading and trailing whitespace, spaces, blank lines or case.
 - The translation button offers online translation and, on supported devices, system translation via Xiaomi XiaoAI Vision. Other devices show only online translation.
 - Convert between Java and Smali.
@@ -435,7 +439,8 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - Drag to preview frames, slide up for finer seeking and pinch to zoom. Choose Listen in background to switch apps or enable Keep listening when leaving the player in playback settings.
 - Select audio and video files together, hold the selection and choose Tools → Listen to selected media in order. Tap a queue item to switch, drag to reorder or enable looping. Continue watching restores the queue and position. For batch conversion see 5.13.
 - The top-right menu offers link copying, direct-link downloads, properties, tools, tracks, subtitle loading and settings, Open with, Continue watching, playback settings, floating window and deletion.
-- Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation and aspect ratio.
+- Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation and aspect ratio. You can also enable Show the background video playback bar. When enabled, a movable floating bar appears on the file screen while listening in the background; after dragging it to a position, it stays reachable when you reopen the file screen or rotate the device.
+- The Video properties menu item shows the full path and other source details. Long-press the path or any row to copy it.
 - Video tools support transcoding, trimming with optional precise re-encoding, stream extraction for audio or video and custom commands.
 - Auto-rotation starts off. Floating windows need overlay permission. Properties and video tools are unavailable for network video.
 
@@ -446,13 +451,15 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - After creating a playlist from a folder, open its folder sync settings. Enable automatic sync, include subfolders, filter by minimum duration and extension or restore excluded songs. Unlinking can keep the songs in the playlist and leaves source files intact.
 - Search with Pinyin, queue a song next or last and locate the current track. In player and lyrics settings choose a vinyl or minimal layout, change alignment and enable word highlighting. Translations and transliterations depend on the lyrics provided.
 - In Sidebar → Tools → Streaming, enter a URL. Automatic mode selects a player based on the tracks. Save online music to favorites or playlists. If a link expires, supply a working URL.
-- The player offers a queue, shuffle, repeat, lyrics (matching .lrc or embedded), equalizer, speed, sleep timer, favorites, playlists and background playback.
+- The player offers a queue, shuffle, repeat, lyrics (matching .lrc or embedded), equalizer, speed, sleep timer, favorites, playlists and background playback. The bottom bar provides Lyrics, My Music, Favorite and More; the sleep timer and other options live under More, and My Music returns to the library.
+- Under More, Properties shows the source address, title, artist, album and duration, and lets you copy the link or source path. More also toggles Play alongside other apps; when enabled, music does not interrupt sound from other apps.
+- In the play queue, long-press a track and choose Remove from play queue, or remove a track from a playlist. In the confirmation dialog you can select Also permanently delete the source file. Local and accessible network files are deleted permanently, and the track leaves the queue or playlist only after deletion succeeds. Items in the Recycle Bin cannot be deleted this way.
 - Tap the volume icon to change system media volume with the slider, plus and minus buttons or 20%, 40%, 60% and 80% presets. Tap mute again to restore the last audible level. Undo restores the level from before you opened the panel.
 - Tap lyrics to return to the record view. Double-tap a line to seek to it. Scrolling highlights a line, which you can tap to jump. Adjust timing in 0.5-second steps.
 - The top shows the file name by default, while the cover area prefers song tags. In the top-right menu → Title display, choose song info (title · artist) or file name without extension.
 - Open Audio tools from the library menu or Tools in the player. Convert to MP3, extract tracks, trim, merge, fade in or out, change speed, normalize loudness or split at silence. Tags and cover edits MP3 (ID3) and FLAC titles, artists, albums, years, track numbers, genres, composers, lyricists, comments and embedded lyrics.
 - The home screen widget shows cover art and lyrics in light and dark themes. Preview it when adding it.
-- Customize the mini player’s text and background colors.
+- Customize the mini player’s text and background colors. In mini player settings you can enable Show outside the app and Show floating lyrics, and open Floating lyrics style for a preview. Adjust the lyrics background opacity and colors separately, and drag the bar or lyrics in the preview to reposition both together. In the floating overlay, dragging the bar or lyrics moves them together. Lyrics stick to the bar automatically (below it when there is room, otherwise above), stay centered with the bar and fit their text width.
 - Online songs cannot use local lyrics. Tags are read-only for unsupported formats. Download direct-link audio before using audio tools. The default Favorites playlist cannot be renamed or deleted.
 
 ### 4.13 Database editor
@@ -741,6 +748,7 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 - Show folder aliases.
 - Show custom folder badges.
 - Adjust the bottom toolbar’s lower margin.
+- Show bookmarks in the sidebar: when enabled, tap Bookmarks in the sidebar to expand or collapse the list; swiping up from the bottom toolbar still opens the complete bookmarks panel.
 - Items hidden in NP lets you restore multiple items at once. See 2.7.
 
 ### 6.3 Network storage
@@ -762,6 +770,7 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 
 - Show a menu for video files or play them directly.
 - Create a `.bak` backup before modifying a file.
+- Keep multiple APK backups: when enabled, APK edits are saved as numbered backups `.bak1`, `.bak2`, `.bak3` and so on without replacing existing backups. Create backups must also be enabled.
 - Customize the NP folder used as the default working directory.
 - Internal storage path only changes where the sidebar shortcut opens. Clear it to restore the system default. If the folder is inaccessible, NP opens the default folder.
 
@@ -783,11 +792,22 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 - Install APKs with Dhizuku.
 - Install APK/APKS/XAPK/APKM with Root.
 - Confirm the version before installation.
-- Customize the installation source and system installer app.
+- Customize the installation source and system installer app. You can also long-press Install in the APK info window to pick an installer app, and long-press an app there to set it as the default system installer.
 - Show the APK function menu in one or two columns.
 - Configure Jar2Dex.
 
-### 6.8 Other
+### 6.8 Backup and restore
+
+Open Settings → Backup and restore for Create backup, Restore backup and Delete cloud backup.
+
+- Creating a backup first chooses where to save it (locally, to the cloud or both), then lets you tick items: app preferences, bookmarks, APK tool settings, default open with, playlists and favorites, network storage, signing files, VNC profiles, SSH connections and the editor symbol bar. App preferences cover appearance, file lists, search, editors, reading and player options; terminal and editor preferences are included as well.
+- Local backups are ZIP files. Backups with network storage, signing files, VNC or SSH data can use a password of at least six characters, or choose No password (unencrypted). Anyone who obtains an unencrypted backup can read server addresses, passwords and key files. Importing an encrypted backup requires the original password.
+- Cloud backup requires an active donation membership for the current account. Each account has 2 MiB in total for up to 20 cloud backups. Cloud data may be lost, so keep a separate local backup of important data. When space or the version limit is full, confirm to remove the oldest cloud backup and save the current one.
+- Before restoring, you can select Merge with local data to keep bookmarks, default open-with bindings, playlists and tracks unique to this device while updating matching records, saved preferences and same-named APK tool settings. Without merge, selected preferences, bookmarks, open-with bindings and playlists replace current data; APK tool settings only overwrite same-named files. Playlist paths must be available on this device.
+- When restoring network storage, VNC, signing files and SSH, connections or devices with the same ID are updated; same-named signing files with different contents are saved alongside instead of overwritten. Uppercase network storage type settings from older versions are also supported.
+- Delete cloud backup lists the account’s history. Tick versions to delete them permanently or delete all. Select all only marks items and never deletes immediately. If creating a backup fails, the part picker reopens with your previous selection so you can adjust and retry.
+
+### 6.9 Other
 
 - User manual and official website.
 - User agreement and privacy policy.
