@@ -161,10 +161,10 @@
         <!-- ========== Part 2: tool reference ========== -->
         <div class="card">
             <h2>Available tools</h2>
-            <p style="margin-bottom:16px;">All groups are on by default. In MCP settings, open Tool groups and choose Basics only, then enable the groups you need. If Python is missing, enable Shell and Python and refresh the tool list in your client. Changes take effect immediately. Calling a disabled tool returns TOOL_DISABLED.</p>
+            <p style="margin-bottom:16px;">All groups are on by default except Remote servers (SSH/SFTP), which stays off until you enable it in MCP settings &gt; Tool groups. Other groups can be trimmed with Basics only and enabled as needed. If Python or TermEx tools are missing, enable Shell and Python and refresh the tool list in your client. Changes take effect immediately. Calling a disabled tool returns TOOL_DISABLED.</p>
 
             <div class="tool-grid">
-                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">Open app</a><a href="#grp-2" data-target="grp-2">Inspect</a><a href="#grp-3" data-target="grp-3">Edit content</a><a href="#grp-4" data-target="grp-4">Dex</a><a href="#grp-5" data-target="grp-5">SO libs</a><a href="#grp-6" data-target="grp-6">Build &amp; install</a><a href="#grp-7" data-target="grp-7">Sessions</a><a href="#grp-8" data-target="grp-8">Files</a><a href="#grp-9" data-target="grp-9">Helpers</a></nav>
+                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">Open app</a><a href="#grp-2" data-target="grp-2">Inspect</a><a href="#grp-3" data-target="grp-3">Edit content</a><a href="#grp-4" data-target="grp-4">Dex</a><a href="#grp-5" data-target="grp-5">SO libs</a><a href="#grp-6" data-target="grp-6">Build &amp; install</a><a href="#grp-7" data-target="grp-7">Sessions</a><a href="#grp-8" data-target="grp-8">Files</a><a href="#grp-9" data-target="grp-9">Helpers</a><a href="#grp-10" data-target="grp-10">Remote</a></nav>
                 <div class="tool-group" id="grp-1">
                 <div class="tool-group-title">Step 1 &middot; Open the app<small>Every APK workflow starts here</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
@@ -322,13 +322,13 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_common_edit</div>
-                    <div class="tool-desc">Changes settings such as app name, version name and icon in one sentence; every write is read back and verified, so there are no fake successes.</div>
+                    <div class="tool-desc">Changes settings such as app name, version name and icon in one sentence; every write is read back and verified, so there are no fake successes. Signing follows the Auto-Sign setting: when off, the output keeps the source legacy v1 data without re-signing and the default name gains an _unsigned suffix.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_package_name</div>
-                    <div class="tool-desc">Changes the app's package name (its identity), useful when several builds must be installed side by side for testing. Every leftover occurrence of the old package in the manifest (file, line, attribute) is listed, so no manual global search is needed. For a random package name unrelated to the original, just enable the random option (the generated name is equally valid and works on Android 5+).</div>
+                    <div class="tool-desc">Changes the app's package name (its identity), useful when several builds must be installed side by side for testing. Every leftover occurrence of the old package in the manifest (file, line, attribute) is listed, so no manual global search is needed. For a random package name unrelated to the original, just enable the random option (the generated name is equally valid and works on Android 5+). Signing follows the Auto-Sign setting: when off, the output keeps the legacy v1 data without re-signing and the default name gains an _unsigned suffix.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -510,25 +510,25 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build</div>
-                    <div class="tool-desc">Packages and signs the session changes and shows the real patch path or the reason for re-encoding; automatic cleanup can be skipped for one run, and cleanup protects the APK just produced. Pass outputPath to drop the artifact straight into the target directory and save a copy; the build includes every gate, so a successful artifact is the authoritative result and no extra edit check is needed. Historic failures count only real write failures &mdash; bad arguments or encoding/version guards do not.</div>
+                    <div class="tool-desc">Packages the session changes and, following the app Auto-Sign setting, either signs the output or (when the setting is off) publishes it unsigned with the source's legacy v1 signature data kept as-is (not installable, default name uses _unsigned; call np_sign_apk if you need a signature). Shows the real patch path or the reason for re-encoding; automatic cleanup can be skipped for one run, and cleanup protects the APK just produced. Pass outputPath to drop the artifact straight into the target directory and save a copy; the build includes every gate, so a successful artifact is the authoritative result and no extra edit check is needed. Historic failures count only real write failures &mdash; bad arguments or encoding/version guards do not.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build_plan</div>
-                    <div class="tool-desc">Shows pending changes, check results and recommendations before building; automatic cleanup candidates can be previewed without deleting files or changing preferences.</div>
+                    <div class="tool-desc">Shows pending changes, check results and recommendations before building; willSign follows the app Auto-Sign setting (false warns that the build will be unsigned); automatic cleanup candidates can be previewed without deleting files or changing preferences.</div>
                     <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sign_apk</div>
-                    <div class="tool-desc">Signs an APK &mdash; an unsigned APK cannot be installed; use it when a different signature is wanted after a build. .apks/.xapk/.apkm bundles re-sign every inner APK and are repacked.</div>
+                    <div class="tool-desc">Signs an APK &mdash; an unsigned APK cannot be installed. Explicit signing tool: it always signs regardless of the Auto-Sign setting, so use it after an unsigned build or when a different signature is wanted. .apks/.xapk/.apkm bundles re-sign every inner APK and are repacked.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_install</div>
-                    <div class="tool-desc">Installs or reinstalls an APK; a system confirmation dialog needs a human, and the result keeps the pre- and post-install states plus the related task, stating clearly when something cannot be confirmed. A .apks/.xapk/.apkm bundle can be installed directly.</div>
+                    <div class="tool-desc">Installs or reinstalls an APK; a system confirmation dialog needs a human, and the result keeps the pre- and post-install states plus the related task, stating clearly when something cannot be confirmed. Unsigned outputs and stale legacy-v1 outputs are detected by content (copied/renamed files and other editing-tool outputs included) and rejected with a clear error telling you to sign with np_sign_apk first. A .apks/.xapk/.apkm bundle can be installed directly. Install failures and timeouts include the underlying system reason (for example INSTALL_FAILED_INSUFFICIENT_STORAGE), the PackageInstaller status and a free-space probe; when free space is smaller than the APK size the install fails fast instead of only reporting a timeout.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -911,13 +911,23 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">Runs device shell commands. Use np_python_run for the bundled Python interpreter.</div>
+                    <div class="tool-desc">Runs device shell commands. Use np_python_run for Python, np_ffmpeg_run for FFmpeg, and np_termex_run for Bash/BusyBox from their extension packs.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_python_run</div>
-                    <div class="tool-desc">With your approval, runs scripts in Python 3.11 (32-bit) or 3.13 (64-bit).</div>
+                    <div class="tool-desc">With your approval, runs scripts in Python 3.11 (32-bit) or 3.13 (64-bit) from the Python extension pack. Install or update the pack in terminal settings first. Long runs can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install prompt or notification.</div>
+                    <span class="tool-tag destructive">Write</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_ffmpeg_run</div>
+                    <div class="tool-desc">With your approval, runs FFmpeg from the FFmpeg extension pack (same binary as the terminal ffmpeg command) on media and animated images. Install or update the pack in terminal settings first. Arguments are passed as exact argv tokens, so paths with spaces need no quotes. Long transcodes can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install prompt or notification.</div>
+                    <span class="tool-tag destructive">Write</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_termex_run</div>
+                    <div class="tool-desc">With your approval, runs GNU Bash 5.3 or a BusyBox 1.38 applet from the TermEx terminal tools extension pack (same binaries as the terminal bash/busybox commands). Install or update the pack in terminal settings first. program defaults to bash and can also be busybox or an applet such as awk, sed, grep, find, tar, unzip, wget or vi; args are passed as exact argv tokens for that program. Long commands can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install notification.</div>
                     <span class="tool-tag destructive">Write</span>
                 </div>
                 <div class="tool-item">
@@ -954,6 +964,29 @@
                     <div class="tool-desc">Counts calls, elapsed time and the slowest calls for a phase-by-phase review; the workspace ledger survives restarts, background job time is listed separately, and the call span and cumulative time are shown apart. Local-file calls without a workspace are disclosed separately; time-window queries no longer report an easily misread coverage rate but two absolute numbers &mdash; calls attributed to the window and process-level calls in this pool (the local pool has no per-call timestamps) &mdash; and the local-call semantics note is kept even in compact mode.</div>
                     <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-10-08</span>
+                </div>
+                    </div>
+                </div>
+                <div class="tool-group" id="grp-10">
+                <div class="tool-group-title">Remote servers (SSH/SFTP)<small>Off by default; enable in Tool groups</small><span class="chev" aria-hidden="true"></span></div>
+                    <div class="tool-group-body">
+                <div class="tool-item">
+                    <div class="tool-name">np_remote_profiles</div>
+                    <div class="tool-desc">Lists saved SFTP storages and SSH terminal profiles (read-only, never showing passwords or private keys) with usable ids (sftp:... or ssh:...), host, port, username, auth method and whether a host-key trust record exists. On the first connection to a host, MCP trusts and records its key fingerprint automatically (TOFU); a later key change is rejected.</div>
+                    <span class="tool-tag">Read-only</span>
+                        <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_ssh_exec</div>
+                    <div class="tool-desc">Runs a command on a remote server through a saved SSH/SFTP profile (no PTY; returns exit code, stdout/stderr, truncation and timeout flags). High-risk command segments require explicit user consent via confirm=true; dryRun=true only classifies risks without connecting. On the first connection to a host the host key is trusted and its fingerprint recorded automatically (TOFU, response carries autoTrustedHostKey); a later key change is rejected with both fingerprints. On timeout a separate channel on the same connection sends TERM/KILL to the command pid (best-effort; processes that trap signals or detach children may survive).</div>
+                    <span class="tool-tag destructive">Write</span>
+                        <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_sftp</div>
+                    <div class="tool-desc">Read-only server file access over SFTP: list directories, stat metadata and read UTF-8 text with size caps and truncation flags. Write, delete and rename operations are not available in this version; host-key trust rules match np_ssh_exec.</div>
+                    <span class="tool-tag">Read-only</span>
+                        <span class="tool-birth">2026-12-19</span>
                 </div>
                     </div>
                 </div>

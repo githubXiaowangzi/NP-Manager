@@ -1,7 +1,7 @@
 # NP Manager User Manual
 
-- Version v3.2.22
-- Updated on 2026-12-17
+- Version v3.2.23
+- Updated on 2026-12-19
 - Android 5.0 or later
 
 This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature check removal are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
@@ -125,7 +125,7 @@ Searching contents reads the files and can take much longer in large folders.
 - In the top menu, choose Sort by name, size, time or type. Select Applies only to this folder to remember the order and reverse setting here. Other folders keep each pane’s default order. Reopen the sort menu and clear the override to reset it.
 - Inside archives, folder size includes all files within the folder.
 - Top menu → Filter narrows the list by file type.
-- Toggle Hidden files in the top menu to show or hide names beginning with a dot.
+- Toggle Hidden files in the top menu to show or hide names beginning with a dot. The file and folder counts at the top of the folder refresh when you toggle it.
 - Hold a file or folder and choose Tools → Hide in NP. NP omits the path from file lists and searches. Its name and contents stay intact and other apps can still access it. To restore one or more items, select them under Settings → Appearance settings → Items hidden in NP. The Hidden files toggle only controls names starting with a dot.
 
 ### 2.8 Folder aliases
@@ -296,6 +296,7 @@ Open Sidebar → Tools → App Management.
 - Long-press or use the menu to share an app, open Android app details or export an app inventory.
 - The top menu lets you select all, invert or clear the selection and sort.
 - Hiding or restoring installed apps requires Root or Dhizuku. Restore an app using the same access method used to hide it. Hide in NP in the file list applies only to files and folders.
+- Without Root or Shizuku, uninstalling opens the system uninstall screen.
 
 ### 3.4 Editing files inside an APK
 
@@ -338,6 +339,7 @@ Tap a text file or long-press a file and choose Edit text.
 - Undo, redo, search, replace and go to a line.
 - Detect encoding, save as a new file and reset the encoding used to load or save.
 - Preview Markdown and HTML. Disable automatic preview in Settings. In Markdown, tap the compass for the contents. Long names and links wrap in tables. Swipe across wide tables to scroll. Markdown preview supports offline LaTeX math with KaTeX (`$...$` inline and `$$...$$` display) and Pandoc-style simple tables. Inline math is parsed only within one line and outside inline code. Long formulas scroll horizontally, and exported HTML inlines the math styles.
+- HTML, Markdown and JSON previews no longer show a loading dialog, avoiding freezes while content is being processed.
 - Compare text side by side or in compact view. Ignore leading and trailing whitespace, spaces, blank lines or case.
 - The translation button offers online translation and, on supported devices, system translation via Xiaomi XiaoAI Vision. Other devices show only online translation.
 - Convert between Java and Smali.
@@ -387,9 +389,9 @@ The function view links positions across pseudocode, assembly and the control fl
 
 **Inspect Dart information in Flutter apps**
 
-1. Open an SO with a Dart AOT snapshot, usually `libapp.so`, and choose Browse Dart in the browser view.
-2. Choose classes, methods, fields, strings, object pool, references or calls and filter by keyword. If several names refer to the same code, tap an alias to view or copy it.
-3. Only strings marked Edit can be changed. Keep the encoding and byte length, avoid control characters and duplicate constants. All references to the string are affected. Hash lookups may change, so test on a copy first.
+1. Open an SO with a Dart AOT snapshot, usually `libapp.so`, and choose Browse Dart in the browser view. Dart 2.15 legacy, 2.17/2.18, 2.19, 32-bit 3.x and Aion custom-engine snapshots are supported; 32-bit Flutter snapshots can also be parsed.
+2. Choose classes, methods, fields, strings, object pool, references or calls and filter by keyword. If several names refer to the same code, tap an alias to view or copy it. Global search also finds Dart AOT string constants and function names.
+3. The constants page shows and edits Dart AOT string constants. The references page lists call sites and object pool entries; tap one to jump there, and step through them with the bottom reference bar. Only strings marked Edit can be changed. Keep the encoding and byte length, avoid control characters and duplicate constants. All references to the string are affected. Hash lookups may change, so test on a copy first.
 
 Available details depend on the snapshot version and remaining symbols. If the instruction table cannot be parsed, the ELF index is still available.
 
@@ -435,13 +437,16 @@ Available details depend on the snapshot version and remaining symbols. If the i
 
 ### 4.11 Video playback
 
-- Tap a video. Double-tap the center to pause or resume, or the left or right side to seek back or forward 10 seconds. Swipe vertically on the left for brightness or on the right for volume. Swipe horizontally to preview a position. Hold for temporary 2× playback.
+- Tap a video. Double-tap the center to pause or resume, or the left or right side to seek back or forward 10 seconds. Swipe vertically on the left for brightness or on the right for volume. Swipe horizontally to preview a position. Hold to boost playback speed temporarily (choose 2x, 3x or 4x in playback settings). Pinch to zoom the picture and drag it; after zooming, drag with one finger to pan. Double-tap to restore the original picture. The bottom speed panel fine-tunes from 0.25x to 4.00x, and the top-right menu offers Audio effects (bass boost and loudness).
+- Built-in software decoding: local or SAF files in RM, RMVB, WMV, ASF, AVI, DivX, FLV and F4V formats fall back to the built-in libav decoder when the system lacks a container or decoder. Stalled or failed software playback offers retry or Open with.
+- When the device lacks a decoder for AC3, EAC3, DTS and similar audio tracks, local videos can play PCM decoded live by the FFmpeg extension pack's foreground service. You can also choose Audio to AAC (Fast) in the confirmation dialog to copy video and subtitles and convert only the audio track to AAC, usually in a few seconds. Both options require the FFmpeg extension pack.
 - Drag to preview frames, slide up for finer seeking and pinch to zoom. Choose Listen in background to switch apps or enable Keep listening when leaving the player in playback settings.
 - Select audio and video files together, hold the selection and choose Tools → Listen to selected media in order. Tap a queue item to switch, drag to reorder or enable looping. Continue watching restores the queue and position. For batch conversion see 5.13.
-- The top-right menu offers link copying, direct-link downloads, properties, tools, tracks, subtitle loading and settings, Open with, Continue watching, playback settings, floating window and deletion.
-- Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation and aspect ratio. You can also enable Show the background video playback bar. When enabled, a movable floating bar appears on the file screen while listening in the background; after dragging it to a position, it stays reachable when you reopen the file screen or rotate the device.
+- The top-right menu offers link copying, direct-link downloads, properties, tools, tracks, subtitle loading and settings, Open with, Continue watching, playback settings, floating window and deletion. For videos with a savable source, it also shows My Videos, Favorite and Add to playlist.
+- Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation, aspect ratio and the long-press boost speed (2x/3x/4x). You can also enable Show the background video playback bar. When enabled, a movable floating bar appears on the file screen while listening in the background; after dragging it to a position, it stays reachable when you reopen the file screen or rotate the device.
 - The Video properties menu item shows the full path and other source details. Long-press the path or any row to copy it.
 - Video tools support transcoding, trimming with optional precise re-encoding, stream extraction for audio or video and custom commands.
+- Removing a video from a My Videos playlist can also permanently delete its source file. See 4.15.
 - Auto-rotation starts off. Floating windows need overlay permission. Properties and video tools are unavailable for network video.
 
 ### 4.12 Music player and library
@@ -452,14 +457,16 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - Search with Pinyin, queue a song next or last and locate the current track. In player and lyrics settings choose a vinyl or minimal layout, change alignment and enable word highlighting. Translations and transliterations depend on the lyrics provided.
 - In Sidebar → Tools → Streaming, enter a URL. Automatic mode selects a player based on the tracks. Save online music to favorites or playlists. If a link expires, supply a working URL.
 - The player offers a queue, shuffle, repeat, lyrics (matching .lrc or embedded), equalizer, speed, sleep timer, favorites, playlists and background playback. The bottom bar provides Lyrics, My Music, Favorite and More; the sleep timer and other options live under More, and My Music returns to the library.
-- Under More, Properties shows the source address, title, artist, album and duration, and lets you copy the link or source path. More also toggles Play alongside other apps; when enabled, music does not interrupt sound from other apps.
+- Under More, Properties shows the source address, title, artist, album and duration, and lets you copy the link or source path. Long-press a local song in the library or a playlist and choose Show in file list to locate it.
+- Open Playback & display settings in the More menu to switch Keep player screen on, Desktop lyrics, Lock desktop lyrics, Volume balance, Play alongside other apps and Smart transition (fade in and out between tracks). Desktop lyrics are off by default. Turning them on also enables floating display and asks for overlay permission; when timed lyrics are available they replace the mini player with the current line and translation (white text with shadow). Tap the lyrics to expand a control bar (close, lock, previous, play/pause, next, settings). Drag the lyrics to move them and remember the position; Lock desktop lyrics prevents dragging.
+- Choose Landscape in the More menu to force landscape playback, with the vinyl on the left and lyrics on the right on screen, while the screen stays on. Back or Exit landscape restores automatic rotation first.
 - In the play queue, long-press a track and choose Remove from play queue, or remove a track from a playlist. In the confirmation dialog you can select Also permanently delete the source file. Local and accessible network files are deleted permanently, and the track leaves the queue or playlist only after deletion succeeds. Items in the Recycle Bin cannot be deleted this way.
 - Tap the volume icon to change system media volume with the slider, plus and minus buttons or 20%, 40%, 60% and 80% presets. Tap mute again to restore the last audible level. Undo restores the level from before you opened the panel.
 - Tap lyrics to return to the record view. Double-tap a line to seek to it. Scrolling highlights a line, which you can tap to jump. Adjust timing in 0.5-second steps.
 - The top shows the file name by default, while the cover area prefers song tags. In the top-right menu → Title display, choose song info (title · artist) or file name without extension.
 - Open Audio tools from the library menu or Tools in the player. Convert to MP3, extract tracks, trim, merge, fade in or out, change speed, normalize loudness or split at silence. Tags and cover edits MP3 (ID3) and FLAC titles, artists, albums, years, track numbers, genres, composers, lyricists, comments and embedded lyrics.
 - The home screen widget shows cover art and lyrics in light and dark themes. Preview it when adding it.
-- Customize the mini player’s text and background colors. In mini player settings you can enable Show outside the app and Show floating lyrics, and open Floating lyrics style for a preview. Adjust the lyrics background opacity and colors separately, and drag the bar or lyrics in the preview to reposition both together. In the floating overlay, dragging the bar or lyrics moves them together. Lyrics stick to the bar automatically (below it when there is room, otherwise above), stay centered with the bar and fit their text width.
+- Customize the mini player’s text and background colors. In mini player settings you can enable Show outside the app and Show floating lyrics, and open Floating lyrics style for a preview. Adjust the lyrics background opacity and colors separately, and drag the bar or lyrics in the preview to reposition both together. In the floating overlay, dragging the bar or lyrics moves them together. Lyrics stick to the bar automatically (below it when there is room, otherwise above), stay centered with the bar and fit their text width. When there are no timed lyrics, the mini player is shown; when Desktop lyrics is enabled and timed lyrics exist, the desktop lyrics are shown instead.
 - Online songs cannot use local lyrics. Tags are read-only for unsupported formats. Download direct-link audio before using audio tools. The default Favorites playlist cannot be renamed or deleted.
 
 ### 4.13 Database editor
@@ -479,6 +486,24 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - In the chooser, open Help → Manage to review or remove defaults.
 - Defaults require an extension and exclude network files, archive entries and APKs. Removing the selected app restores normal selection.
 
+### 4.15 My Videos and playlists
+
+Open My Videos from the sidebar or Tool center, or choose My Videos in the video player's top-right menu. The library has five tabs: Playlists, Recently played, All videos, Search and Folders.
+
+- The default Favorites playlist stores videos favorited from the player menu and cannot be renamed or deleted. The top-right menu offers New playlist and Use folder as playlist. A folder playlist scans videos in that folder and its subfolders and stores their paths; use Refresh in the playlist menu to scan again. Deleting a playlist does not delete video files.
+- Inside a playlist, the top-right menu provides Play all, Add local videos, Add online video (enter an http/https direct URL and an optional title), Sort, Rename, Clear and Delete; folder playlists also offer Refresh. The top shows the video count and total duration, and you can search by title or file name.
+- Long-press a video to play, favorite it or add it to another playlist. Local and accessible videos also offer Show in file list and Remove. When removing from a playlist, tick Also permanently delete the source file in the confirmation dialog: local or accessible network files are deleted first and the entry is removed only after deletion succeeds. Missing files are removed directly.
+- The video player's top-right menu shows Favorite and Add to playlist for videos whose source can be saved. When a Favorites list or playlist contains only one video, the next episode no longer jumps to another video in the same folder.
+
+### 4.16 Batch stream checking
+
+Open Sidebar → Tools → Streaming and tap Batch check at the top right. The current URL is filled in automatically.
+
+- Enter one http/https address per line, or tap Import to choose a text file up to 1 MB or Paste from the clipboard. Check settings sets concurrency, per-URL timeout and Deep check (verify the first HLS segment).
+- Tap Start check to probe each address; stop at any time. Results mark each line as working, dead, invalid or skipped and explain HTTP status, timeout, non-media response or unavailable segment. Non-HTTP lines are skipped and kept unchanged.
+- After checking, tap Remove dead addresses to drop dead or invalid entries (the confirmation shows how many will be removed and kept), keeping working and skipped lines. Copy or Export the cleaned text, or tap a working address to play it.
+- Batch check only sends network requests and does not edit your original text until you choose to remove, copy or export.
+
 ## 5. Toolbox
 
 Open Tools in the sidebar. Use Tool center to choose which tools appear there.
@@ -487,7 +512,7 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 | --- | --- |
 | App Management | Manage installed apps and extract APKs. |
 | Toolbox | Open common file and encoding utilities. |
-| APK MCP | Let an AI assistant inspect, analyze or process APKs through an MCP client. Enable groups for file transfer, storage analysis, folder comparison, batch tasks, built-in Python and browser actions as needed. |
+| APK MCP | Let an AI assistant inspect, analyze or process APKs through an MCP client. Enable groups for file transfer, storage analysis, folder comparison, batch tasks, the Python extension pack and browser actions as needed. |
 | FTP service | Access device files from a computer over FTP. |
 | HTTP service | Access device files in a browser. |
 | Downloader | Run multithreaded, resumable HTTP/HTTPS downloads with HLS/DASH video, quality limits and remote tasks. |
@@ -501,7 +526,7 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 | Java2Smali | Compile Java code to Smali. |
 | Smali grammar | Look up instructions and syntax. |
 | Network tools | Build requests and inspect responses. |
-| Terminal emulator | Run commands and scripts. Adjust font size with the volume keys. Both 32-bit and 64-bit builds include Python (5.10). |
+| Terminal emulator | Run commands and scripts. Adjust font size with the volume keys. Python is provided by an on-demand extension pack (5.10). |
 | Activity recording | Record the foreground app’s current Activity. |
 | Layout Viewer | Inspect the screen layout hierarchy. Requires the accessibility service. |
 | Screen color picker | Read the color of a screen pixel. |
@@ -513,6 +538,7 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 | Timestamp conversion | Convert between timestamps and calendar dates and times. |
 | Stream player | Play media from a network URL. |
 | My Music | Play local and online music, manage playlists, edit tags and embedded lyrics, use the equalizer, mini player and widget. |
+| My Videos | Video playlists, favorites, recently played, search and folder library. See 4.15. |
 | Audio toolbox | Convert, trim, merge, change speed, normalize loudness and edit tags and covers. |
 | Edit image | Crop, rotate, flip and resize. |
 | Image tools | Base64, compression, conversion, slicing, QR codes and barcodes, PDF creation, stitching, batch processing, SVG and EXIF. |
@@ -677,7 +703,11 @@ VNC itself supports unauthenticated access or VNC password authentication. Serve
 
 ### 5.10 Running Python locally or through APK MCP
 
-Python is built in on phones and emulators. The interpreter depends on the running NP Manager build. The 32-bit build uses Python 3.11 even on a 64-bit system.
+Python is provided as a separately downloaded extension pack (player.normal.python). Typing `python` in the terminal prompts for it, or you can install and check for updates in Terminal settings → Extension packs → Python extension pack. The pack is signed with the same certificate as the main app and its sha256, package name, version and signature are verified before installing; it requires no storage permission. The interpreter depends on the running NP Manager build. The 32-bit build uses Python 3.11 even on a 64-bit system. Pack v1.0.2 bundles pip and ensurepip: run `pip`/`pip3` (or `python -m pip`) in the terminal to install or remove third-party packages.
+
+Terminal settings → Extension packs also offers the FFmpeg extension pack and the Terminal tools pack (TermEx, player.normal.termex). Once installed, the terminal provides GNU Bash 5.3 and BusyBox (ash, coreutils, grep, sed, awk, find, xargs, tar, unzip, wget, vi and 200+ more applets); since v1.0.2 `wget` is GNU wget with HTTPS and certificate verification (`busybox wget` still supports http/ftp only). Opening the terminal without TermEx prompts to install it; once cancelled it is not prompted again automatically, and you can install or check for updates any time in Extension packs → Terminal tools pack. Long-press an extension item for details or uninstall. Installing the FFmpeg extension pack makes the `ffmpeg` command available in the terminal; APK MCP calls the same pack with `np_ffmpeg_run`, where `args` is passed as an exact argument list and paths with spaces are supported.
+
+In Extension packs, tapping an uninstalled item shows the install prompt; tapping an installed item checks for updates. When an update is available, the dialog shows the new version, package size, release date and changelog, with Later, Ignore this version or Download and install. Python, FFmpeg and TermEx packs use the same certificate verification and require no storage permission. Long-press an item to view its status, package name, version, signature check, size and native library folder, or uninstall it; after uninstalling, related terminal and MCP features are unavailable until it is installed again.
 
 | NP Manager architecture | Built-in version |
 | --- | --- |
@@ -692,7 +722,9 @@ In local and SSH terminals, use font settings to import a TTF or OTF file. A fai
 2. Enter `python` or `python3` for interactive mode. Type `print(6 * 7)` to see `42` and `exit()` to return to the shell.
 3. Run `python "/sdcard/Download/hello.py"` at the shell prompt. Substitute your script path and quote paths or arguments containing spaces.
 
-**Through APK MCP**, the client calls the same interpreter with `np_python_run`. If missing, enable Shell and Python under APK MCP → Settings → Tool groups, then refresh the client’s tool list. This also enables shell command tools.
+**Through APK MCP**, the client calls the same interpreter with `np_python_run`. A missing or untrusted extension pack returns `PYTHON_UNAVAILABLE`; install or update the Python extension pack in terminal settings first. If the tool is missing, enable Shell and Python under APK MCP → Settings → Tool groups, then refresh the client’s tool list. This also enables shell command tools.
+
+**Through APK MCP**, clients run Bash or BusyBox with `np_termex_run` from the Terminal tools pack: `program` defaults to `bash` and can be `busybox` or an applet such as `awk`, `sed`, `grep`, `find`, `tar`, `unzip`, `wget` or `vi`; `args` are exact argv tokens for the chosen program. A missing or untrusted pack returns `TERMEX_UNAVAILABLE` and only posts an on-device install notification (no Activity opens automatically). Long commands accept `async=true` and can be polled or cancelled via `np_verify_status`. The FFmpeg pack works the same way through `np_ffmpeg_run`; a missing or untrusted pack returns `FFMPEG_UNAVAILABLE`.
 
 Scripts can access files available to NP Manager. Run only trusted scripts. Before each MCP run, review and confirm the code or script path and arguments.
 
@@ -723,6 +755,16 @@ Open Sidebar → Tools → Battery monitor or use the Device info menu. Positive
 4. Choose an output folder and export copies. Transcoding keeps one video track and at most one audio track. Subtitles are omitted. Keep the originals until you have checked the results.
 
 Media tools retain metadata where supported. Trimming and speed changes also adjust the timing of supported embedded lyrics.
+
+### 5.14 Remote servers through APK MCP
+
+APK MCP adds a Remote servers (SSH/SFTP) tool group, disabled by default. Enable it manually under APK MCP → Settings → Tool groups and refresh the client’s tool list.
+
+- `np_remote_profiles` lists saved SFTP network storage and terminal SSH profiles with their usable ID, host, port, username, authentication method and host-key trust status. Passwords and private keys are never shown.
+- `np_ssh_exec` runs commands on the remote server through a saved profile without a PTY and returns the exit code, stdout/stderr, truncation and timeout flags. High-risk command segments require `confirm=true` after user confirmation; `dryRun=true` only classifies risks without connecting.
+- `np_sftp` provides read-only SFTP access: list folders, stat metadata and read UTF-8 text with size and truncation limits. Writing, deleting and renaming are not available in this version.
+- Host keys use trust on first use (TOFU): the first connection records the fingerprint, later connections verify it, and a changed fingerprint is rejected with both fingerprints for comparison. When `np_ssh_exec` times out, it sends TERM/KILL on the same connection to the remote command and returns forcibly; processes that ignore signals or fork may remain.
+- Remote tools operate on real servers. Use them only in a trusted environment with SSH/SFTP profiles that point to the intended server.
 
 ## 6. Settings
 
@@ -802,7 +844,7 @@ Open Settings → Backup and restore for Create backup, Restore backup and Delet
 
 - Creating a backup first chooses where to save it (locally, to the cloud or both), then lets you tick items: app preferences, bookmarks, APK tool settings, default open with, playlists and favorites, network storage, signing files, VNC profiles, SSH connections and the editor symbol bar. App preferences cover appearance, file lists, search, editors, reading and player options; terminal and editor preferences are included as well.
 - Local backups are ZIP files. Backups with network storage, signing files, VNC or SSH data can use a password of at least six characters, or choose No password (unencrypted). Anyone who obtains an unencrypted backup can read server addresses, passwords and key files. Importing an encrypted backup requires the original password.
-- Cloud backup requires an active donation membership for the current account. Each account has 2 MiB in total for up to 20 cloud backups. Cloud data may be lost, so keep a separate local backup of important data. When space or the version limit is full, confirm to remove the oldest cloud backup and save the current one.
+- Cloud backup requires an active donating user status for the current account. Each account has 2 MiB in total for up to 20 cloud backups. Cloud data may be lost, so keep a separate local backup of important data. When space or the version limit is full, confirm to remove the oldest cloud backup and save the current one.
 - Before restoring, you can select Merge with local data to keep bookmarks, default open-with bindings, playlists and tracks unique to this device while updating matching records, saved preferences and same-named APK tool settings. Without merge, selected preferences, bookmarks, open-with bindings and playlists replace current data; APK tool settings only overwrite same-named files. Playlist paths must be available on this device.
 - When restoring network storage, VNC, signing files and SSH, connections or devices with the same ID are updated; same-named signing files with different contents are saved alongside instead of overwritten. Uppercase network storage type settings from older versions are also supported.
 - Delete cloud backup lists the account’s history. Tick versions to delete them permanently or delete all. Select all only marks items and never deletes immediately. If creating a backup fails, the part picker reopens with your previous selection so you can adjust and retry.
@@ -838,7 +880,8 @@ If you chose Move to Recycle Bin, restore the files from Sidebar → Tools → R
 - An update must match the installed signature. Sign with the same key or uninstall the old version first. Back up app data before uninstalling.
 - If the signature scheme is incompatible, check the v1/v2/v3 options.
 - If the APK structure is damaged, start again with the original APK and make sure saving finishes.
-- Check your firmware’s installation restrictions and installer verification settings. Some devices require installation through Root or Shizuku.
+- Unsigned output or expired v1 signatures: when editing without automatic signing, the app asks you to sign again; saving and installation inspect the content and reject unsigned or expired-v1 output.
+- Check your firmware’s installation restrictions and installer verification settings. Some devices require installation through Root or Shizuku. Failed or timed-out installs now include the original system reason, and low storage is reported before installation.
 
 ### 7.5 How do I open a password-protected archive?
 
@@ -853,7 +896,7 @@ Enter the password when browsing or extracting. NP Manager supports password-pro
 
 ### 7.7 How can an AI assistant analyze an APK?
 
-Start APK MCP and connect a compatible client to the address on the phone. Ask the assistant to inspect app information, resources, layouts, strings, DEX/Smali or supported Flutter/Dart snapshots. Under MCP settings → Tool groups, choose file transfer, storage analysis, folder comparison, batch tasks, built-in Python and browser tools. See section 5.9 for browser access and screenshots, 5.10 for Python and the Help button at the top right of APK MCP for the complete tool reference.
+Start APK MCP and connect a compatible client to the address on the phone. Ask the assistant to inspect app information, resources, layouts, strings, DEX/Smali or supported Flutter/Dart snapshots. Under MCP settings → Tool groups, choose file transfer, storage analysis, folder comparison, batch tasks, the Python/FFmpeg/TermEx extension packs, remote servers (SSH/SFTP, off by default) and browser tools. See section 5.9 for browser access and screenshots, 5.10 for Python/TermEx/FFmpeg and 5.14 for remote servers; the Help button at the top right of APK MCP has the complete tool reference.
 
 ### 7.8 How do I change the language or night mode?
 
@@ -875,7 +918,7 @@ The text editor is the default. Under Settings → Text editor, enable opening T
 
 ### 7.12 What are the video gestures?
 
-Double-tap the center to pause or resume, the left to rewind 10 seconds or the right to advance 10 seconds. Swipe up or down on the left for brightness or on the right for volume. Swipe sideways to preview a position. Hold for temporary 2× speed. Use the top-right menu for subtitles, audio tracks and playback settings.
+Double-tap the center to pause or resume, the left to rewind 10 seconds or the right to advance 10 seconds. Swipe up or down on the left for brightness or on the right for volume. Swipe sideways to preview a position. Hold to boost playback speed temporarily (default 2x; choose 2x/3x/4x in playback settings). Pinch to zoom and drag the picture; after zooming, drag with one finger to pan, and double-tap to restore the original picture. Use the top-right menu for subtitles, audio tracks, audio effects and playback settings.
 
 ### 7.13 How do I choose a default app for a file type?
 

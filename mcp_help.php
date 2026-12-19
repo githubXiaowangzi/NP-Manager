@@ -559,10 +559,10 @@ $npLangFile = np_lang_content('mcp_help');
         <!-- ========== Part 2: 工具介绍 ========== -->
         <div class="card">
             <h2>可用工具一览</h2>
-            <p style="margin-bottom:16px;">默认启用所有工具。可在 MCP 设置 → 工具分组中点「仅基础」，再按需开启其他分组。找不到 Python 工具时，开启「Shell 与 Python」并刷新客户端工具列表。分组更改立即生效，调用已关闭的工具会返回 TOOL_DISABLED。</p>
+            <p style="margin-bottom:16px;">除「远程服务器（SSH/SFTP）」外默认启用所有工具；该分组出于安全考虑默认关闭，需在 MCP 设置 → 工具分组中手动开启。其余分组可在工具分组中点「仅基础」，再按需开启。找不到 Python 或 TermEx 工具时，开启「Shell 与 Python」并刷新客户端工具列表。分组更改立即生效，调用已关闭的工具会返回 TOOL_DISABLED。</p>
 
             <div class="tool-grid">
-                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">打开应用</a><a href="#grp-2" data-target="grp-2">查看分析</a><a href="#grp-3" data-target="grp-3">内容编辑</a><a href="#grp-4" data-target="grp-4">Dex 操作</a><a href="#grp-5" data-target="grp-5">SO 库</a><a href="#grp-6" data-target="grp-6">构建装机</a><a href="#grp-7" data-target="grp-7">会话管理</a><a href="#grp-8" data-target="grp-8">文件通用</a><a href="#grp-9" data-target="grp-9">辅助</a></nav>
+                <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">打开应用</a><a href="#grp-2" data-target="grp-2">查看分析</a><a href="#grp-3" data-target="grp-3">内容编辑</a><a href="#grp-4" data-target="grp-4">Dex 操作</a><a href="#grp-5" data-target="grp-5">SO 库</a><a href="#grp-6" data-target="grp-6">构建装机</a><a href="#grp-7" data-target="grp-7">会话管理</a><a href="#grp-8" data-target="grp-8">文件通用</a><a href="#grp-9" data-target="grp-9">辅助</a><a href="#grp-10" data-target="grp-10">远程服务器</a></nav>
                 <div class="tool-group" id="grp-1">
                 <div class="tool-group-title">第一步 · 打开应用<small>处理任何 APK 都从这里开始</small><span class="chev" aria-hidden="true"></span></div>
                     <div class="tool-group-body">
@@ -720,13 +720,13 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_common_edit</div>
-                    <div class="tool-desc">一句话改应用名、版本号、图标这类设置项；写完自动读回校验，不存在假成功。</div>
+                    <div class="tool-desc">一句话改应用名、版本号、图标这类设置项；写完自动读回校验，不存在假成功。输出是否签名跟随“自动签名 Apk”开关，关闭时保留源包旧 v1 数据不重签，默认文件名带 _unsigned 标记。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_package_name</div>
-                    <div class="tool-desc">改应用的包名（身份标识）。测试时要同时装多个版本时用。旧包名在 Manifest 里的逐处残留（文件、行号、属性）会一并列出，不用再手动全文搜。想直接来一个与原包名无关的随机包名时，把“随机包名”开关打开即可（生成的包名同样合法，Android 5 以上可用）。</div>
+                    <div class="tool-desc">改应用的包名（身份标识）。测试时要同时装多个版本时用。旧包名在 Manifest 里的逐处残留（文件、行号、属性）会一并列出，不用再手动全文搜。想直接来一个与原包名无关的随机包名时，把“随机包名”开关打开即可（生成的包名同样合法，Android 5 以上可用）。输出是否签名跟随“自动签名 Apk”开关，关闭时保留旧 v1 数据不重签，默认文件名带 _unsigned 标记。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -908,25 +908,25 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build</div>
-                    <div class="tool-desc">把会话修改打包并签名，显示实际补丁路径或重编码原因；可单次跳过自动清理，清理时保护刚生成的 APK。传 outputPath 可直接把产物放进目标目录，省一次复制；构建内置全部门禁，成功产出即权威结论，不需要再跑一次编辑检查。历史失败只统计真实写入失败，参数填错或编码/版本守卫拦截不计入。</div>
+                    <div class="tool-desc">把会话修改打包，默认按应用设置里的“自动签名 Apk”开关决定是否签名，并显示实际补丁路径或重编码原因；开关关闭时不重签，原样保留源包旧 v1 签名数据后直接产出（未签名、不可安装，默认文件名改为 _unsigned），需要签名再调 np_sign_apk。可单次跳过自动清理，清理时保护刚生成的 APK。传 outputPath 可直接把产物放进目标目录，省一次复制；构建内置全部门禁，成功产出即权威结论，不需要再跑一次编辑检查。历史失败只统计真实写入失败，参数填错或编码/版本守卫拦截不计入。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_build_plan</div>
-                    <div class="tool-desc">构建前查看改动、检查结果和建议；可预览自动清理候选，预览不会删除文件或修改偏好。</div>
+                    <div class="tool-desc">构建前查看改动、检查结果和建议；willSign 按应用“自动签名 Apk”开关返回（关闭时提示产出未签名包）。可预览自动清理候选，预览不会删除文件或修改偏好。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-10-01</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sign_apk</div>
-                    <div class="tool-desc">给 APK 签名，装手机必须有签名；构建完想换签名时用。.apks/.xapk/.apkm 会统一重签内部 APK 后再打包。</div>
+                    <div class="tool-desc">给 APK 签名，装手机必须有签名；显式签名工具，始终执行签名，不受“自动签名 Apk”开关影响，构建关掉自动签名产出未签名包时用它补签。.apks/.xapk/.apkm 会统一重签内部 APK 后再打包。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_install</div>
-                    <div class="tool-desc">安装或重装 APK，系统确认框需要人工处理；结果保留安装前后状态及任务关联，无法确认时明确说明。可以直接装 .apks/.xapk/.apkm 分包。</div>
+                    <div class="tool-desc">安装或重装 APK，系统确认框需要人工处理；结果保留安装前后状态及任务关联，无法确认时明确说明。未签名或旧 v1 已失效的产物会按内容识别并明确拒绝（复制/改名的包以及其他编辑工具产物同样拦截），提示先用 np_sign_apk 签名。可以直接装 .apks/.xapk/.apkm 分包。安装失败或超时会带上系统原始原因（如 INSTALL_FAILED_INSUFFICIENT_STORAGE）、PackageInstaller 状态与可用空间诊断，空间连安装包大小都不足时直接提前报错，不再只报超时。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -1309,13 +1309,23 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">用设备命令行运行 Shell 命令并查看输出。运行内置 Python 请用 np_python_run。</div>
+                    <div class="tool-desc">用设备命令行运行 Shell 命令并查看输出。运行 Python 请用 np_python_run，运行 FFmpeg 请用 np_ffmpeg_run，运行 Bash/BusyBox 请用 np_termex_run（均需先在终端设置中安装对应扩展包）。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_python_run</div>
-                    <div class="tool-desc">经你确认后，用终端内置的 Python 运行代码或脚本并返回输出。32 位版使用 Python 3.11，64 位版使用 3.13。</div>
+                    <div class="tool-desc">经你确认后，用终端扩展的 Python 运行代码或脚本并返回输出。需先在终端设置中安装 Python 扩展包；32 位版使用 Python 3.11，64 位版使用 3.13。耗时任务可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装引导或通知。</div>
+                    <span class="tool-tag destructive">写入</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_ffmpeg_run</div>
+                    <div class="tool-desc">经你确认后，使用终端扩展的 FFmpeg 命令行处理音视频或动图并返回输出（与终端里的 ffmpeg 命令共用同一扩展包）。需先在终端设置中安装 FFmpeg 扩展包；参数按列表原样传入，支持含空格的路径，无需加引号。耗时转码可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装引导或通知。</div>
+                    <span class="tool-tag destructive">写入</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_termex_run</div>
+                    <div class="tool-desc">经你确认后，使用终端工具扩展包（TermEx）中的 GNU Bash 或 BusyBox applet 执行命令并返回输出（默认 program 为 bash，也可指定 busybox 或 awk、sed、grep、find、tar、unzip、wget、vi 等 applet）。需先在终端设置中安装终端工具扩展包；args 按所选程序的精确参数列表传入。耗时任务可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装通知。</div>
                     <span class="tool-tag destructive">写入</span>
                 </div>
                 <div class="tool-item">
@@ -1355,12 +1365,35 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                     </div>
                 </div>
+                <div class="tool-group" id="grp-10">
+                <div class="tool-group-title">远程服务器（SSH/SFTP）<small>默认关闭，需在工具分组中开启</small><span class="chev" aria-hidden="true"></span></div>
+                    <div class="tool-group-body">
+                <div class="tool-item">
+                    <div class="tool-name">np_remote_profiles</div>
+                    <div class="tool-desc">列出已保存的 SFTP 存储和终端 SSH 档案（只读、不显示密码与私钥），返回可用 id（sftp:… 或 ssh:…）、主机、端口、用户名、认证方式及主机密钥是否已有信任记录。MCP 首次连接某主机时自动信任并记录其密钥指纹（TOFU），之后指纹变化会被拒绝。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_ssh_exec</div>
+                    <div class="tool-desc">通过已保存的 SSH/SFTP 档案在远程服务器上执行命令（无 PTY，返回退出码、标准输出/错误、截断与超时标记）。高危命令段需用户确认后传 confirm=true；dryRun=true 只做风险分类不连接。主机密钥首次连接自动信任并记录指纹（TOFU，响应带 autoTrustedHostKey），之后若指纹变化会被拒绝并返回两份指纹。超时后会通过同一连接上的独立通道向命令进程发送 TERM/KILL（结果为 best-effort，可能残留忽略信号或自行 fork 的子进程）。</div>
+                    <span class="tool-tag destructive">写入</span>
+                        <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_sftp</div>
+                    <div class="tool-desc">通过 SFTP 只读查看服务器文件：list 列目录、stat 查元数据、read 读取 UTF-8 文本（有大小上限与截断标记）。当前版本不提供写入、删除、改名等修改操作；主机密钥信任规则与 np_ssh_exec 相同。</div>
+                    <span class="tool-tag">只读</span>
+                        <span class="tool-birth">2026-12-19</span>
+                </div>
+                    </div>
+                </div>
             </div>
         </div>
 <?php } ?>
         <div class="footer">
             NP Manager &mdash; <?php echo np_t('MCP 服务 v1.1', 'MCP Service v1.1', 'Служба MCP v1.1'); ?><br>
-            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-12-15', 'Last updated: 2026-12-15', 'Последнее обновление: 2026-12-15'); ?></span>
+            <span style="font-size:13px;color:#9ca3af;"><?php echo np_t('最后更新：2026-10-07', 'Last updated: 2026-10-07', 'Последнее обновление: 2026-10-07'); ?></span>
         </div>
 
     </div>
