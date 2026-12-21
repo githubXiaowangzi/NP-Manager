@@ -736,7 +736,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_exists</div>
-                    <div class="tool-desc">Answers whether a file exists; places blocked by permissions are disclosed honestly and never reported as missing.</div>
+                    <div class="tool-desc">Checks whether a file exists. Missing files in NP’s own private storage are reported as absent. If permissions prevent the check, the result is unknown.</div>
                     <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -931,6 +931,16 @@
                     <span class="tool-tag destructive">Write</span>
                 </div>
                 <div class="tool-item">
+                    <div class="tool-name">np_linux_run</div>
+                    <div class="tool-desc">Confirm commands in Alpine or a running Docker VM. Share files via /mnt/shared.</div>
+                    <span class="tool-tag destructive">Write</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_vm_status</div>
+                    <div class="tool-desc">Read Docker VM state and command occupancy. Start manually only when off.</div>
+                    <span class="tool-tag">Read-only</span>
+                </div>
+                <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
                     <div class="tool-desc">Lists the apps installed on the phone with search and time or size sorting; use it to see what is installed or to look up one app.</div>
                     <span class="tool-tag">Read-only</span>
@@ -978,13 +988,13 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ssh_exec</div>
-                    <div class="tool-desc">Runs a command on a remote server through a saved SSH/SFTP profile (no PTY; returns exit code, stdout/stderr, truncation and timeout flags). High-risk command segments require explicit user consent via confirm=true; dryRun=true only classifies risks without connecting. On the first connection to a host the host key is trusted and its fingerprint recorded automatically (TOFU, response carries autoTrustedHostKey); a later key change is rejected with both fingerprints. On timeout a separate channel on the same connection sends TERM/KILL to the command pid (best-effort; processes that trap signals or detach children may survive).</div>
+                    <div class="tool-desc">Runs a command on a remote server through a saved SSH/SFTP profile (no PTY; returns exit code, stdout/stderr, truncation and timeout flags). High-risk command segments require explicit user consent via confirm=true; dryRun=true only classifies risks without connecting. On the first connection to a host the host key is trusted and its fingerprint recorded automatically (TOFU, response carries autoTrustedHostKey); a later key change is rejected with both fingerprints. On timeout a separate channel on the same connection sends TERM/KILL to the command pid (best-effort; processes that trap signals or detach children may survive). Check commandSucceeded for execution success. find -delete and find -exec or -execdir with rm, chmod or chown require confirmation.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-12-19</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sftp</div>
-                    <div class="tool-desc">Read-only server file access over SFTP: list directories, stat metadata and read UTF-8 text with size caps and truncation flags. Write, delete and rename operations are not available in this version; host-key trust rules match np_ssh_exec.</div>
+                    <div class="tool-desc">List directories, inspect metadata and read files over read-only SFTP. Relative paths start at the profile’s initial directory or the login directory if unset. Read 1–524288 bytes (default 65536). NUL or invalid UTF-8 triggers Base64. Use encoding=base64 to force it. Check encoding and truncated in the result. SSH host key rules apply. Reads accept only regular files or links to them. Pipes, sockets and devices are rejected. Start at byte offset and pass nextOffset as offset while truncated is true. For binary files request encoding=base64 and decode each page before joining. Virtual file size may be a lower bound. Directory listings default to 200 entries, clamp the limit to 1–1000 and return limitApplied and clamped.</div>
                     <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-12-19</span>
                 </div>

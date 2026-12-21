@@ -1134,7 +1134,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_exists</div>
-                    <div class="tool-desc">问一下某个文件存不存在；权限看不到的地方会如实说明，不会谎报不存在。</div>
+                    <div class="tool-desc">检查文件是否存在。NP 自己的私有目录中缺少文件时返回不存在，权限不足时返回无法确定。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -1329,6 +1329,16 @@ $npLangFile = np_lang_content('mcp_help');
                     <span class="tool-tag destructive">写入</span>
                 </div>
                 <div class="tool-item">
+                    <div class="tool-name">np_linux_run</div>
+                    <div class="tool-desc">经你确认后，在 Alpine 或已启动的 Docker 虚拟机里运行命令。用 /mnt/shared 与手机交换文件。</div>
+                    <span class="tool-tag destructive">写入</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_vm_status</div>
+                    <div class="tool-desc">查看 Docker 虚拟机状态，以及 Alpine 或 Docker 是否正在执行命令。查询不会启动虚拟机。仅在关机时手动启动，运行中请等待命令通道就绪。</div>
+                    <span class="tool-tag">只读</span>
+                </div>
+                <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
                     <div class="tool-desc">列出手机上装了哪些应用，可搜索、按时间或大小排序；想知道装了什么、查某应用信息时用。</div>
                     <span class="tool-tag">只读</span>
@@ -1376,13 +1386,13 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ssh_exec</div>
-                    <div class="tool-desc">通过已保存的 SSH/SFTP 档案在远程服务器上执行命令（无 PTY，返回退出码、标准输出/错误、截断与超时标记）。高危命令段需用户确认后传 confirm=true；dryRun=true 只做风险分类不连接。主机密钥首次连接自动信任并记录指纹（TOFU，响应带 autoTrustedHostKey），之后若指纹变化会被拒绝并返回两份指纹。超时后会通过同一连接上的独立通道向命令进程发送 TERM/KILL（结果为 best-effort，可能残留忽略信号或自行 fork 的子进程）。</div>
+                    <div class="tool-desc">通过已保存的 SSH/SFTP 档案在远程服务器上执行命令（无 PTY，返回退出码、标准输出/错误、截断与超时标记）。高危命令段需用户确认后传 confirm=true；dryRun=true 只做风险分类不连接。主机密钥首次连接自动信任并记录指纹（TOFU，响应带 autoTrustedHostKey），之后若指纹变化会被拒绝并返回两份指纹。超时后会通过同一连接上的独立通道向命令进程发送 TERM/KILL（结果为 best-effort，可能残留忽略信号或自行 fork 的子进程）。 请用 commandSucceeded 判断命令是否成功。find -delete 和通过 find -exec 或 -execdir 执行 rm、chmod、chown 需要确认。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-12-19</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sftp</div>
-                    <div class="tool-desc">通过 SFTP 只读查看服务器文件：list 列目录、stat 查元数据、read 读取 UTF-8 文本（有大小上限与截断标记）。当前版本不提供写入、删除、改名等修改操作；主机密钥信任规则与 np_ssh_exec 相同。</div>
+                    <div class="tool-desc">通过 SFTP 只读列目录、查看属性或读取文件。相对路径从档案的初始目录算起，未设置时从登录目录算起。读取上限为 1–524288 字节，默认 65536。检测到空字节或无效 UTF-8 时自动返回 Base64，也可指定 encoding=base64。请检查返回的 encoding 和 truncated。主机密钥规则与 SSH 相同。只读取普通文件或指向普通文件的链接，拒绝管道、套接字和设备。大文件可从字节偏移 offset 开始读。若 truncated 为真，下次将 offset 设为 nextOffset。二进制文件请指定 encoding=base64，逐页解码后拼接。虚拟文件的 size 可能只是已知下限。目录条数默认 200，超出 1–1000 时会调整到最近的边界，并返回 limitApplied 和 clamped。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-12-19</span>
                 </div>

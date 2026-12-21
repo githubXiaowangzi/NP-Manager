@@ -1,7 +1,7 @@
 # NP Manager User Manual
 
-- Version v3.2.23
-- Updated on 2026-12-19
+- Version v3.2.24
+- Updated on 2026-12-22
 - Android 5.0 or later
 
 This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature check removal are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
@@ -58,6 +58,8 @@ Long-press a file or folder for Copy, Move, Rename, Delete, Compress, Properties
 ## 2. File management
 
 ### 2.1 Browsing folders
+
+In multiple-choice dialogs with both actions, Select all checks every item on the first tap. Invert selection then swaps checked and unchecked items.
 
 - Tap a folder to enter it. Tap the path at the top or press Back to go up one level.
 - Choose Set as home in the top menu to start here next time.
@@ -150,6 +152,8 @@ An alias changes only the displayed name. The real name and path stay the same.
 
 ### 2.10 Properties and permissions
 
+In Root or Shizuku mode, the change action depends on the path and owner. Check the values read back after applying changes.
+
 Long-press a file and choose Properties.
 
 - View the name, full folder path, size and times. Long-press the name or folder to copy the full absolute path.
@@ -160,6 +164,8 @@ Long-press a file and choose Properties.
 - Tap a symbolic link’s target to go there. Back returns from a linked folder to the original folder.
 
 ### 2.11 Network storage
+
+Saving a connection skips the extra login check. Open a folder to verify access. FTP and FTPS negotiate UTF-8 after login to display Chinese paths correctly on servers such as IIS.
 
 Open Sidebar → Network → Add storage. Choose FTP, FTPS, SFTP, SMB, WebDAV, local storage via Android’s SAF file picker, or object storage for S3-compatible services.
 
@@ -327,6 +333,15 @@ The APK menu also includes these advanced tools.
 
 These tools have many options and can affect APK structure, signatures and runtime behavior. Keep the original and verify results in a test environment first.
 
+#### YingAn SO protection settings
+
+Submit only original arm64-v8a ELF/.so files you may upload. Avoid processing protected files again. Review the function list, selection and points charge. Download successful results from task history within 24 hours.
+
+- **Mode** offers obfuscation and VMP. IMO means instruction obfuscation, FLA control flow flattening, BBS basic block splitting, ROP a ROP-style transformation, TRP block encryption and FII dummy instruction insertion.
+- **Advanced settings** include the FLA profile (balanced or aggressive), dispatcher count (1–64) and dummy branch intensity (0–5). BBS split rounds range from 1 to 50. IMO, FLA, TRP and FII each accept an optional nonnegative random seed.
+- **VMP** has 1–15 VM instances (initially 2). Complexity starts at 6 and goes up to 20. Higher values can increase size and processing time. The optional positive VM seed reproduces VM parameters.
+- **Global Loader settings** apply to the generated loader. Memory protection checks overall integrity. Expiration checking takes a year, month and day no earlier than today. The loader stops working on expiry.
+
 ## 4. Editors and viewers
 
 ### 4.1 Text editor
@@ -375,6 +390,8 @@ Tap `resources.arsc`.
 - Compare ARSC files.
 
 ### 4.5 SO editor
+
+ARM32 libraries support instruction and hex editing. In the assembly view, select Auto, ARM or Thumb as appropriate for the function. Save the SO file to write changes.
 
 Tap an SO file.
 
@@ -437,9 +454,12 @@ Available details depend on the snapshot version and remaining symbols. If the i
 
 ### 4.11 Video playback
 
+- In video playback settings, the persistent progress, battery and Beijing time display is off by default. Enable it to see position, duration, battery and Beijing time with controls hidden or locked. Picture-in-picture hides this display.
+- Pinch the floating window or drag a corner to resize. Headset buttons control play, pause and queue navigation. MKV and WebM properties include tracks, subtitles and frame rate when available.
+
 - Tap a video. Double-tap the center to pause or resume, or the left or right side to seek back or forward 10 seconds. Swipe vertically on the left for brightness or on the right for volume. Swipe horizontally to preview a position. Hold to boost playback speed temporarily (choose 2x, 3x or 4x in playback settings). Pinch to zoom the picture and drag it; after zooming, drag with one finger to pan. Double-tap to restore the original picture. The bottom speed panel fine-tunes from 0.25x to 4.00x, and the top-right menu offers Audio effects (bass boost and loudness).
 - Built-in software decoding: local or SAF files in RM, RMVB, WMV, ASF, AVI, DivX, FLV and F4V formats fall back to the built-in libav decoder when the system lacks a container or decoder. Stalled or failed software playback offers retry or Open with.
-- When the device lacks a decoder for AC3, EAC3, DTS and similar audio tracks, local videos can play PCM decoded live by the FFmpeg extension pack's foreground service. You can also choose Audio to AAC (Fast) in the confirmation dialog to copy video and subtitles and convert only the audio track to AAC, usually in a few seconds. Both options require the FFmpeg extension pack.
+- AC-3 and E-AC-3 have a built-in software decoder fallback. When the device lacks a decoder for DTS and similar audio tracks, local videos can play PCM decoded live by the FFmpeg extension pack's foreground service. You can also choose Audio to AAC (Fast) in the confirmation dialog to copy video and subtitles and convert only the audio track to AAC, usually in a few seconds. Both options require the FFmpeg extension pack.
 - Drag to preview frames, slide up for finer seeking and pinch to zoom. Choose Listen in background to switch apps or enable Keep listening when leaving the player in playback settings.
 - Select audio and video files together, hold the selection and choose Tools → Listen to selected media in order. Tap a queue item to switch, drag to reorder or enable looping. Continue watching restores the queue and position. For batch conversion see 5.13.
 - The top-right menu offers link copying, direct-link downloads, properties, tools, tracks, subtitle loading and settings, Open with, Continue watching, playback settings, floating window and deletion. For videos with a savable source, it also shows My Videos, Favorite and Add to playlist.
@@ -450,6 +470,8 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - Auto-rotation starts off. Floating windows need overlay permission. Properties and video tools are unavailable for network video.
 
 ### 4.12 Music player and library
+
+- **More → Playback and display settings → Auto-resume music** is on by default. Music interrupted by a web page or another app resumes when that audio stops. Turn it off to resume manually. Simultaneous playback separately allows both sources to play together.
 
 - Open My Music in the sidebar or find it in Tool center. The six tabs are Playlists, Recently played, All songs, Search, Folders and Cover wall.
 - From the top-right menu, create a playlist, use a folder as one, import a playlist or open the mini player. Long-press a playlist to play all, share, rename or delete.
@@ -504,6 +526,50 @@ Open Sidebar → Tools → Streaming and tap Batch check at the top right. The c
 - After checking, tap Remove dead addresses to drop dead or invalid entries (the confirmation shows how many will be removed and kept), keeping working and skipped lines. Copy or Export the cleaned text, or tap a working address to play it.
 - Batch check only sends network requests and does not edit your original text until you choose to remove, copy or export.
 
+### 4.17 Motion photos
+
+Open a marked thumbnail and tap the motion playback button. The lower-left edit button opens the regular, NinePatch or motion photo editor according to the image. The clip can be embedded or paired. Keep the matching .MOV or .mov beside the photo with the same base name and original pairing metadata.
+
+1. Scrub the timeline, pause and step one frame at a time. Set the current frame as the cover for the still view, or save it separately as a picture.
+2. Drag the selection handles. Keep selection trims both ends. Remove selection cuts out the marked section. Choose a new cover if you removed its frame.
+3. Mute drops the audio. Undo or redo individual edits, or reset everything. Save a copy creates a new motion photo. Trimming and removing audio require the FFmpeg extension.
+
+Choose **LIVE → MP4** for video or **LIVE → GIF** for a silent animation. Install FFmpeg when prompted. For a smaller GIF, lower the long edge and frame rate first.
+
+| GIF option | Default and range | Effect |
+|---|---|---|
+| Long edge | 640 px, 16–1920 | Scales proportionally by width in landscape or height in portrait |
+| Frame rate | 12 fps, 1–50 | Higher rates make motion smoother and usually increase file size |
+| Colors | 256, 4–256 | Limits the palette. Reduce for simple graphics, keep 256 for photos |
+| Loop | 0, 0–65535 | Zero repeats forever. Positive values set the repeat count |
+| Dithering | On | Blends neighboring pixels to reduce banding. Disable if solid areas look grainy |
+
+### 4.18 Offline 3D models
+
+Open a file with the 3D model viewer. Supported formats include GLB, glTF (including legacy files), single-file S3M, OBJ, STL, PLY, FBX, DAE, 3DS, 3MF, AMF, WRL/VRML, USDZ, KMZ, MD2, PCD, XYZ, VTK, VOX, STEP/STP, IGES/IGS and BREP/BRP. The main file limit is 64 MiB. For glTF, keep BIN files and textures in the same folder or its subfolders with their relative paths intact. Open from NP or inside the archive. Another app may share only the main file.
+
+Drag to orbit and pinch to zoom. GLB and glTF start from the negative X axis. Reset restores the view, stops rotation, clears the section and brings parts back together.
+
+| Control | How to use it |
+|---|---|
+| View | Pick an axis. Orthographic removes perspective for silhouette comparisons. Grid shows a reference plane |
+| Section | Pick X, Y or Z and move the plane from −1 to 1. Select “—” to turn it off |
+| Render | Original shows materials, solid emphasizes shape, wireframe shows edges and overlay combines edges and surfaces. Point size for clouds ranges from 1 to 12 |
+| Background | Pick a swatch or adjust red, green and blue from 0 to 255 each |
+| Lighting | Soft evens out illumination, studio highlights reflections and daylight increases contrast. Shadows toggle cast shadows |
+| Light controls | Exposure (0.2–3) changes brightness, ambient light (0–4) fills dark areas and direction (0–360°) moves the light |
+| Rotate | Start or pause rotation, reverse direction and adjust speed (0.25–8×). Embedded animation has a separate playback toggle |
+| Top left ⓘ | Inspect XYZ extents and mesh, vertex and material counts. Explode (0–2) separates parts where supported |
+| Full screen and save | Hide controls or save the current view as a PNG with the current background or transparency |
+
+### 4.19 DWG and DXF drawings
+
+Open the CAD viewer offline. Choose a layout at the top if available. Drag to pan, pinch to zoom and reset to fit the drawing. Toggle layers individually, show all or restore initial visibility. Search part of a label and use ↑ and ↓ to move between hits. Check layout and hidden layers if text is missing. Switch background theme or toggle wireframe when available. Viewing leaves the drawing unchanged.
+
+### 4.20 JSON, SVG, Smali graphs and binary files
+
+Native JSON preview starts expanded. Collapse nodes for summaries. SVG also opens natively. Smali graphs group basic blocks into layers. Zoom for detail and locate a high-resolution export before returning. APK details flag invalid schemes and report V4 sidecar verification separately from installation signatures.
+
 ## 5. Toolbox
 
 Open Tools in the sidebar. Use Tool center to choose which tools appear there.
@@ -526,7 +592,7 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 | Java2Smali | Compile Java code to Smali. |
 | Smali grammar | Look up instructions and syntax. |
 | Network tools | Build requests and inspect responses. |
-| Terminal emulator | Run commands and scripts. Adjust font size with the volume keys. Python is provided by an on-demand extension pack (5.10). |
+| Terminal emulator | Run commands and scripts. Adjust font size with the volume keys. Python is provided by an on-demand extension pack (5.10). For Linux, the desktop and Docker, see 5.15. |
 | Activity recording | Record the foreground app’s current Activity. |
 | Layout Viewer | Inspect the screen layout hierarchy. Requires the accessibility service. |
 | Screen color picker | Read the color of a screen pixel. |
@@ -726,6 +792,8 @@ In local and SSH terminals, use font settings to import a TTF or OTF file. A fai
 
 **Through APK MCP**, clients run Bash or BusyBox with `np_termex_run` from the Terminal tools pack: `program` defaults to `bash` and can be `busybox` or an applet such as `awk`, `sed`, `grep`, `find`, `tar`, `unzip`, `wget` or `vi`; `args` are exact argv tokens for the chosen program. A missing or untrusted pack returns `TERMEX_UNAVAILABLE` and only posts an on-device install notification (no Activity opens automatically). Long commands accept `async=true` and can be polled or cancelled via `np_verify_status`. The FFmpeg pack works the same way through `np_ffmpeg_run`; a missing or untrusted pack returns `FFMPEG_UNAVAILABLE`.
 
+For Linux commands through MCP, see 5.15 for `np_linux_run` requirements, arguments and job status.
+
 Scripts can access files available to NP Manager. Run only trusted scripts. Before each MCP run, review and confirm the code or script path and arguments.
 
 ### 5.11 Device info and device check
@@ -761,10 +829,133 @@ Media tools retain metadata where supported. Trimming and speed changes also adj
 APK MCP adds a Remote servers (SSH/SFTP) tool group, disabled by default. Enable it manually under APK MCP → Settings → Tool groups and refresh the client’s tool list.
 
 - `np_remote_profiles` lists saved SFTP network storage and terminal SSH profiles with their usable ID, host, port, username, authentication method and host-key trust status. Passwords and private keys are never shown.
-- `np_ssh_exec` runs commands on the remote server through a saved profile without a PTY and returns the exit code, stdout/stderr, truncation and timeout flags. High-risk command segments require `confirm=true` after user confirmation; `dryRun=true` only classifies risks without connecting.
-- `np_sftp` provides read-only SFTP access: list folders, stat metadata and read UTF-8 text with size and truncation limits. Writing, deleting and renaming are not available in this version.
+- `np_ssh_exec` runs commands on the remote server through a saved profile without a PTY and returns the exit code, stdout/stderr, truncation and timeout flags. High-risk command segments require `confirm=true` after user confirmation; `dryRun=true` only classifies risks without connecting. Check commandSucceeded for execution success. find -delete and find -exec or -execdir with rm, chmod or chown require confirmation.
+- `np_sftp` List directories, inspect metadata and read files over read-only SFTP. Relative paths start at the profile’s initial directory or the login directory if unset. Read 1–524288 bytes (default 65536). NUL or invalid UTF-8 triggers Base64. Use encoding=base64 to force it. Check encoding and truncated in the result. SSH host key rules apply. Reads accept only regular files or links to them. Pipes, sockets and devices are rejected. Start at byte offset and pass nextOffset as offset while truncated is true. For binary files request encoding=base64 and decode each page before joining. Virtual file size may be a lower bound. Directory listings default to 200 entries, clamp the limit to 1–1000 and return limitApplied and clamped.
 - Host keys use trust on first use (TOFU): the first connection records the fingerprint, later connections verify it, and a changed fingerprint is rejected with both fingerprints for comparison. When `np_ssh_exec` times out, it sends TERM/KILL on the same connection to the remote command and returns forcibly; processes that ignore signals or fork may remain.
 - Remote tools operate on real servers. Use them only in a trusted environment with SSH/SFTP profiles that point to the intended server.
+
+### 5.15 Linux extensions (Alpine, desktop and Docker)
+
+**Start with Alpine** for a Linux shell, packages or a graphical desktop. Choose Docker to run containers or Compose projects. You can install either one independently. They have separate system disks and packages, with a dedicated folder for exchanging files.
+
+#### Install and start
+
+1. Open Sidebar → Tools → Terminal emulator. On the bottom shortcut bar, tap **☰ → Linux environments**. Swipe the bar sideways if necessary. **Help** works offline. Tap **Online manual** for this chapter.
+2. Tap **Alpine Linux (PRoot)** or **Linux VM · Docker**. Follow the installation prompt, return here and tap again. You can also install or check for updates under **☰ → Settings → Extension packs**.
+3. Wait for the prompt in the new session. Run each example in the indicated Linux session. The regular Android terminal and SSH sessions use their own environments.
+
+Requires Android 7.0 or later. You do not need to root your phone. Alpine supports 32-bit and 64-bit ARM and x86. Docker appears only in a 64-bit ARM or x86 build of NP Manager. A 32-bit app on a 64-bit phone will still hide Docker.
+
+#### Initial options and registry mirrors
+
+- **Alpine packages** start unchecked and can be combined. OpenJDK 17 (JRE) runs Java programs without javac. Configure and start Nginx after installation to serve web pages. The desktop bundle includes Openbox for windows, TigerVNC for connections and xterm for commands. Skip these for a basic shell and install later as needed.
+- **Docker Hub mirrors** can probe public mirrors at startup, use a custom list or connect directly to Docker Hub. Enter up to 16 trusted HTTPS addresses, one per line, with only a host and optional port. Replace the example `https://mirror.example.org:443` with your own address. Omit repository paths. This port is independent of the phone's web port.
+- **Share files with Android** uses a fixed folder. Grant file access and reopen Alpine or restart Docker (extension 0.3.3 or later). Put a file in `/sdcard/NP/Linux` and run `ls /mnt/shared` in Linux. Deletions affect both sides. Disk backups exclude shared files.
+
+#### Check Alpine
+
+On first launch you can leave all packages unchecked and tap OK. Enter each command on a separate line in Alpine.
+
+```sh
+cat /etc/alpine-release
+pwd
+echo $((6 * 7))
+```
+
+Expect the Alpine version, the initial directory `/root` and `42`. Root inside PRoot grants no extra privileges on Android. Type `exit` to close the session. Files in `/root` persist between sessions.
+
+Connect to the internet and run only the commands you need.
+
+| Task | In Alpine | Check |
+|---|---|---|
+| Install Git | `apk add git` | `git --version` |
+| Install the Java 17 runtime | `np-setup java` | `java -version`. This package omits the compiler. |
+| Install Nginx | `np-setup nginx` | `nginx -v`. Configure and start the service separately. |
+| Add desktop packages | `np-setup desktop` | Return to Linux environments and tap Open desktop. |
+
+#### Connect to the desktop
+
+Tap **Open desktop**. Confirm the first download of Openbox, TigerVNC and xterm. You can pause and resume it. The built-in VNC viewer connects automatically without asking for an address or password. If you closed the dialog, tap Open desktop again.
+
+Closing the viewer can leave the desktop running. Tap **Reconnect to desktop** to return. If an established connection drops unexpectedly, the viewer retries up to three times. Save your files and tap **Stop desktop** when finished.
+
+#### Serve a page with Docker
+
+Choose **Linux VM · Docker**. Keep local port `18080` or choose another free port from 1024 to 65535. The VM uses 1.5 GiB of RAM and a 4 GiB disk that takes up space as you write to it. On first boot let the disk finish initializing. Wait for `Power off: exit` and the prompt.
+
+Run `docker ps` and `docker compose version`. A table with just the headers means the engine is responding with no running containers. In the **Docker terminal**, run this example with internet access to download the image.
+
+```sh
+docker run -d --rm --name np-web -p 8080:80 nginx:alpine
+```
+
+Return to Linux environments and tap **Open local web page** under Docker to see the Nginx welcome page. You can also copy the address and open it in another browser on the same phone. The default is `http://127.0.0.1:18080/`. The panel shows the actual port you chose.
+
+The shortcut appears whenever the VM is running. To load the page, a container must serve HTTP on VM port `8080`. The command above maps that port to container port `80`. Keep `8080` in the command even if you change the phone port.
+
+With Docker extension v5 or later, open **Containers and resources** to see VM uptime, memory and disk usage, running containers, images and port mappings. Tap **Refresh** for a new snapshot. If the command channel is busy, wait for the current task to finish. A container mapped to VM port `8080` over TCP has a shortcut to open its local page if it serves HTTP.
+
+- If the page fails to load, check for `8080->80/tcp` in the port mappings. Tap **Logs** next to the container for its standard output and errors. Each snapshot shows the last 100 lines, limited to the final 32 KiB. Tap **Refresh** to read again or long-press to select text. Logs written only to files inside the container will not appear here. Check for passwords or tokens before sharing.
+- **Restart a service**. Under **Running**, tap **Restart** next to the container. Check its name and confirm. Wait for the service to come back up before opening its page.
+- **Port conflict**. If the VM port is unavailable, check **Running** for another container using `8080`. Changing the port on the phone cannot resolve a conflict inside the VM. Check whether it is safe to stop the other service first.
+- **Outdated list**. If the command completed but the list did not update, tap **Refresh** to check the state before restarting again. Refresh first after a timeout or if the container is missing.
+- **Start a stopped container**. Tap **Stop** and confirm. Under **Stopped**, find the container you kept, tap **Start** and confirm. It starts with its existing settings. If it exits again, return to **Stopped** to check its logs.
+- The `np-web` example uses `--rm`. Docker deletes it when you tap **Stop** or run `docker stop np-web`, so it will not appear under **Stopped**. To run it again, repeat the `docker run` command above.
+- Check `docker ps` and stop any other containers before typing `exit` or tapping **Shut down**. Running containers prevent shutdown.
+- If downloads fail, open **Linux environments → Docker Hub mirrors** while the VM runs. Check automatic, custom or direct mode. Use `np-mirrors list` to list mirrors. Use only trusted sources.
+
+#### Back up, move and restore
+
+1. Wait for commands to finish. Close all Alpine terminals and stop its desktop, or shut down the Docker VM.
+2. Open **Linux environments → Backup and migration**. Choose the environment if prompted and tap **Back up disk**. Each environment keeps one local backup. A new one replaces it.
+3. Choose **Export local backup** and save the file outside the app. Alpine uses `alpine.npalpine.gz`, Docker uses `guest.raw.gz`. Uninstalling NP Manager or clearing its data deletes both the private environments and local backups. A failed export may leave a partial file. Retry with a new name.
+4. Install the matching extension on the destination. Alpine requires the same NP Manager CPU architecture on both devices. **Import as local backup** replaces the backup only. **Restore disk** overwrites the current environment. Export any data you need first.
+
+Backups may contain passwords, keys and project files. Protect them and import only trusted files. If space runs low, keep the original backup, free some space and retry.
+
+#### Run commands through APK MCP
+
+Select `np_linux_run` in your client. Check the environment and full command before confirming. The following JSON goes into the tool arguments. The default starts in Alpine at `/root` and initializes the filesystem on first use. Docker requires extension 0.3.2 or later and a running VM. Commands run in the VM. Use `docker exec` to enter a container.
+
+**Files persist. Each call starts in `/root`.** Changes made with `cd` or `export` last only for that invocation. Group dependent steps in one `sh -c` script.
+
+Grant NP file access and reopen Alpine or restart the Docker VM (sharing requires extension 0.3.3 or later). Android’s `/sdcard/NP/Linux` maps to `/mnt/shared`. Edits and deletions affect both sides. System backups exclude these files. Move existing local files out of the guest mount point first. Android may restrict `/proc/loadavg`. Do not assume `/sdcard` or `/data` is mounted.
+
+On stock Alpine, `df -h` reports root storage. Use `df -h /root` for a specific path. The original `/bin/df -h` and `df -a` scan Android mounts and can report many missing paths.
+
+**Use the share for data.** Alpine uses a PRoot mapping that is absent from `/proc/mounts` but may appear as a `bind` in `/proc/self/mountinfo`. Even if `df -h /mnt/shared` reports `can't find mount point`, sharing may work. Read a known file placed there from Android to verify.
+
+Only in the Docker VM, check `grep ' /mnt/shared 9p ' /proc/mounts`. The 9p mount uses `rw,nosuid,nodev,noexec`. Add `-v /mnt/shared:/data:ro` before the image name for read-only container access. The bind inherits `noexec`, so even `chmod +x` cannot enable direct execution. In both environments, copy trusted programs to a private Linux directory before running them.
+
+Call `np_linux_vm_status` with `{}` to check status without starting Docker. If `supported` and `extensionAvailable` are true and `state=off`, ask the user to start Docker in Local terminal → Linux environments. For `LINUX_VM_NOT_READY`, check `error.diagnostics.state`. An `off` VM may leave a stale socket (`commandSocketPresent=true`). For `running`, wait for the command channel. For transitional states, wait and check again. Once running, verify with `program=pwd` and `args=[]` after confirmation.
+
+Alpine and Docker share one global `np_linux_run` lock across sessions and synchronous and asynchronous calls. A Docker job can block Alpine commands. For `LINUX_BUSY`, check `error.diagnostics.occupant` or query `busy` and `occupant` using the status tool.
+
+To check the Alpine version, pass
+
+```json
+{"environment":"alpine","program":"sh","args":["-c","cat /etc/alpine-release"],"confirm":true}
+```
+
+To list running containers, pass
+
+```json
+{"environment":"docker","program":"docker","args":["ps"],"confirm":true}
+```
+
+Pass exact `args` tokens. Use `sh -c` for scripts. Check `exitCode` and truncation flags. Allow up to 30 seconds synchronously or 600 seconds with `async=true`. Poll or cancel with `np_verify_status`. Cancellation leaves writes and running containers in place.
+
+For long operations add `"async":true` and save the returned `jobId`. If the connection times out in the background, reopen NP Manager and call `np_verify_status` with that ID and `includeResult=true`. Check the result before resubmitting a command that changes data. Timeouts and cancellation do not undo writes.
+
+#### Troubleshooting
+
+- **Missing menu**. Check the NP Manager version, Android version and app architecture. If the extension is unavailable for download, wait for its release.
+- **ptrace denied**. Some systems and emulators block PRoot. Reinstalling packages rarely helps. Use a device that allows PRoot. Docker runs in a separate VM with different requirements.
+- **Port in use**. Start Docker on another local port such as `18081` and change the browser URL accordingly.
+- **Interrupted desktop download**. Resume the download. If it fails again, run `np-setup desktop` in Alpine to see the error.
+- **Desktop stops updating after switching back**. Wait for the viewer to refresh automatically. On a slow connection this can take about 30 seconds. If Retry appears, tap it once. You do not need to reinstall the desktop.
+- **Empty list after a container action times out**. Tap Refresh and check the container status and logs before retrying. If the list is too large, run `docker ps -a --filter name=np-web` in the Docker terminal. Replace `np-web` with your container name.
+- **MCP stops responding after switching apps**. The system may suspend NP Manager and the VM even while the service notification is visible. Bring NP Manager to the foreground and keep it open. After reconnecting, call `np_verify_status` with the original job ID. If you received no ID, check the container or target file before running the command again.
 
 ## 6. Settings
 
@@ -840,9 +1031,12 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 
 ### 6.8 Backup and restore
 
+- **Browser** saves web bookmarks, quick access, desktop and incognito switches, user agent profile, rotation, bookmark order and the option to add bookmarks to quick access. Select file bookmarks separately. Merge keeps local edits for matching IDs and deduplicates folder names and URLs within each folder.
+- **Video playlists and favorites** stores references. Merge keeps local items and adds missing videos. Without merge, selected data is replaced. Transfer media separately and keep paths accessible. Local and cloud backups support both categories. Review remembered selections before backup and restore.
+
 Open Settings → Backup and restore for Create backup, Restore backup and Delete cloud backup.
 
-- Creating a backup first chooses where to save it (locally, to the cloud or both), then lets you tick items: app preferences, bookmarks, APK tool settings, default open with, playlists and favorites, network storage, signing files, VNC profiles, SSH connections and the editor symbol bar. App preferences cover appearance, file lists, search, editors, reading and player options; terminal and editor preferences are included as well.
+- Creating a backup first chooses where to save it (locally, to the cloud or both), then lets you tick items: app preferences, bookmarks, APK tool settings, default open with, music playlists and favorites, video playlists and favorites, browser, network storage, signing files, VNC profiles, SSH connections and the editor symbol bar. App preferences cover appearance, file lists, search, editors, reading and player options; terminal and editor preferences are included as well.
 - Local backups are ZIP files. Backups with network storage, signing files, VNC or SSH data can use a password of at least six characters, or choose No password (unencrypted). Anyone who obtains an unencrypted backup can read server addresses, passwords and key files. Importing an encrypted backup requires the original password.
 - Cloud backup requires an active donating user status for the current account. Each account has 2 MiB in total for up to 20 cloud backups. Cloud data may be lost, so keep a separate local backup of important data. When space or the version limit is full, confirm to remove the oldest cloud backup and save the current one.
 - Before restoring, you can select Merge with local data to keep bookmarks, default open-with bindings, playlists and tracks unique to this device while updating matching records, saved preferences and same-named APK tool settings. Without merge, selected preferences, bookmarks, open-with bindings and playlists replace current data; APK tool settings only overwrite same-named files. Playlist paths must be available on this device.
