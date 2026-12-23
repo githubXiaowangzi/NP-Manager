@@ -1309,7 +1309,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">用设备命令行运行 Shell 命令并查看输出。运行 Python 请用 np_python_run，运行 FFmpeg 请用 np_ffmpeg_run，运行 Bash/BusyBox 请用 np_termex_run（均需先在终端设置中安装对应扩展包）。</div>
+                    <div class="tool-desc">在设备上运行系统命令并查看输出。使用 Git、Bash 或 BusyBox 请选 np_termex_run。</div>
                     <span class="tool-tag destructive">写入</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -1325,7 +1325,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">经你确认后，使用终端工具扩展包（TermEx）中的 GNU Bash 或 BusyBox applet 执行命令并返回输出（默认 program 为 bash，也可指定 busybox 或 awk、sed、grep、find、tar、unzip、wget、vi 等 applet）。需先在终端设置中安装终端工具扩展包；args 按所选程序的精确参数列表传入。耗时任务可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装通知。</div>
+                    <div class="tool-desc">经你确认后，用 TermEx 运行 Bash、BusyBox 或 Git 命令。找不到 Git 时，请在终端设置中更新扩展包。参数里不要填写密码或令牌（包括 --password、--token 等写法）：在 Git 表单勾选“安全保存”的主机凭据会被应用内 Git 与 np_termex_run 自动复用，也可在终端主目录配置 ~/.git-credentials。</div>
                     <span class="tool-tag destructive">写入</span>
                 </div>
                 <div class="tool-item">

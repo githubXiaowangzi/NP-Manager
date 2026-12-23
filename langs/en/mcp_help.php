@@ -911,7 +911,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">Runs device shell commands. Use np_python_run for Python, np_ffmpeg_run for FFmpeg, and np_termex_run for Bash/BusyBox from their extension packs.</div>
+                    <div class="tool-desc">Runs device shell commands. For Git, Bash or BusyBox, use np_termex_run.</div>
                     <span class="tool-tag destructive">Write</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -927,7 +927,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">With your approval, runs GNU Bash 5.3 or a BusyBox 1.38 applet from the TermEx terminal tools extension pack (same binaries as the terminal bash/busybox commands). Install or update the pack in terminal settings first. program defaults to bash and can also be busybox or an applet such as awk, sed, grep, find, tar, unzip, wget or vi; args are passed as exact argv tokens for that program. Long commands can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install notification.</div>
+                    <div class="tool-desc">Runs Bash, BusyBox or Git with your approval. Update TermEx if Git is missing. Never put passwords or tokens in the arguments (including --password and --token forms); host credentials saved with the Git form’s secure-save option are reused by both Git in the app and np_termex_run, and ~/.git-credentials in the TermEx home also works.</div>
                     <span class="tool-tag destructive">Write</span>
                 </div>
                 <div class="tool-item">

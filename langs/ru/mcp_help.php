@@ -911,7 +911,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_execute_shell</div>
-                    <div class="tool-desc">Выполняет команды оболочки. Для запуска Python используется np_python_run, для FFmpeg — np_ffmpeg_run, для Bash/BusyBox — np_termex_run (сначала установите соответствующий пакет расширения в настройках терминала).</div>
+                    <div class="tool-desc">Выполняет системные команды. Для Git, Bash или BusyBox используйте np_termex_run.</div>
                     <span class="tool-tag destructive">Запись</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -927,7 +927,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">С вашего согласия запускает GNU Bash 5.3 или апплет BusyBox 1.38 из пакета инструментов терминала TermEx (те же бинарники, что и команды bash/busybox в терминале). Сначала установите или обновите пакет в настройках терминала. program по умолчанию bash; также можно указать busybox или апплет awk, sed, grep, find, tar, unzip, wget, vi; args передаются как точные argv-токены для выбранной программы. Для долгих задач можно передать async=true и опрашивать или отменять через np_verify_status; при отсутствии пакета на устройстве появится уведомление об установке.</div>
+                    <div class="tool-desc">С вашего согласия запускает Bash, BusyBox или Git. Если Git недоступен, обновите TermEx. Не указывайте пароли или токены в аргументах (включая формы --password и --token): сохранённые в форме Git учётные данные хоста используются и Git в приложении, и np_termex_run; также подходит ~/.git-credentials в домашнем каталоге TermEx.</div>
                     <span class="tool-tag destructive">Запись</span>
                 </div>
                 <div class="tool-item">
