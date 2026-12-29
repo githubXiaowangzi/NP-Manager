@@ -460,7 +460,7 @@ $npLangFile = np_lang_content('mcp_help');
                     <div class="step-content">
                         <p><strong>下载并安装 RikkaHub</strong></p>
                         <p>访问 <a href="https://rikka-ai.com/download" target="_blank">rikka-ai.com/download</a> 下载 APK 并安装到设备上；也可使用下面的便捷下载直链（arm64-v8a，无需去官网）。</p>
-                        <p><a href="http://normalplayer.top:8991/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">⬇ 便捷下载 RikkaHub 3.1.1（arm64-v8a）</a></p>
+                        <p><a href="https://normalplayer.top:9443/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">⬇ 便捷下载 RikkaHub 3.1.1（arm64-v8a）</a></p>
                     </div>
                 </div>
 
@@ -559,7 +559,7 @@ $npLangFile = np_lang_content('mcp_help');
         <!-- ========== Part 2: 工具介绍 ========== -->
         <div class="card">
             <h2>可用工具一览</h2>
-            <p style="margin-bottom:16px;">除「远程服务器（SSH/SFTP）」外默认启用所有工具；该分组出于安全考虑默认关闭，需在 MCP 设置 → 工具分组中手动开启。其余分组可在工具分组中点「仅基础」，再按需开启。找不到 Python 或 TermEx 工具时，开启「Shell 与 Python」并刷新客户端工具列表。分组更改立即生效，调用已关闭的工具会返回 TOOL_DISABLED。</p>
+            <p style="margin-bottom:16px;">除「远程服务器（SSH/SFTP）」外默认启用所有工具；该分组出于安全考虑默认关闭，需在 MCP 设置 → 工具分组中手动开启。其余分组可在工具分组中点「仅基础」，再按需开启。找不到 Python、FFmpeg、TermEx、终端插件或 Linux 工具时，开启「Shell 与 Python」并刷新客户端工具列表。分组更改立即生效，调用已关闭的工具会返回 TOOL_DISABLED。</p>
 
             <div class="tool-grid">
                 <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">打开应用</a><a href="#grp-2" data-target="grp-2">查看分析</a><a href="#grp-3" data-target="grp-3">内容编辑</a><a href="#grp-4" data-target="grp-4">Dex 操作</a><a href="#grp-5" data-target="grp-5">SO 库</a><a href="#grp-6" data-target="grp-6">构建装机</a><a href="#grp-7" data-target="grp-7">会话管理</a><a href="#grp-8" data-target="grp-8">文件通用</a><a href="#grp-9" data-target="grp-9">辅助</a><a href="#grp-10" data-target="grp-10">远程服务器</a></nav>
@@ -689,6 +689,7 @@ $npLangFile = np_lang_content('mcp_help');
                     <div class="tool-name">np_so_diff_read</div>
                     <div class="tool-desc">读取 np_apk_diff diffType=so 得到的 comparisonId：可按域/分类/搜索词翻页，按 itemId 看元信息、十六进制字节或函数汇编（有界窗口），用完 close 释放。结果绑定当前 MCP 会话，15 分钟无访问或 2 小时后失效；翻页走同一份快照，不重跑分析。跨架构时结构/依赖/符号/字节仍可读，函数域明确标"不可比"。</div>
                     <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-10-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_xref_resource</div>
@@ -711,6 +712,7 @@ $npLangFile = np_lang_content('mcp_help');
                     <div class="tool-name">np_apk_read_java</div>
                     <div class="tool-desc">把 APK 类的 Smali 转成 Java 方便阅读；转不出来时自动退回 Smali 伪代码视图（默认折叠 .line 调试噪音，需要原始视图传 includeLineInfo=true）。</div>
                     <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_resource</div>
@@ -787,6 +789,7 @@ $npLangFile = np_lang_content('mcp_help');
                     <div class="tool-name">np_apk_dex_patch_instructions</div>
                     <div class="tool-desc">按指令位置修改代码，支持一次修改多处；符合条件时可快速构建，否则会说明原因并使用完整构建。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_delete_classes</div>
@@ -902,8 +905,9 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_verify_status</div>
-                    <div class="tool-desc">查看后台任务进度和结果，也能中途叫停；索引任务可查看排队原因和处理阶段，失败时保留具体原因和修复建议。</div>
+                    <div class="tool-desc">查询或取消后台任务，查看排队时长、手机确认进度、SSH 输出和最终结果。</div>
                     <span class="tool-tag">只读</span>
+                    <details><summary>使用说明与错误提示</summary>用原 jobId 和 includeResult=true 取回结果。若连接中断，先查状态再决定是否重试。同一会话可用 cancel=true 取消支持取消的任务，已完成的写入不会回滚。</details>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
@@ -1074,7 +1078,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_read_text</div>
-                    <div class="tool-desc">按行读取文本，支持大文件；少量安全的系统信息文件可通过受限读取查看，不能在此编辑。</div>
+                    <div class="tool-desc">按行读取文本。按返回的续读操作翻页，编辑前核对文件版本。</div>
                     <span class="tool-tag">只读</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -1188,7 +1192,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_session</div>
-                    <div class="tool-desc">打开网页或连接当前标签，可选择模拟设备。默认需手机确认，完全访问允许所有已连接客户端免确认操作已登录网站。</div>
+                    <div class="tool-desc">打开或接管网页，重连时可凭临时凭据继续操作。完全访问让所有已连接客户端免确认。</div>
                     <span class="tool-tag destructive">写入</span>
                     <details><summary>使用说明与错误提示</summary>令牌认证跟随 MCP 全局开关。用 start 指定网址启动浏览器，或用 attach 连接当前网页。start 可带 emulation：devicePreset（desktop-1920x1080、iphone-15 等）、viewport{width,height}、deviceScaleFactor、mobile、uaPreset（mobile/desktop/tablet/custom）、userAgent、language、timezone、colorScheme。传入后按模拟视口渲染并回读真实生效的 cssViewport、screen、dpr、ua、mobile，start 无论是否模拟都会返回 environment。视口与 UA 不依赖额外通道；模拟视口按 CSS 尺寸 1:1 铺设，不再受手机面板物理宽限制（1920×1080 等桌面分辨率可直接打开，超屏部分缩放显示）；start 的 requested 只回显本次显式参数。显式 deviceScaleFactor、language、timezone、colorScheme 需要 WebView 调试通道（CDP），无法生效时返回 EMULATION_UNSUPPORTED 并带上真正生效的 active，不再静默只给警告。devicePreset 自带的缩放只是建议值（environment.presetScaleAdvisory 标注），要强制 DPR 请显式传 deviceScaleFactor。environment 中 screenEmulated 表示 screen 是否随模拟变化，mode 为 native/density/density+cdp/cdp。若系统限制后台启动，请点通知，在手机确认后开始。默认只授权当前标签页和同源网站，点停止、切换标签、离开浏览器或闲置五分钟后结束，之后调用返回 SESSION_EXPIRED。 出现 BROWSER_FOREGROUND_REQUIRED 时切回 NP 后重试即可。未授权或跨站时返回 BROWSER_DENIED，忙碌时返回 BROWSER_BUSY。遇到 BROWSER_STALE_REF 请刷新快照，BROWSER_TIMEOUT 或 BROWSER_FAILED 后先检查结果再重试。 start 与 emulate 共用同一采样策略：最多等 6 秒（模拟）或 3 秒（原生），不死等进度 100，等文档高度稳定后返回，超时按当前状态返回并标 environment.sampledEarly；innerWidth 与文档宽都在请求值 ±1 内时 cssViewport 按请求值回显（1366 不会读成 1365）。 视口宽高超出 200~10000 或 DPR 超出 0.5~5 返回 VIEWPORT_OUT_OF_RANGE；UA 非法返回 UA_REJECTED；设备无法承载该分辨率时返回 EMULATION_UNSUPPORTED 并保留原值。 可在 MCP 设置或授权弹窗勾选“允许完全访问内置浏览器”（默认关闭）。开启后能连接 MCP 的客户端都可跨网站读写已登录页面，不再弹窗。授权超时返回 BROWSER_APPROVAL_TIMEOUT。 attach 重新校验授权并返回 environment。documentWidth 保留实测值，与 cssViewport.width 相差 1px 时无需告警。 closeAll 关闭本次 MCP 会话与用户脚本打开的标签并返回 closedTabs，不影响用户手动打开的标签；release 只释放授权、不关标签。 attach 继承当前页面的模拟状态，恢复原生请调用 np_browser_emulate 并传 reset=true。closeAll 返回 closedTabs 和 skippedUserTabs，后者统计保留的非脚本标签，不披露网址。retrySameArguments=false 表示不要自动重放。BROWSER_DENIED 请确认授权，BROWSER_NOT_READY 先查看 status，仍绑定则 wait，否则 start。空闲五分钟后 SESSION_EXPIRED 需重新 start。VIEWPORT_OUT_OF_RANGE 或 UA_REJECTED 需改参数，EMULATION_UNSUPPORTED 请核对 active 和 cdpFailureReason，去掉不支持的字段。</details>
                     <span class="tool-birth">2026-12-13</span>
@@ -1205,6 +1209,27 @@ $npLangFile = np_lang_content('mcp_help');
                     <span class="tool-tag destructive">写入</span>
                     <details><summary>使用说明与错误提示</summary>不重开标签即可切换渲染环境。参数与 session.start 的 emulation 相同，可直接平铺传入：viewport{width,height}、deviceScaleFactor、mobile、uaPreset（mobile/desktop/tablet/custom）、userAgent、language、timezone、colorScheme、devicePreset。返回 requested、实际生效的 environment 与 warnings；宽度被页面 viewport meta 改写会写进 warnings，requested 只含本次显式字段。显式 deviceScaleFactor、language、timezone、colorScheme 依赖 WebView 调试通道（CDP），无法生效时返回 EMULATION_UNSUPPORTED 并带 active（真正生效值）；devicePreset 的缩放是建议值，由 environment.presetScaleAdvisory 标注，不强制。warnings 只在本次响应返回一次，不会粘到后续调用。宽高超出 200~10000、DPR 超出 0.5~5 返回 VIEWPORT_OUT_OF_RANGE，不做静默钳制；UA 非法返回 UA_REJECTED。 指定 language 时首个请求发送 Accept-Language，回读 navigator.language。timezoneApplied 表示时区是否匹配，screenEmulated 以实际屏幕尺寸为准。renderingScale 和 panelClamped 描述预览缩放。文档宽超过目标与实测视口宽度中的较小值 1px 以上时，overflowX 为 true。新增 mobile-320x568、mobile-390x844、mobile-430x932、tablet-1024x768、desktop-1440x900 和 desktop-1536x864。 CDP 模拟会重新应用目标视口，宽元素可在窄视口内横向溢出。请以 cssViewport 核对实际尺寸，结合 documentWidth 与 overflowX 判断溢出。environment.dpr 四舍五入至小数点后四位。</details>
                     <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_upload</div>
+                    <div class="tool-desc">把指定文件或文件夹交给网页，可一次选择多个文件。先核对目标网站。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>使用最新快照中的文件框或关联标签。完整快照也显示隐藏文件框。一次选 1 至 100 个文件，或一个含隐藏文件在内的目录，最多 1000 个文件、16 层子目录、合计 32 MiB。MCP 根目录以外需手机确认。网页可能立即发送内容。选中后查看网页反馈，确认网站是否已接收。遇到 BROWSER_UPLOAD_FAILED，请检查路径、类型、大小和控件是否允许多选。</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_download</div>
+                    <div class="tool-desc">用当前网页的登录状态下载文件，支持直链和下载按钮。可在下载列表查看进度。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>提供下载地址，或用最新快照指定链接或按钮。普通下载返回任务编号和预计路径，最终文件名以下载列表为准。网页生成的同源 Blob 最多 8 MiB，直接返回保存路径。遇到 BROWSER_DOWNLOAD_FAILED 或超时，先检查下载队列和目录，避免重复下载。</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_script</div>
+                    <div class="tool-desc">编写、检查和试跑网页脚本，也能安装、更新、启停和删除。仅运行可信脚本。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>先取模板或查看列表。检查只编译并核对脚本头和匹配规则。试跑会立即操作当前页面，不安装脚本。依赖特权接口或外部库时，请审核后安装并重新加载普通标签页。读取源码、试跑和修改须在手机确认。遇到 BROWSER_SCRIPT_FAILED，核对语法、权限、重名和最新版本。</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_sweep</div>
@@ -1315,28 +1340,71 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_python_run</div>
-                    <div class="tool-desc">经你确认后，用终端扩展的 Python 运行代码或脚本并返回输出。需先在终端设置中安装 Python 扩展包；32 位版使用 Python 3.11，64 位版使用 3.13。耗时任务可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装引导或通知。</div>
+                    <div class="tool-desc">确认后运行 Python 脚本。Python 扩展包在 32 位环境使用 3.11，64 位使用 3.13。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>在终端设置中安装或更新扩展包。缺少扩展包时，若允许通知，点通知打开安装引导。耗时任务可传 async=true，再用 np_verify_status 查询或取消。</details>
+                    <span class="tool-birth">2026-12-12</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ffmpeg_run</div>
-                    <div class="tool-desc">经你确认后，使用终端扩展的 FFmpeg 命令行处理音视频或动图并返回输出（与终端里的 ffmpeg 命令共用同一扩展包）。需先在终端设置中安装 FFmpeg 扩展包；参数按列表原样传入，支持含空格的路径，无需加引号。耗时转码可传 async=true 转入后台，再用 np_verify_status 查询或取消；扩展包缺失时设备端会弹出安装引导或通知。</div>
+                    <div class="tool-desc">确认后使用终端的 FFmpeg 扩展包处理音视频和动图。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>每个参数单独传入，含空格的路径也无需另加引号。在终端设置中安装或更新扩展包。缺少扩展包时，若允许通知，点通知打开安装引导。耗时任务可传 async=true，再用 np_verify_status 查询或取消。</details>
+                    <span class="tool-birth">2026-12-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">经你确认后，用 TermEx 运行 Bash、BusyBox 或 Git 命令。找不到 Git 时，请在终端设置中更新扩展包。参数里不要填写密码或令牌（包括 --password、--token 等写法）：在 Git 表单勾选“安全保存”的主机凭据会被应用内 Git 与 np_termex_run 自动复用，也可在终端主目录配置 ~/.git-credentials。</div>
+                    <div class="tool-desc">确认后用 TermEx 运行 Bash、BusyBox 或 Git。找不到 Git 时请更新扩展包。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>请勿在参数中传密码或令牌。Git 可复用在仓库表单中选择「安全保存」的主机凭据。</details>
+                    <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_list</div>
+                    <div class="tool-desc">查看本机终端插件的命令、版本和授权状态。先确认哪个插件提供所需命令。</div>
+                    <span class="tool-tag">只读</span>
+                    <details><summary>使用说明与错误提示</summary>列表包含未启用的命令。核对 packageName、available 和 mcpAuthorized。请在插件中心启用可信插件，在详情中为每条命令单独勾选 MCP。本地终端授权独立，升级或重装后需重新授权。</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_run</div>
+                    <div class="tool-desc">经你确认，用已单独授权的插件运行 node、npm 等命令。插件可以修改文件。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>从 np_terminal_plugin_list 选择可用命令，核对参数、输入和工作目录后再确认。例如查询 Node.js 版本可传 <code>{"command":"node","args":["--version"],"confirm":true}</code>。命令使用插件自身权限。若返回 TERMINAL_PLUGIN_CWD_DENIED，请检查插件是否支持并可访问该目录。</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_run</div>
-                    <div class="tool-desc">经你确认后，在 Alpine 或已启动的 Docker 虚拟机里运行命令。用 /mnt/shared 与手机交换文件。</div>
+                    <div class="tool-desc">经你确认后，在指定的 Linux 发行版或已启动的 Docker 虚拟机中运行命令。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>先用 np_linux_distros 查看可用环境。省略 environment 始终选择 alpine，与终端默认设置无关。选择 docker 前先启动虚拟机。遇到 LINUX_BUSY，用 np_linux_vm_status 查看占用情况。</details>
+                    <span class="tool-birth">2026-12-21</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_distros</div>
+                    <div class="tool-desc">查看本机有哪些 Linux 发行版、已安装的版本和可用状态。查询不会下载或启动系统。</div>
+                    <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_sources</div>
+                    <div class="tool-desc">查看 Linux 下载源和断点，或查看运行中 Docker 的镜像站。查询不会连接镜像站。</div>
+                    <span class="tool-tag">只读</span>
+                    <details><summary>使用说明与错误提示</summary>用 environment 指定目标，例如 ubuntu 或 docker。记下返回的 targetVersion。若操作时提示 STALE_TARGET_VERSION，请重新查询并核对变更。</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_manage</div>
+                    <div class="tool-desc">经你确认，测试或切换下载源和 Docker Hub 镜像站，安装、续传、重装或卸载发行版。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>请求须带 id。先查 np_linux_sources，沿用相同的 environment 和最新的 targetVersion。确认操作、联网和存储变更后再传 confirm=true。<br>probe 取首个有效响应，configure 保存选源设置。Docker 仅支持这两项，需 Linux 扩展包 0.3.4 或更高版本及运行中的虚拟机。升级后请重启虚拟机。<br>可选发行版用 install 安装或续传。reinstall 和 uninstall 会清空该系统的数据，另需确认并传 confirmDeletion=true。用返回的 jobId 查询 np_verify_status，以 result.ok=true 为准。</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_vm_status</div>
-                    <div class="tool-desc">查看 Docker 虚拟机状态，以及 Alpine 或 Docker 是否正在执行命令。查询不会启动虚拟机。仅在关机时手动启动，运行中请等待命令通道就绪。</div>
+                    <div class="tool-desc">查看 Docker 虚拟机状态和当前占用命令通道的环境。查询不会启动虚拟机。</div>
                     <span class="tool-tag">只读</span>
+                    <span class="tool-birth">2026-12-22</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
@@ -1386,9 +1454,17 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ssh_exec</div>
-                    <div class="tool-desc">通过已保存的 SSH/SFTP 档案在远程服务器上执行命令（无 PTY，返回退出码、标准输出/错误、截断与超时标记）。高危命令段需用户确认后传 confirm=true；dryRun=true 只做风险分类不连接。主机密钥首次连接自动信任并记录指纹（TOFU，响应带 autoTrustedHostKey），之后若指纹变化会被拒绝并返回两份指纹。超时后会通过同一连接上的独立通道向命令进程发送 TERM/KILL（结果为 best-effort，可能残留忽略信号或自行 fork 的子进程）。 请用 commandSucceeded 判断命令是否成功。find -delete 和通过 find -exec 或 -execdir 执行 rm、chmod、chown 需要确认。</div>
+                    <div class="tool-desc">通过 SSH 管理服务器，可查看实际超时时间和输出上限。删除文件需在手机上确认。</div>
                     <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>同步命令最长 50 秒。长任务可传 async=true，最长 10 分钟。用 jobId 查询 np_verify_status，传回 stdoutOffset、stderrOffset 续读输出。</details>
                         <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_sftp_delete</div>
+                    <div class="tool-desc">删除服务器文件或目录前，在手机上核对路径和总项数。取消后可查看已删除的路径。</div>
+                    <span class="tool-tag destructive">写入</span>
+                    <details><summary>使用说明与错误提示</summary>dryRun 只做离线检查。确认删除范围后传 confirm=true，在手机打开 NP，预览出现后 90 秒内确认。部分删除后取消不会恢复已删除的文件。</details>
+                        <span class="tool-birth">2026-12-26</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sftp</div>

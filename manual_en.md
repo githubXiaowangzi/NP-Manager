@@ -1,10 +1,10 @@
 # NP Manager User Manual
 
-- Version v3.2.24
-- Updated on 2026-12-22
+- Version v3.2.26
+- Updated on 2026-12-28
 - Android 5.0 or later
 
-This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature check removal are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
+This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature verification testing are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
 
 ## Ask an AI assistant about this manual
 
@@ -30,6 +30,7 @@ NP Manager opens with two file panes side by side.
 - Use the top toolbar to change paths, search, sort, select all, show hidden files, filter, add bookmarks, go home or open Settings. The Tasks menu appears while jobs are running.
 - Tap the top-left menu button to open the sidebar with Local, Network, Bookmarks, Tools and Global sections.
 - Selecting files brings up the action bar at the bottom.
+- Use **Feature search** at the top of the sidebar to find tools, settings and file actions. For **Storage cleanup**, select a folder and start the analysis. Cleanup opens when the scan finishes.
 
 ### 1.2 File access methods
 
@@ -48,6 +49,8 @@ Tap a file to open the built-in viewer or editor for its type. Tapping an APK fi
 
 Long-press a file or folder for Copy, Move, Rename, Delete, Compress, Properties, Share, Tools and other actions.
 
+In **Open with → Manage**, check the built-in actions you want to see and drag the handles to reorder them. Under **Tab order**, put your preferred tab first to open it by default.
+
 ### 1.4 Selecting multiple files
 
 - Swipe across a row to select or deselect it. Swipe across one row and then another to select the whole range.
@@ -61,9 +64,10 @@ Long-press a file or folder for Copy, Move, Rename, Delete, Compress, Properties
 
 In multiple-choice dialogs with both actions, Select all checks every item on the first tap. Invert selection then swaps checked and unchecked items.
 
-- Tap a folder to enter it. Tap the path at the top or press Back to go up one level.
+- Tap a folder to enter it or press Back to go up one level. Tap the path at the top to jump to a different path.
 - Choose Set as home in the top menu to start here next time.
 - Keep frequently used folders in Bookmarks in the sidebar. Long-press a bookmark to rename or remove it. Enable Show bookmarks in the sidebar under Settings → Appearance settings, then tap Bookmarks in the sidebar to expand or collapse the list. Swipe up from the bottom toolbar to open the complete bookmarks panel.
+- Use the full bookmarks panel to search by name, create groups or move several bookmarks together. Moving bookmarks between groups leaves the files in place.
 
 ### 2.2 Copying and moving
 
@@ -74,6 +78,10 @@ In multiple-choice dialogs with both actions, Select all checks every item on th
 
 - You can usually copy or extract archive entries. Moving them directly is generally unavailable.
 - Android restricts writes to Android/data and Android/obb. Grant access first or use Root or Shizuku if needed.
+
+**Collect files across folders.** Long-press a file or select several and choose **Add to basket**. You can also hold the rightmost selection button at the bottom and drag it to the path bar. Go to the destination, open **File basket** in the sidebar and select items to copy, move or share. Removing an entry keeps the original file.
+
+**Undo an operation.** Open **File history** in the top-right menu. Tap an entry marked **Undo**, check the paths and confirm. Undo stops if the original path is occupied or the file has changed or cannot be verified. Clearing history only removes records.
 
 ### 2.3 Renaming one or more files
 
@@ -114,7 +122,7 @@ When the bin is off, the deletion dialog no longer offers Move to Recycle Bin. I
 
 ### 2.6 Search
 
-Open Search in the top menu. Search the current folder alone or include subfolders.
+Open **Search** from the top menu. In local folders, results appear as you type a filename. Search the current folder tree, just this level or all internal storage. Filter or sort the results, or long-press an item for actions.
 
 - Search names by one or more keywords. Require all keywords or accept any match.
 - Search for text inside files.
@@ -124,11 +132,15 @@ Open Search in the top menu. Search the current folder alone or include subfolde
 
 Searching contents reads the files and can take much longer in large folders.
 
+**Reuse a search.** Choose **Advanced**, combine filters such as images and the last 7 days, then tap **Save as smart folder**. Opening it from **Smart folders** in the sidebar runs the search again. Deleting it removes only the rule. Saving is unavailable inside archives, on network storage and in folders granted through Android’s file picker.
+
+In **Smart folders → Local filename index**, select frequently searched folders and a storage limit. The index caches local names and types during searches. Clearing it also turns it off.
+
 ### 2.7 Sorting, filtering and hidden files
 
 - In the top menu, choose Sort by name, size, time or type. Select Applies only to this folder to remember the order and reverse setting here. Other folders keep each pane’s default order. Reopen the sort menu and clear the override to reset it.
 - Inside archives, folder size includes all files within the folder.
-- Top menu → Filter narrows the list by file type.
+- Choose **Filter** in the top menu and enter part of a filename or an extension such as `.pdf`. Both panes in the same window share the filter. The file picker uses its own filter, so cancelling it leaves the main window unchanged. Clear the filter field to show the full list.
 - Toggle Hidden files in the top menu to show or hide names beginning with a dot. The file and folder counts at the top of the folder refresh when you toggle it.
 - Hold a file or folder and choose Tools → Hide in NP. NP omits the path from file lists and searches. Its name and contents stay intact and other apps can still access it. To restore one or more items, select them under Settings → Appearance settings → Items hidden in NP. The Hidden files toggle only controls names starting with a dot.
 
@@ -164,6 +176,8 @@ Long-press a file and choose Properties.
 - Owner and group lists show names and numeric IDs. SFTP supports viewing and editing these values, subject to server permissions for `chown`.
 - APKs and archive entries may show extra details such as resource IDs.
 - Tap a symbolic link’s target to go there. Back returns from a linked folder to the original folder.
+
+If a file will not open, long-press it and choose **Properties → More → File access and diagnostics**. Check the access method and read test. Follow the prompts to renew access or check archive volumes. Writing and deletion can require separate permissions.
 
 ### 2.11 Network storage
 
@@ -220,9 +234,18 @@ Long-press a file and open Tools.
 - Export a file list.
 - Set a folder alias or badge.
 
-**Folder comparison**. Select two folders in one pane or one in each. Long-press and choose Folder comparison to see added, removed and changed files. Long-press a difference to sync it to the other side. Folders inside archives also work.
+**Folder comparison.** Select two folders in one pane or one in each. Long-press and choose **Folder comparison**. Compare local, network or archive folders recursively. Enable content checks for files with matching names or export a difference report. Select differences, tap **Sync**, choose a direction and review the destination, replacements and skipped items.
+
+**Permanent deletion.** Both folders must be ordinary local folders. Select files present on only one side. Open the top-right menu, choose **Delete permanently** and select the side to clean up. Review the list, tap **Verify file contents** and confirm after verification. This bypasses the recycle bin and cannot be undone.
 
 **Git repositories**. Long-press one local folder → Tools → Git, or use the top menu (turn it off with Show Git in the top menu under Settings → Appearance settings). Supports cloning HTTPS repositories (for private ones enter a token or password in the “Token or password” field; the eye icon at the end of the field toggles plain-text display; the folder name is optional and defaults to the repository name without the .git suffix, and if the target already exists the error is shown in the field and the dialog stays open so you can rename it), pulling, and committing selected files and pushing. The commit form has a “Push to remote after committing” option; if the branch is not published yet you are asked whether to publish and push (setting upstream). Choosing Push from the Git menu also asks to publish and push when the current branch has no upstream. Tap or long-press a branch in the branch list to switch, create a branch from it, merge it into the current branch, publish / push it to the remote, or delete the local branch; the “Delete branch” button at the bottom lets you delete a local or remote branch (the current branch cannot be deleted; unmerged local branches require a second confirmation for force deletion), and “New branch” lets you pick a local or remote branch as the source with a filterable picker. On a merge conflict the merge is aborted automatically and a dialog lists the conflicting files so you can resolve the differences manually; diverged pulls and rejected pushes show clear messages. In History and version comparison you can view commits, tap a commit for its details (subject, body, author, email, date, short hash and changed files), and compare two versions as text; file lists in Changes, commit details and version comparison are colored by status (modified green, added/untracked blue, deleted red, renamed/copied purple, conflicted orange-red) and can be browsed as a directory tree or a list. Author details are no longer stored in app settings; they are written to Git configuration: by default into the current repository’s .git/config, and the commit form or the first merge without an identity opens a setup dialog; checking “Also save to global config (shared by all repositories)” additionally writes to the global config (the terminal home .gitconfig), so the app UI, terminal and APK MCP Git commits/merges share the same configuration (repository config takes precedence over global). Host credentials (username and token/password) are still kept in the system secure storage and never written into the repository: enter the username and token or password in the Clone/Pull/Push form and check “Securely save this host’s username and token/password”; credentials are stored per host (including port) in the system secure storage, reused automatically by Git actions in the app and by Git commands run through APK MCP (`np_termex_run`), and sent only to the matching host as a temporary request header without being written into the repository, arguments or output. Unchecking the option on a later operation clears that host’s saved credentials. On authentication failure the dialog asks you to enter the username and token or password and check the save option; update it if expired or lacking permission, then try again; publishing or deleting a remote branch also prompts for credentials in place on authentication failure. Only local folders NP Manager can read and write directly are supported, and the address cannot contain a user name, query or fragment. Requires the TermEx extension pack with Git; update it under Settings → Plugin center if missing.
+
+**Stage a Git commit.** In a local folder, choose **Git → Initialize repository**. Existing files stay uncommitted. In **Changes**, long-press a file and choose **Stage** or **Stage by hunk or line**. Review the selection, then choose **Commit staged changes** in Git. **Unstage** keeps your edits. Rolling back discards uncommitted edits. Use **Stashes** to set work aside and **Remotes** to add or change remote URLs.
+
+**File assistant.** In shared storage, tap the path bar → **File assistant** to work with visible files in the current folder only. Alternatively, select files and long-press → **Tools → File assistant**. All operations run on the device. The folder or selection can contain up to 5,000 entries.
+
+- **Find files and duplicates.** Search by size or compare file contents. Duplicate searches have no total size limit and only list matches. To choose which copies to keep or remove, see Storage cleanup in section 5.4.
+- **Add prefixes or recycle files.** Add filename prefixes in bulk or move `.bak` and `.tmp` files to the recycle bin. Each operation can cover up to 500 files totaling at most 64 MiB. Preview the list, select files and confirm. Changes require the file management and editing group in MCP settings. Recycling also requires the recycle bin.
 
 ### 2.15 Background tasks
 
@@ -267,7 +290,13 @@ Some tools require a signing key, output folder or mode. Back up the original AP
 
 When installing from network storage, NP Manager reads the remote file again and reopens app information if the preview cache has expired. Check the package name, version and signature before tapping Install again.
 
-To use another installer, long-press Install in the APK information window and select an app from the list. Long-press an app in that list to set it as the default system installer or open its app details. You can also change the default under Settings → APK settings → Custom system installer app.
+To use another installer, long-press Install in the APK information window and select an app from the list. Long-press an app in that list to set it as the default system installer or open its app details. You can also change the default under Settings → APK settings → Custom system installer app. If several installers are available and no default is set, Android may ask you to choose one. If your installer is unavailable, long-press Install again to select another.
+
+**Installer compatibility mode.** If Android always takes over installation, long-press **Install**, then long-press an app that accepts shared APKs and choose **Install in compatibility mode**. NP shares the APK with that app. Choose a trusted installer.
+
+**Flutter analysis.** In the header of the information window for an APK, split package or installed app, open **Flutter analysis**. Select an architecture to browse Dart functions, or inspect assets and dependencies. If `libapp.so` is missing, check the architecture split. **Export report** offers to analyze all architectures first.
+
+**Unity assets.** Long-press an APK, APKS, APKM, XAPK, OBB or Unity file (such as `.bundle`, `.unity3d`, `.assets` or `.ab`). Choose **Unity Asset Browser** under **Open with** or **Tools**. Install the plugin when prompted.
 
 ### 3.2 Common actions
 
@@ -288,7 +317,7 @@ To use another installer, long-press Install in the APK information window and s
 **Other actions**
 
 - APK Cloner changes the package name so both versions can be installed together.
-- The signature check test removes verification to evaluate the strength of your own app’s checks. Use it only with authorization.
+- Signature check strength test evaluates the signature verification logic of your own app. Use it only with authorization.
 - One-click random signing generates random signing details and signs the APK again.
 - APK alignment uses zipalign to improve loading and reduce memory use.
 - APK pseudo-encryption and its reverse change or restore ZIP encryption flags.
@@ -322,29 +351,26 @@ Follow the prompts to save and update the APK. Automatic signing uses your curre
 
 NP Manager verifies the written content and checks the signature after automatic signing. If verification fails, it attempts to restore the original package. Check the original and backup for damage before continuing to edit or install.
 
+To switch keys, long-press the auto-sign checkbox, select an existing key and confirm. Cancel to keep the current setting.
+
 ### 3.5 Obfuscation and protection
 
 The APK menu also includes these advanced tools.
 
-- APK obfuscation, Super obfuscation 4.0, control flow obfuscation 8.0 and milk, control flow deobfuscation.
+- APK obfuscation, Super obfuscation 5.0, control flow obfuscation 8.0 and milk, control flow deobfuscation.
 - RES obfuscation, deobfuscation and trimming.
 - DEX string decryption, deobfuscation and obfuscation dictionary extraction.
 - Resource file encryption 3.0, asset content encryption and APK string encryption.
-- APK SO protection, DEX virtualization, APK DEX2C, APK DEX2C PRO and APK VM protection.
+- DEX virtualization, APK DEX2C, APK DEX2C PRO and APK VM protection.
 - Function extraction protection, one-click app protection, signature verification, randomized SourceFile names, restoring entry information from the original APK and both one-click tool groups.
 - General editor, XML translation, XML decompilation under RES, DEX splitting and merging, package and class name replacement.
 - The DEX virtualization options let you choose whether to use reflection for fields, methods and constructors.
 
 These tools have many options and can affect APK structure, signatures and runtime behavior. Keep the original and verify results in a test environment first.
 
-#### YingAn SO protection settings
+APK SO protection relies on YingAn, a third-party service that may be temporarily unavailable. You can still edit and compare SO files locally.
 
-Submit only original arm64-v8a ELF/.so files you may upload. Avoid processing protected files again. Review the function list, selection and points charge. Download successful results from task history within 24 hours.
-
-- **Mode** offers obfuscation and VMP. IMO means instruction obfuscation, FLA control flow flattening, BBS basic block splitting, ROP a ROP-style transformation, TRP block encryption and FII dummy instruction insertion.
-- **Advanced settings** include the FLA profile (balanced or aggressive), dispatcher count (1–64) and dummy branch intensity (0–5). BBS split rounds range from 1 to 50. IMO, FLA, TRP and FII each accept an optional nonnegative random seed.
-- **VMP** has 1–15 VM instances (initially 2). Complexity starts at 6 and goes up to 20. Higher values can increase size and processing time. The optional positive VM seed reproduces VM parameters.
-- **Global Loader settings** apply to the generated loader. Memory protection checks overall integrity. Expiration checking takes a year, month and day no earlier than today. The loader stops working on expiry.
+Only upload original, unprotected arm64-v8a ELF/.so files you have permission to share. Check the selected functions and the cost in points before submitting. Download the result from task history within 24 hours of completion.
 
 ## 4. Editors and viewers
 
@@ -354,6 +380,9 @@ Submit only original arm64-v8a ELF/.so files you may upload. Avoid processing pr
 - **CorelDRAW** — Tap a `.cdr` file or choose the CDR viewer under Open with; it can also be opened or shared from another app. Files up to 32 MiB show embedded vector pages and provide previous/next page controls. Larger files fall back to the embedded thumbnail. If no readable preview page exists, the file is damaged or staging exceeds its limit, the viewer reports that it cannot preview the file. The preview is read-only and does not edit or save the CDR.
 - **Photoshop** — Tap a `.psd` file or choose the PSD viewer under Open with; it can also be opened or shared from another app. The viewer shows the saved composite (`composite.png`) for raw or RLE-compressed 8-bit RGB and grayscale images, with a maximum preview edge of 2048 pixels. If unavailable, it tries the embedded JPEG thumbnail (`thumbnail.png`). You cannot edit layers or save changes to the PSD.
 - **TGA (Targa)** Open a `.tga` file in a folder or ZIP, select the TGA viewer under Open with, or open or share the image from another app. The viewer supports uncompressed and RLE true-color, indexed and grayscale images. The preview is limited to 2048 pixels on its longest side and leaves the file unchanged.
+- **HDR (Radiance)** Open a `.hdr` file in a folder or ZIP, select HDR preview under Open with, or open or share the image from another app. The viewer supports uncompressed, new-style RLE and old-style run-length RGBE environment maps and panoramas, converted to SDR with automatic exposure and tone mapping; the preview is limited to 2048 pixels on its longest side and never writes back to the file. CIE XYZ (`32-bit_rle_xyze`) and `.exr` are not supported, screen HDR output is not enabled, and panoramas are shown flat without spherical projection.
+- **EXR (OpenEXR)** Open a `.exr` file in a folder or ZIP, select EXR preview under Open with, or open or share the image from another app. The viewer supports scanline images with no compression, RLE, ZIP or ZIPS; HALF/FLOAT/UINT channels; RGB(A) or single-channel grayscale; and XYZE (converted from CIE XYZ to sRGB). Images are shown in SDR with automatic exposure and tone mapping, and you can adjust exposure, switch the tone mapping and export PNG/JPEG inside the viewer. The preview is limited to 2048 pixels on its longest side and never writes back to the file. Tiled, deep and multi-part files and DWAA/DWAB/PIZ/PXR24/B44 compression are not supported.
+- **Ultra HDR photos.** Open a photo with a gain map in the image viewer. Android 14 or later with an HDR display can show the full dynamic range. Other devices show SDR.
 - **Fonts** — Tap a TTF, OTF, WOFF or WOFF2 file to preview the typeface. WOFF2 is validated (header, table directory and size limits) and rendered in an offline WebView; truncated, forged or oversized files report a failure and leave the original unchanged.
 - **CUE sheets** — Tap a `.cue` file or choose the CUE sheet action under Open with to view the album and track list; tap a track to play the referenced audio in the music player. UTF-8/GBK, single-file multi-track and multi-file sheets are supported. Paths containing `..` or absolute paths are rejected. Inside ZIP files only same-folder audio is read; when a CUE sheet is shared as a single external URI, open it from its folder to allow sibling audio playback.
 - **EML email** — Shows subject, sender, recipients, date, HTML/plain-text body and inline images. Attachments can be opened or saved. HTML bodies render offline and never load remote resources.
@@ -440,6 +469,7 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - Tap an image to open the viewer. Swipe between images in the folder, pinch to zoom, tap to toggle the toolbar or tap the page number to jump.
 - The menu offers compression, conversion, location removal, sharing, background color, copying, saving to the gallery, Save as, wallpaper, details and opening the containing folder. For online images you can download or copy the link.
 - Tap Edit to crop, rotate, flip, resize or adjust brightness. Undo and redo are available. Save a copy, use Save as or overwrite the original. Choose JPEG, PNG or WebP, quality, longest edge or target file size, and whether to keep metadata.
+- For still images, **Export at full resolution** avoids downsampling to save memory. Choose the output format separately. To strip GPS coordinates, select **Remove location only**. Check dimensions and metadata before sharing.
 - After editing, drag the comparison divider to see before and after, including in full screen. To compare files, open image comparison in the image toolbox, pick two pictures and use the slider or side-by-side view. For equal dimensions, switch to differences, set a tolerance and export the difference image at original size.
 - Mark frequently used image tools as favorites. The viewer remembers whether the thumbnail strip is visible, including for GIF and SVG images.
 - The Cast button in the top bar sends images from local or network storage to a TV or casting device on the same network. Keep the screen on and stay on this screen while casting, or the TV may stop. If no device is found, make sure it supports DLNA and is connected to the same network as the phone.
@@ -450,7 +480,7 @@ Available details depend on the snapshot version and remaining symbols. If the i
 ### 4.7 E-book reader
 
 - EPUB and FB2 (.fb2/.fbz/.fb2.zip) open in the reader. TXT opens in the editor by default. Enable the TXT reader option under Settings → Text editor or choose Reading mode in the editor menu.
-- Reader menu → My bookshelf collects reading records and progress for e-books, comics, PDF and Office documents. Filter by all, favorites, e-books, comics, PDF or documents, switch between list and grid, sort by title or progress, search by title, author or format, continue reading and remove records in bulk. Removing a record never deletes the file. Use Favorite in the reader menu or the star on a book card to add a book.
+- Reader menu → My bookshelf collects reading records and progress for e-books, comics, PDF and Office documents. Filter by all, favorites, e-books, comics, PDF or documents, switch between list and grid, sort by title or progress, search by title, author or format, continue reading and remove records in bulk. By default, only the record is removed. Select the option to permanently delete the source file only if you also want to erase the original. Use Favorite in the reader menu or the star on a book card to add a book.
 - When opening an EPUB in a folder or a ZIP, the reader loads illustrations from inside the book. It distinguishes plus signs from spaces and prefers exact case matches. Missing images are not loaded from folders beside the EPUB. For EPUB 2 and 3, the reader resolves chapter links relative to the table of contents file so that chapters with the same filename in different folders open correctly.
 - The toolbar includes contents, font, brightness and More. Reading settings cover theme, font and size, line and paragraph spacing, margins, page turns and animation (slide, cover or none), volume key navigation, landscape two-page view and white margin trimming.
 - Set screen timeout to system default, 2, 5 or 10 minutes or always on. Toggle the system status bar.
@@ -496,7 +526,9 @@ Available details depend on the snapshot version and remaining symbols. If the i
 - In a local folder, a ZIP or a connected WebDAV folder, long-press an M3U or M3U8 file and select the video player under Open with. Regular lists play media referenced by relative paths in order. Offline HLS supports variant playlists, TS segments and fMP4 with an initialization segment. Keep relative paths within the playlist folder or its subfolders. Only completed, unencrypted on-demand streams are supported. Separate audio renditions, parent paths, absolute paths and online URLs are unsupported. The player caches files before playback, up to 128 MiB per media file and 256 MiB in total. If a playlist, media file or segment is empty, replace the file at the reported path and reopen the playlist.
 - Configure continuous playback, repeat, saved position, Continue watching in the home menu, automatic rotation, aspect ratio and the long-press boost speed (2x/3x/4x). You can also enable Show the background video playback bar. When enabled, a movable floating bar appears on the file screen while listening in the background; after dragging it to a position, it stays reachable when you reopen the file screen or rotate the device.
 - The Video properties menu item shows the full path and other source details. Long-press the path or any row to copy it.
-- Video tools support transcoding, trimming with optional precise re-encoding, stream extraction for audio or video and custom commands.
+- Video tools support transcoding, trimming with optional precise re-encoding, stream extraction for audio or video and custom commands. Enter `00:03.250` to cut at 3 seconds and 250 milliseconds. Dragging the selection preserves milliseconds. Opening the trim tool after playback ends selects the entire video. Choose re-encoding for precise cuts.
+- For a local video, open **Video tools → Local effects and compositing**. Choose a time range and draw a mask to blur an area or remove a logo. To move the mask, set its start and end positions with keyframes. Preview before exporting and install the FFmpeg plugin if prompted. If the last frame cannot be decoded, the preview may move back slightly. The export range stays the same.
+- Add a second video for picture-in-picture and use chroma key to remove a background. The mix keeps the main audio track. Export a selected area as transparent MOV. Transparent areas appear black in the preview. For MP4/M4V, use **Edit metadata** to save edited tags in a copy.
 - Removing a video from a My Videos playlist can also permanently delete its source file. See 4.15.
 - Auto-rotation starts off. Floating windows need overlay permission. Properties and video tools are unavailable for network video.
 
@@ -504,7 +536,8 @@ Available details depend on the snapshot version and remaining symbols. If the i
 
 - **More → Playback and display settings → Auto-resume music** is on by default. Music interrupted by a web page or another app resumes when that audio stops. Turn it off to resume manually. Simultaneous playback separately allows both sources to play together.
 
-- Open My Music in the sidebar or find it in Tool center. The six tabs are Playlists, Recently played, All songs, Search, Folders and Cover wall.
+- Open **My Music** from the sidebar or Tool center. Browse by artist or album on the home tab. Choose **Organize music** to find duplicates or tracks missing lyrics, artwork or tags. Use **Unavailable songs** to review missing files, then choose **Relink missing songs**. Review and confirm the proposed links for files with a single available match by filename.
+- Under **Music sources** on the home tab, tap Add. Choose Jellyfin, Emby or OpenSubsonic (such as Navidrome), enter the server URL and credentials (an API key for OpenSubsonic), then select a library. Prefer HTTPS. Enabling sync shares favorite changes and playback history with the server. Refreshing all sources updates enabled folder playlists and servers and skips paused sources.
 - From the top-right menu, create a playlist, use a folder as one, import a playlist or open the mini player. Long-press a playlist to play all, share, rename or delete.
 - After creating a playlist from a folder, open its folder sync settings. Enable automatic sync, include subfolders, filter by minimum duration and extension or restore excluded songs. Unlinking can keep the songs in the playlist and leaves source files intact.
 - Search with Pinyin, queue a song next or last and locate the current track. In player and lyrics settings choose a vinyl or minimal layout, change alignment and enable word highlighting. Translations and transliterations depend on the lyrics provided.
@@ -582,9 +615,9 @@ Choose **LIVE → MP4** for video or **LIVE → GIF** for a silent animation. In
 
 ### 4.18 Offline 3D models
 
-Open a file with the 3D model viewer. Supported formats include GLB, glTF (including legacy files), single-file S3M, OBJ, STL, PLY, FBX, DAE, 3DS, 3MF, AMF, WRL/VRML, USDZ, KMZ, MD2, MD3, DirectX X (text), X3D, PCD, XYZ, VTK, VOX, STEP/STP, IGES/IGS and BREP/BRP. The main file limit is 64 MiB. For glTF, keep BIN files and textures in the same folder or its subfolders with their relative paths intact. Open from NP or inside the archive. Another app may share only the main file.
+Open a file with the 3D model viewer. Supported formats include GLB, glTF (including legacy files), single-file S3M, OBJ, STL, PLY, FBX, DAE, 3DS, 3MF, AMF, WRL/VRML, USDZ, KMZ, MD2, MD3, DirectX X (text), X3D, PCD, XYZ, VTK, VOX, STEP/STP, IGES/IGS and BREP/BRP. The viewer chooses a limit at launch based on total and available memory. GLB, VRM, STL and 3MF files can be up to 64, 128 or 256 MiB. Other 3D files can be up to 64, 96 or 128 MiB. The corresponding combined limit for unpacked 3MF models and textures is 256, 384 or 512 MiB. Complex meshes and large textures may exhaust memory below these limits. For glTF, keep BIN files and textures in the same folder or its subfolders with their relative paths intact. Open from NP or inside the archive. Another app may share only the main file.
 
-You can open multi-file models directly inside ZIP, 7z, TAR.GZ, ISO and CAB files. Nested archives use only files from the current archive. For glTF, GLB, VRM, OBJ, FBX, DAE, 3DS, WRL/VRML, MD2, MD3, DirectX X, X3D, PMX and VMD, external resources are limited to 64 MiB each, 128 MiB in total and 256 requests per preview. If a VRM file references an external BIN, keep its relative path intact.
+You can open multi-file models directly inside ZIP, 7z, TAR.GZ, ISO and CAB files. Nested archives use only files from the current archive. For glTF, GLB, VRM, OBJ, FBX, DAE, 3DS, WRL/VRML, MD2, MD3, DirectX X, X3D, PMX and VMD, external resources normally have a limit of 64 MiB each and 128 MiB in total. For glTF, GLB and VRM, the memory tier allows 64, 128 or 256 MiB per external BIN and 128, 192 or 320 MiB in total for external resources, respectively. Each preview allows up to 256 resource requests. If a VRM file references an external BIN, keep its relative path intact.
 
 3DS and VRML 2.0 (.wrl, .vrml) support relative texture paths, including PNG, JPEG and GIF. GIF shows only its first frame and does not play frame animation. For 3DS, an exact filename takes priority. If a texture in the model folder has a single match that differs only in case, the viewer tries that file; ambiguous case variants are treated as missing. VRML uses the first ImageTexture URL and does not fall back to later URLs when it is missing. Geometry remains visible when an image is missing.
 
@@ -598,6 +631,7 @@ OBJ reads MTL libraries specified by `mtllib`. Texture paths are relative to the
 
 - **MMD** — Open a PMX model with its texture paths intact. To play a VMD motion, place a matching PMX file in the same folder with the same base name, such as `dance.vmd` and `dance.pmx`, then open the VMD in NP.
 - **VRM** — Tap a `.vrm` file or select the VRM viewer under Open with for a static front view. Expressions, spring bones and MToon shading may differ from the original.
+- **Minecraft packages.** Open `.mcaddon`, `.mcpack`, `.mcworld` or `.mctemplate` to inspect the package. Choose **Open with Minecraft** if the game is installed. To preview a Bedrock entity from the behavior pack’s `entities/` folder, keep the resource pack beside the behavior pack with both `manifest.json` files intact. Check the dependency UUID and entity identifier if the model is missing.
 - **Minecraft** — Open a JSON file in NP and choose the 3D model viewer. Java Edition block models can define `elements` or inherit them from a parent. Keep the pack’s `assets/<namespace>/models/` and `textures/` folders together. The viewer resolves parents and PNGs within the same `assets` folder, including child overrides and `#` texture variables. The default namespace is `minecraft`. When a Java model references a vanilla parent that the pack does not include, the viewer provides built-in templates (`block/block`, `cube`, `cube_all`, `cube_bottom_top`, `cube_column`, `cube_column_horizontal`, `cube_top`, `cube_directional`, `cube_mirrored`, `orientable`, `orientable_with_bottom`, `orientable_vertical`, `cross`, `tinted_cross`, `leaves`); a matching parent file in the pack takes precedence. If an unresolved vanilla template leaves a model without geometry, it falls back to a cube using a resolvable texture variable and reports the missing resource. Each face can use its own texture region and rotate it in 90° steps. Rotating an element with `rescale` preserves its original texture region. Keep the animation file next to the PNG (for example, `magma.png.mcmeta`) for automatic playback. Tap Spin → Animation to pause or resume. Custom frame order, timing and interpolation are supported. Large animations switch to discrete frames when the interpolation pixel budget is exceeded. Available geometry remains visible if textures are missing. Sharing a single JSON file grants no access to related files.
   - **Bedrock Edition** — Open `entity/name.entity.json` to see the textured entity. Keep `models/entity/` and `textures/` in the same pack. The defaults are `geometry.default` and `textures.default`.
     - An entity can combine up to 8 render controllers, written as plain IDs or `{controller: condition}` entries. Conditions use the restricted Molang subset below; false or unsupported conditions skip that entry. Duplicate IDs or malformed entries fall back to the defaults. The viewer first checks `render_controllers/name.render_controllers.json` in the same pack. If the file or ID is missing, it looks for a unique match in the `.render_controllers.json` files directly in that directory. This requires directory listing access and covers up to 32 files (256 KiB each, 1 MiB total).
@@ -679,6 +713,8 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 
 ### 5.1 Tool center and Crypto Box
 
+See **5.16 Plugin center and third-party development** for installation, switches, sidebar access and SDK downloads.
+
 Open Sidebar → Tools → Tool center to search by name, browse categories and manage sidebar visibility. You can open a tool here even when it is hidden in the sidebar.
 
 Search for Crypto Box or browse Basic encoding, Classical ciphers, Hashes, Modern encryption or Analysis. You can add Crypto Box to the sidebar from the management page.
@@ -752,6 +788,8 @@ Type a path in the folder picker or return to the internal storage root. Toggle 
 - If the results are truncated, scan a smaller subfolder for a complete list.
 - NP and MT bins appear separately. You can restore items from the NP bin. The MT bin is read-only.
 
+**Storage cleanup.** Once analysis finishes, open **Storage cleanup** from the top-right menu. Review duplicates, old APKs and unfinished downloads. Choose what to keep in each group, then check the list before moving items to the recycle bin. Similar photos are for comparison only. Recycled files still take up space until permanently deleted.
+
 ### 5.5 Batch metadata editing
 
 Open Sidebar → Tools → Metadata batch or search in Tool center.
@@ -815,19 +853,40 @@ VNC itself supports unauthenticated access or VNC password authentication. Serve
 
 ### 5.8 Browser and downloader
 
+- **Folder uploads.** When a site asks for a folder, select it and check the file count before confirming. Hidden files are included. The limit is 1,000 files and 16 levels of subfolders. Compatible sites receive relative paths. If the site shows only filenames and some names repeat, cancel and upload in separate batches.
 - Start playback on a page in the built-in browser. Open media detection, select the loaded audio and tap Play. Choose the music or video player. If the list is empty, check that the page has started loading media.
 - Set an HLS quality limit in downloader settings. It applies to media detected in the browser and manually entered URLs. You can override it per task.
 - For a complete video, turn off Allow missing segments. If a task fails, keep the downloaded segments and retry to fetch only the missing ones. Skipping segments may leave gaps in the merged video.
 - User scripts support some GM APIs and cross-origin requests. Review requested permissions and enable only trusted scripts.
 
-### 5.9 Checking web layouts through APK MCP
+### 5.9 Web layouts, file transfers and userscripts with APK MCP
 
 1. Start the service in Sidebar → Tools → APK MCP. Connect your MCP client to the address on the phone. If browser tools are missing, check Tool groups in MCP settings.
 2. Ask the client to open a URL or attach to the current tab and approve the request on the phone. By default, access covers only the current tab and pages of the same origin. Switching tabs, leaving the browser, five minutes of inactivity or tapping Stop AI control ends access.
 3. Try asking, “Check this page at phone, tablet and desktop widths. List the sizes that need horizontal scrolling and include previews.” Test 1–8 sizes at once. Each size reloads the URL, so choose a page that can be loaded repeatedly.
 4. Capture the full page or a region for details. The longest side can be set up to 8192 pixels, with at most 8.4 million pixels per image. Emulation of pixel ratio, language, time zone and color scheme depends on system WebView support.
 
-**Allow full access to the built-in browser** is off by default. Enabling it lets every connected MCP client read, capture and operate signed-in pages across sites without individual confirmations. Use it temporarily in a trusted environment and turn it off in MCP settings afterward.
+If the connector creates a new MCP session for each call, pass the `browserSessionToken` returned by the latest `start` or `attach` on each subsequent browser call. The original session can omit it. Anyone with the token and access to the service can control the approved tab. Keep it out of messages and web pages. A new start, release, or five idle minutes invalidates it.
+
+**Approval.** Before an upload, download, script test or script change, review the site and the action. The client gets the current `origin` from `np_browser_session` with the `status` action. Once you approve, it sends that `origin` and `confirm=true` with the request.
+
+**Upload files or a folder** (`np_browser_upload`)
+
+- Ask the assistant to locate the file input or its label. The client uses `snapshotId` and `ref` from the latest snapshot. Take a new snapshot with `full=true` to find hidden inputs.
+- Select 1–100 local files or a single folder. Folders can contain up to 1,000 files including hidden files and 16 levels of subfolders. Each upload is limited to 32 MiB in total. Files outside the MCP root require approval on the phone. For `BROWSER_UPLOAD_FAILED`, check paths, sizes, accepted types and whether the site allows multiple files.
+- Some sites upload immediately. `selected=true` means the files were selected. Check the page for progress or a receipt before pressing Submit.
+
+**Download attachments** (`np_browser_download`)
+
+- Try asking “Download the report on this page and tell me its final name and location.” Use a direct URL, link or download button with the current sign-in session. Downloads go to the MCP root by default. Set `dir` to use an existing shared storage folder. Cross-origin HTTP(S) downloads require full browser access.
+- Regular downloads return a task ID and a planned path. Look up the ID in `np_download_list` for progress and the final name. Same-origin Blob files up to 8 MiB return the saved path directly. After `BROWSER_DOWNLOAD_FAILED` or a timeout, check the queue and destination before retrying.
+
+**Check and manage userscripts** (`np_browser_script`)
+
+- Start with `template` or view installed scripts with `list`. Use `check` to validate syntax, metadata and matching rules without running the code. Use `test` to run it once on the live page without installing it. The script must match the current URL and require no privileged APIs or external dependencies.
+- Approve source access, test runs, installation, updates, enabling, disabling and deletion on the phone. Install only trusted scripts and reload a regular tab afterward. Use the latest `id` and `revision` to update, enable, disable or delete a script. For `BROWSER_SCRIPT_FAILED`, refresh the list and check the revision, name conflicts, syntax and permissions.
+
+**Allow full access to the built-in browser** is off by default. Enabling it lets every connected MCP client read, capture and operate signed-in pages across sites. The file and script approvals above still apply. Use it temporarily in a trusted environment and turn it off in MCP settings afterward.
 
 ### 5.10 Running Python locally or through APK MCP
 
@@ -853,6 +912,10 @@ In local and SSH terminals, use font settings to import a TTF or OTF file. A fai
 **Through APK MCP**, the client calls the same interpreter with `np_python_run`. A missing or untrusted extension pack returns `PYTHON_UNAVAILABLE`; install or update the Python extension pack in terminal settings first. If the tool is missing, enable Shell and Python under APK MCP → Settings → Tool groups, then refresh the client’s tool list. This also enables shell command tools.
 
 **Git via APK MCP**: use `np_termex_run` with `program="git"` and `args=["-C","/sdcard/My Repo","status","--short"]`. Replace the path with a local repository accessible to the app. Set `confirm=true` only with explicit approval for each command. Use preconfigured credentials for remotes: credentials saved in the app’s Git form with “Securely save this host’s username and token” are reused automatically for the matching host by `np_termex_run` (sent only to that host as a temporary request header, never written to arguments, files or output). For Git in the terminal or pure command-line use, run `git config --global credential.helper store` in the terminal home directory and place one `https://<username>:<token>@host` line per host in `~/.git-credentials` (mode 0600), or add an `http.<url>.extraHeader` entry to `~/.gitconfig`. Never put tokens in arguments, URLs or logs; `--password=`, `--token=` and separate-value forms are rejected (`INVALID_ARGUMENT`) with configuration guidance. When credentials are missing or invalid, Git commands return `ok=true` and a non-zero `exitCode` with `data.credentialRequired=true` and `data.credentialHint`. For repositories on shared storage such as `/sdcard`, Git may report dubious ownership because the directory belongs to another UID (especially when pushing to a local bare repository); keep repositories under app-private storage or set `safe.directory` in the terminal home Git config. If an older TermEx pack lacks Git (`TERMEX_UNAVAILABLE`), update it in terminal settings.
+
+**Terminal plugins via MCP**
+
+Enable a trusted plugin and open **Manage permissions** in its details. Grant MCP access to each required command. Terminal access is separate. Grant access again after updates or reinstallation. Check the package and status with `np_terminal_plugin_list`. After reviewing the arguments and input, call `np_terminal_plugin_run`, for example `{"command":"node","args":["--version"],"confirm":true}`. Optional `stdin` supplies text. Use `cwd` for a shared directory such as `/storage/emulated/0/project` if the plugin supports it and has file permission. The plugin runs under its own permissions. Never send secrets. Use `async=true` and `np_verify_status` to poll or cancel. Disconnecting does not undo file changes. If startup is blocked, tap the notification to return to NP, approve any system prompt and keep NP in the foreground. Check the previous result before retrying. MCP commands cannot use the shared folders in section 5.16.
 
 **Through APK MCP**, clients run Bash or BusyBox with `np_termex_run` from the Terminal tools pack: `program` defaults to `bash` and can be `busybox` or an applet such as `awk`, `sed`, `grep`, `find`, `tar`, `unzip`, `wget` or `vi`; `args` are exact argv tokens for the chosen program. A missing or untrusted pack returns `TERMEX_UNAVAILABLE` and only posts an on-device install notification (no Activity opens automatically). Long commands accept `async=true` and can be polled or cancelled via `np_verify_status`. The FFmpeg pack works the same way through `np_ffmpeg_run`; a missing or untrusted pack returns `FFMPEG_UNAVAILABLE`.
 
@@ -893,12 +956,18 @@ Media tools retain metadata where supported. Trimming and speed changes also adj
 APK MCP adds a Remote servers (SSH/SFTP) tool group, disabled by default. Enable it manually under APK MCP → Settings → Tool groups and refresh the client’s tool list.
 
 - `np_remote_profiles` lists saved SFTP network storage and terminal SSH profiles with their usable ID, host, port, username, authentication method and host-key trust status. Passwords and private keys are never shown.
-- `np_ssh_exec` runs commands on the remote server through a saved profile without a PTY and returns the exit code, stdout/stderr, truncation and timeout flags. High-risk command segments require `confirm=true` after user confirmation; `dryRun=true` only classifies risks without connecting. Check commandSucceeded for execution success. find -delete and find -exec or -execdir with rm, chmod or chown require confirmation.
+- `np_ssh_exec` The default is /bin/sh. Use shell=bash for Bash syntax. A failed cwd exits 125. Ask for consent before confirm=true. Sync runs up to 50 seconds, async=true up to 10 minutes. Poll np_verify_status by jobId, reuse stdoutOffset and stderrOffset for new output or pass cancel=true. Check cleanupScope and cleanupVerified after timeout. Children may survive and later steps may be skipped. Check effects before retrying. Queued jobs keep status=running with queued=true and live queuedMs. Poll the same jobId and cancel only after execution starts. Shell commands report timeoutMs and maxOutputChars clamped to the supported range. With cleanupScope=shell even ordinary children may survive.
+- `np_sftp_delete` Standalone rm also uses SFTP. Verify both see the same filesystem. Use an absolute path and recursive=true for directories. dryRun only checks offline. After consent set confirm=true and open NP Manager to approve within 90 seconds of preview. Sensitive paths, links, patterns and compound deletion scripts are blocked. Limit 512 entries and depth 16. Poll for deleted, missing and failedPath. Partial deletion cannot be rolled back. Use least privilege and avoid concurrent changes. Shell scripts retain the rights of the remote account. Check result.ok even for done jobs. Device refusal returns declined and expiry returns approval_timeout. Client cancellation returns CANCELLED. Inspect error.diagnostics.deleted and verify any unconfirmedPath via np_sftp stat. Never replay deletion automatically.
 - `np_sftp` List directories, inspect metadata and read files over read-only SFTP. Relative paths start at the profile’s initial directory or the login directory if unset. Read 1–524288 bytes (default 65536). NUL or invalid UTF-8 triggers Base64. Use encoding=base64 to force it. Check encoding and truncated in the result. SSH host key rules apply. Reads accept only regular files or links to them. Pipes, sockets and devices are rejected. Start at byte offset and pass nextOffset as offset while truncated is true. For binary files request encoding=base64 and decode each page before joining. Virtual file size may be a lower bound. Directory listings default to 200 entries, clamp the limit to 1–1000 and return limitApplied and clamped.
-- Host keys use trust on first use (TOFU): the first connection records the fingerprint, later connections verify it, and a changed fingerprint is rejected with both fingerprints for comparison. When `np_ssh_exec` times out, it sends TERM/KILL on the same connection to the remote command and returns forcibly; processes that ignore signals or fork may remain.
+- The first connection records the host fingerprint. Later changes are rejected.
 - Remote tools operate on real servers. Use them only in a trusted environment with SSH/SFTP profiles that point to the intended server.
 
-### 5.15 Linux extensions (Alpine, desktop and Docker)
+
+#### Local text pages and versions
+
+Local text pages use np_apk_continue with workspaceId=local_file. Use targetVersion (raw bytes) for overwrites, appends and line edits, textTargetVersion (normalized decoded text) for match edits. editable indicates general editability. lineEditable and textMatchEditable indicate line and match modes.
+
+### 5.15 Linux extensions (distributions, desktop and Docker)
 
 **Start with Alpine** for a Linux shell, packages or a graphical desktop. Choose Docker to run containers or Compose projects. You can install either one independently. They have separate system disks and packages, with a dedicated folder for exchanging files.
 
@@ -910,10 +979,18 @@ APK MCP adds a Remote servers (SSH/SFTP) tool group, disabled by default. Enable
 
 Requires Android 7.0 or later. You do not need to root your phone. Alpine supports 32-bit and 64-bit ARM and x86. Docker appears only in a 64-bit ARM or x86 build of NP Manager. A 32-bit app on a 64-bit phone will still hide Docker.
 
+#### Installing and switching distributions
+
+Open **Linux environments → Manage distributions**. Select Debian 12, Ubuntu 24.04 LTS, Kali Linux Minimal, Arch Linux or Void Linux and tap **Download and install**. Install Lightweight Linux (PRoot) if prompted. The list depends on the architecture of your NP build.
+
+Open **Download sources** from the distribution menu or installation prompt. Auto-detect samples the built-in sources in parallel and uses the first source to return a valid sample. Some sources are third-party mirrors. Choose **Official source only** to avoid them. In **Custom**, enter up to 8 full HTTPS file URLs, one per line. Edit or delete lines and save. Only the saved URLs are used in this mode. Settings are separate for each distribution and architecture. Failed transfers switch sources and resume where supported. The file must match the size and SHA-256 in the catalog.
+
+Select an installed distribution and tap **Open terminal** for a new session. **Set as default** marks it with a star and puts it on the Linux environments panel. Select Alpine Linux in the same list to switch back. Each distribution has its own files, packages and backups. Back up before reinstalling or uninstalling, as either action removes that distribution’s files and packages.
+
 #### Initial options and registry mirrors
 
 - **Alpine packages** start unchecked and can be combined. OpenJDK 17 (JRE) runs Java programs without javac. Configure and start Nginx after installation to serve web pages. The desktop bundle includes Openbox for windows, TigerVNC for connections and xterm for commands. Skip these for a basic shell and install later as needed.
-- **Docker Hub mirrors** can probe public mirrors at startup, use a custom list or connect directly to Docker Hub. Enter up to 16 trusted HTTPS addresses, one per line, with only a host and optional port. Replace the example `https://mirror.example.org:443` with your own address. Omit repository paths. This port is independent of the phone's web port.
+- **Docker Hub mirrors** can probe public mirrors at startup, use a custom list or connect directly to Docker Hub. Enter up to 16 trusted HTTPS addresses, one per line, with only a host and optional port. Replace the example `https://mirror.example.org:443` with your own address. Omit repository paths. This port is independent of the phone's web port. After updating the Linux extension to 0.3.4, restart the VM to keep using your disk. Test the list without saving. At startup in automatic mode or when saving automatic or custom settings, the first valid index wins. Other sites remain available as backups.
 - **Share files with Android** uses a fixed folder. Grant file access and reopen Alpine or restart Docker (extension 0.3.3 or later). Put a file in `/sdcard/NP/Linux` and run `ls /mnt/shared` in Linux. Deletions affect both sides. Disk backups exclude shared files.
 
 #### Check Alpine
@@ -970,14 +1047,24 @@ With Docker extension v5 or later, open **Containers and resources** to see VM u
 
 #### Back up, move and restore
 
-1. Wait for commands to finish. Close all Alpine terminals and stop its desktop, or shut down the Docker VM.
-2. Open **Linux environments → Backup and migration**. Choose the environment if prompted and tap **Back up disk**. Each environment keeps one local backup. A new one replaces it.
-3. Choose **Export local backup** and save the file outside the app. Alpine uses `alpine.npalpine.gz`, Docker uses `guest.raw.gz`. Uninstalling NP Manager or clearing its data deletes both the private environments and local backups. A failed export may leave a partial file. Retry with a new name.
-4. Install the matching extension on the destination. Alpine requires the same NP Manager CPU architecture on both devices. **Import as local backup** replaces the backup only. **Restore disk** overwrites the current environment. Export any data you need first.
+1. Wait for commands to finish and close all terminal sessions for the distribution. For Alpine, also stop the desktop. For Docker, shut down the VM.
+2. Open **Linux environments → Backup and migration**. Choose the environment if prompted and tap **Back up disk**. Each environment keeps one local backup. A new one replaces it. On a new device, you can import before installing the distribution. Select it under **Manage distributions** and choose **Backup and migration**.
+3. Choose **Export local backup** and save the file outside the app. Alpine uses `alpine.npalpine.gz`, Docker uses `guest.raw.gz`. Other distributions use filenames ending in `.nplinux.gz`. Uninstalling NP Manager or clearing its data deletes both the private environments and local backups. A failed export may leave a partial file. Retry with a new name.
+4. Install the matching extension on the destination. For PRoot, choose the same distribution and NP Manager CPU architecture as the backup. **Import as local backup** replaces the backup only. **Restore disk** overwrites the current environment. Export any data you need first.
 
 Backups may contain passwords, keys and project files. Protect them and import only trusted files. If space runs low, keep the original backup, free some space and retry.
 
 #### Run commands through APK MCP
+
+Call `np_linux_distros` with `{}` to check `installed`, `available` and the optional `version` for each distribution. Set `environment` to `alpine`, `debian`, `ubuntu`, `kali`, `archlinux`, `void` or `docker`. Changing the terminal default leaves the MCP default at Alpine. For `LINUX_DISTRO_NOT_INSTALLED`, install locally or use MCP.
+
+Call `np_linux_sources` with `{"environment":"ubuntu"}` to see the size, saved bytes and active hosts. Custom paths stay private. Use `np_linux_manage` with that environment, the latest `targetVersion` and `confirm=true` after consent.
+
+- `action=probe` returns the first valid sample and its time without waiting for slower sites. `action=configure` saves settings. For `mode=custom` supply 1 to 8 complete HTTPS file URLs in `urls`. The `auto` mode includes third parties. The `official` mode uses only the original. Selecting either through MCP clears the custom list.
+- `action=install` requires an absent system. Pass the returned `jobId` to `np_verify_status` for progress and the final `result.ok`. To cancel, pass `cancel=true` in the same session. Once the job ends, read sources again and submit the installation again to resume when supported.
+- `reinstall` and `uninstall` erase the guest files. Back up, close active terminals and separately approve `confirmDeletion=true`. Manage Alpine and Docker as before.
+
+For Docker Hub mirrors, start the VM and pass `{"environment":"docker"}` to `np_linux_sources`. Use the same environment, current `targetVersion` and approved `confirm=true` with `np_linux_manage`. Only `probe` and `configure` apply. Custom mode accepts 1 to 16 trusted HTTPS origins. Saving auto or custom settings contacts those sites. Direct mode (`official`) skips the test.
 
 Select `np_linux_run` in your client. Check the environment and full command before confirming. The following JSON goes into the tool arguments. The default starts in Alpine at `/root` and initializes the filesystem on first use. Docker requires extension 0.3.2 or later and a running VM. Commands run in the VM. Use `docker exec` to enter a container.
 
@@ -993,7 +1080,7 @@ Only in the Docker VM, check `grep ' /mnt/shared 9p ' /proc/mounts`. The 9p moun
 
 Call `np_linux_vm_status` with `{}` to check status without starting Docker. If `supported` and `extensionAvailable` are true and `state=off`, ask the user to start Docker in Local terminal → Linux environments. For `LINUX_VM_NOT_READY`, check `error.diagnostics.state`. An `off` VM may leave a stale socket (`commandSocketPresent=true`). For `running`, wait for the command channel. For transitional states, wait and check again. Once running, verify with `program=pwd` and `args=[]` after confirmation.
 
-Alpine and Docker share one global `np_linux_run` lock across sessions and synchronous and asynchronous calls. A Docker job can block Alpine commands. For `LINUX_BUSY`, check `error.diagnostics.occupant` or query `busy` and `occupant` using the status tool.
+All distributions and Docker share one global `np_linux_run` lock across sessions and synchronous and asynchronous calls. A Docker job can block Alpine commands. For `LINUX_BUSY`, check `error.diagnostics.occupant` or query `busy` and `occupant` using the status tool. Wait for the command to finish before backing up, restoring, replacing or removing its distribution.
 
 To check the Alpine version, pass
 
@@ -1021,6 +1108,208 @@ For long operations add `"async":true` and save the returned `jobId`. If the con
 - **Empty list after a container action times out**. Tap Refresh and check the container status and logs before retrying. If the list is too large, run `docker ps -a --filter name=np-web` in the Docker terminal. Replace `np-web` with your container name.
 - **MCP stops responding after switching apps**. The system may suspend NP Manager and the VM even while the service notification is visible. Bring NP Manager to the foreground and keep it open. After reconnecting, call `np_verify_status` with the original job ID. If you received no ID, check the container or target file before running the command again.
 
+### 5.16 Plugin center and third-party development
+
+**First installation.** Open **Tool center → Plugin center → Plugin store**. Browse and check for updates without signing in. Sign in to NP to download or update. Check the author, signature and permissions. When you return to NP after installing or reinstalling a plugin, NP asks whether to enable it. Choosing Later or going back leaves it disabled. You can enable it in Plugin center at any time. Routine updates keep your previous choice. To locate an action, search by file extension and check the menu path in its details. Review any changed permissions or actions after an update.
+
+**Find plugin actions.** For an installed plugin, tap **Entry points** in the store to return to Plugin center. Once enabled, tap **Entry points** in the plugin details to see its actions, file types or translation languages. Long-press a matching file and tap **Plugins** at the bottom of the menu. The button appears when there are actions or relevant notices to show. Some plugins also support **Open with**. In **Open with**, search by action name or plugin package name.
+
+**Refresh and sort.** Pull down in Plugin center to refresh. Tap Sort to order by name, package, installation date or last update. Open an installed plugin and expand **Plugin information** or **Permissions and signature**. The store description and usage guide appear when available. You can also uninstall an installed plugin from its store page.
+
+**Five optional plugins.** Check the store for availability. Enable each plugin in Plugin center after installing it.
+
+- **DeepSeek Translate.** Enable the plugin and enter your API key in its settings. Tap **Translate** on selected text or **Automatic translation** for AXML or ARSC resources. Choose DeepSeek below the dictionaries. If missing, check whether plugins are paused and the engine is enabled under **Visible actions**. Online requests send text to DeepSeek and are billed by usage. From plugin version 1.0.1, a single short label such as “Save” can reuse a translation for 10 minutes without a new request if the text and language direction match. Saving or deleting the key or ending the plugin process clears the cache.
+- **Offline OCR.** Long-press an image or PDF and choose **Plugins → Offline OCR**. Copy the recognized Chinese or English text or save it as TXT or a searchable PDF.
+- **Offline subtitles.** Install the FFmpeg extension. Long-press audio or video, tap **Plugins** and choose SRT, VTT, LRC or multiple formats. For speech and English songs, import the Vosk ZIP for your language without extracting it. In plugin 1.3.0 or later, choose Mandarin and enable song mode to switch to SenseVoiceSmall. Download `model.int8.onnx` (about 228 MiB), then import the ONNX model in the plugin. Import once for offline reuse. Keep the plugin in the foreground during recognition and review the result before saving.
+- **Resource QA.** Select **Check resource folder** in Tool center and choose the Android project’s `res` folder. Alternatively, long-press XML or ZIP files and start the check under Plugins. Review missing or empty translations and placeholder errors, then export a JSON report.
+- **Node.js terminal.** Requires Android 11 or later. Allow `node` and `npm` separately under **Manage permissions** in plugin details. Open a new local terminal and run `node -v` and `npm -v` to verify the installation.
+
+**Publishing agreement.** Read and accept the agreement for each submission or update. Confirm your distribution rights and disclose permissions, network use and data handling. Cracking, bypassing licensing or payment, account theft, malware and unauthorized data collection are prohibited. NP records the accepting account, time and version of the agreement. Administrators must have permission and accept for each APK. Submissions remain subject to review, rejection or removal.
+
+**Signing terminal plugins.** Sign the APK with your own key. One APK can include several commands and native tools for multiple architectures. Keep the package name and signing key and increase versionCode for updates. Both official and third-party market plugins run under their own Android identities. Users authorize each command separately. Only extensions loaded directly by NP require the NP signature.
+
+**Third-party terminal commands.** Enable the plugin, then open **Manage permissions** in its details and authorize each local terminal command. Open a new local terminal and try nphello hello | npupper with the sample. Commands run under the plugin’s own permissions. Use pipes or redirection for files. Never send secrets through arguments or standard input. Tap again to revoke access and grant it again after updates. SSH and Linux guests are excluded. See 终端插件.md in the SDK. If the system blocks startup, tap the notification to return to NP, approve the prompt and wait for the command to continue.
+
+**Working directory.** With the plugin’s own storage permission, supported plugins can follow the current directory in a local terminal. In a readable shared folder try `npcopy a.txt b.txt`. Each call uses the new folder after cd. Private NP directories are excluded. Without access use pipes or absolute paths where supported.
+
+**Full access (Android 11+).** For a terminal plugin declaring All files access, tap Full access in its details or the initial command prompt. Verify the app in Android settings and turn on access. Enable the command separately in NP. The file sample accepts absolute paths, e.g. npcopy /sdcard/Download/a.txt /sdcard/Download/b.txt. It refuses to overwrite existing files. Run npcopy --access to check.
+
+Only trust apps you know. The whole plugin can read, change, delete or upload shared files even when no command runs. Disabling it, revoking a command or updating does not revoke Android access. Open Full access in plugin details to turn it off in system settings. This grants no access to other apps’ private directories, Root or Shizuku.
+
+**Share a specific folder.** Enable the plugin, then open its details → **Manage permissions → Share NP file access**. Choose a supported action or local terminal command and a local or configured network folder. Selecting a file only shares that file. Folder grants are separate and do not apply to text selections, translation, plugin settings or MCP calls.
+
+- Access defaults to read-only. Allow file creation or deletion only as needed. Access includes subfolders and deletion cannot be undone. Prefer a working folder. Sharing a whole volume excludes `Android/data` and `Android/obb`. Select restricted folders separately. NP must already have access.
+- A one-time grant covers the next call to that action within 5 minutes. For repeated use, select **Allow until disabled or updated**. Tap **Revoke** next to a grant in **Manage permissions** to withdraw it. Manage the plugin’s Android permissions separately.
+- For example, a converter can read originals and create new files without permission to delete. NP refreshes the file list after saving results. Automatic refresh after using the system Save as dialog requires plugin support.
+
+**Search for plugins.** In **Plugin store → Discover**, enter part of a plugin name, author nickname or package name. Tap **All** to the left of the search box and choose **Name**, **Author** or **Package name** to search only that field. Tap the filter icon at the top to open **Advanced filters**. Combine a name, author nickname, package name and category. Results must match every field you fill in. Tap the summary to edit the filters or × to return to regular search. Scroll down to load more results. Changing filters returns you to the top. Tap an author in the details to see their published plugins and × to clear the filter. Sort by featured, new, updated, downloads or rating. Account verification is separate from the official signing badge. Check Android version and CPU requirements before installing.
+
+**Ratings and reports.** Sign in, open a published version and tap **Rate** to give it 1–5 stars. Ratings contain no public text comments. Use **Report** to describe an issue privately to moderators. Leave out personal details. Each account can rate and report a version once each. Authors cannot rate their own plugins.
+
+**Permissions and debugging.** In Plugin center, tap the top-left filter (All by default) and choose **Permissions** to see one-time sharing, sensitive data and elevated declarations. Open **Manage permissions** in plugin details to change visible actions, folder access and terminal or MCP command grants, or go to Android settings to check system permissions. Revoking NP access does not revoke all-files access in system settings. Enable Developer mode in the top-right menu under Preferences to copy diagnostics. Enable recent activity separately. Include usage and changes in submissions. The SDK includes new_plugin.py, nine tool samples and terminal examples. See README.md.
+
+**Check an APK offline**　The updated kit includes plugin_doctor.py. Set JAVA_HOME and ANDROID_HOME and run `python plugin_doctor.py plugin.apk --release` in the kit directory. For upgrades add `--previous old.apk` to check the package, version code, signing certificate and added permissions. Omit --release for debug builds. Test the result in NP.
+
+**Filter by installation source**　Choose **Install source** from the filter at the top left to see counts and filter by plugin market, local APK, direct NP download or unknown source. Select All to reset. The list and details show the current installation channel separately from the official or third-party signing badge. Installing an APK from a file counts as local even if the same build is listed in the market. Checking for updates never changes the source. Older or external installations without reliable records show Unknown source.
+
+**Check an installed version.** Open plugin details and expand **Permissions and signature** to inspect the certificate. NP checks the installed APK against store builds for all architectures using the package name, signer and version code. Missing information gives **Not verified by the market**. If the APK differs from the listed version, check its source first. The author badge verifies the account. The Official label depends on the signature.
+
+**Trust updates.** Only for a trusted source, select **Permissions and signature → Trust future versions of this plugin**. Updates with the same package name and signer skip the market verification prompt. New permissions and broader actions still need approval. Clear the option to restore prompts.
+
+**Updates for installed plugins**　When updates are available, clear the search, switch to All and tap Updates at the top of the list. Tap the version line with a red dot to review changes before installing. Choose **Review needed** to check changes in access. When checking for updates, leave the checkbox empty for a one-time check or enable checks when opening the center. Checks send NP the package names of installed official and third-party plugins, including local and disabled plugins. You can disable automatic checks in Preferences. Automatic checks run at most once every six hours for unchanged plugins. You can check manually at any time. Indicators can show cached results for up to 24 hours. After an interruption, check again within 24 hours to review remaining matching versions. Pull down in the updates list to check again.
+
+**Installation or update failed.** Check the package and reason in the dialog. If Android reports success but NP cannot verify the version, signature or APK, pull down in Plugin center and check the installed version and source before reinstalling. For a failed installation, check the install permission and free space. If removal fails, uninstall the plugin in Android app settings. Closing the message does not retry the operation.
+
+**Interrupted updates and removals**　If a batch update stops, return to Plugin store → Check for updates and confirm the remaining items individually. When a check finds a removed version, the plugin center and its details retain a warning for that signed version. Delisting does not uninstall the plugin or revoke Android permissions. Tap the removed version in the updates list to revoke its NP access.
+
+**Plugin store.** In Tools → Plugin center, browse categories or search by name, author nickname or package. Blue Official identifies NP-signed releases and entries in the built-in extension catalog. Orange Third-party identifies independently signed plugins, even after approval or upload by an administrator. Stop if signatures differ. Review the release notes, signer and file digest before downloading. NP checks the APK before the system asks you to install it. Enable the plugin in Plugin center.
+
+**Downloads.** You can browse and check for updates without signing in. Sign in to download a plugin or its update. Each account counts once per plugin across devices, architectures and versions. Offline availability depends on the plugin and action.
+
+**Updates.** With your confirmation, the store sends only the package names of installed standalone plugins to NP and compares versions and signatures locally. Read the changes and check permissions. External releases may not appear here.
+
+**Developer Center.** Sign in and open **Plugin center → Developer Center**, or use the top-right menu in the store.
+
+- Open **Author verification** in the top-right menu. You need a nickname, at least one published plugin and no violations. Enter a bio and reason for applying. GitHub and website links are optional. Details are for review only. Return here to check the result or reapply after reading the rejection reason. Verified authors get a badge on all plugins and priority in recommendations and review. Every release still requires review. The signature determines official status.
+
+- **My submissions** lists review status. Open a version to check its submission ID, submission time, decision and any rejection reason. Removed versions also show when they were taken down.
+- **On device** matches installed plugins to your submissions by package name and signature. Tap **Edit** to mark installed plugins you have yet to submit. Marks are local to this account on this device. They do not submit plugins or grant access.
+
+**Submit a plugin.** Sign in and set a nickname. Tap the upload icon at the top right of Discover, or go to Developer Center → My submissions and tap Submit plugin. Choose a signed APK you have permission to publish (up to 50 MB). NP checks the APK size, structure, signature, package, version, entry activity and plugin XML on your device. If a check fails, nothing is uploaded. Long-press the reason to copy it, fix the APK and select it again. NP looks up the published listing by package name and submits only the checked copy. Set `marketDescription`, `guide` and `changelog` in the plugin XML to prefill the form. Bind the notes to this build with `changelogVersionCode`. Missing descriptions and optional guides can come from an older published build with the same package and signer. Release notes never carry over. Tap a section to edit it. Local edits are restored for the same account, package, signer and version code, then cleared on successful submission. Confirm the agreement each time. Cancel and reselect to change files. Platform review is still required. Enter a name, category, description and release notes, including for the first release. The APK, nickname, description and notes become public on approval. Keep the account, package and signer, and increase versionCode. The current release stays available during review. The SDK README explains default R8 keep rules and Release checks. If no confirmation arrives, check your submissions before sending the same package again.
+
+**ABI variants.** Each signed APK must be at most 50 MB (50,000,000 bytes). Split large native libraries by ABI. Long-press the first file and select up to five standalone APKs for one release. Match the package, signature, version, minimum Android version, permissions and actions. One universal APK is optional. Dependent splits are unsupported. Complete one form and personally accept the publication agreement. A single submission is created after all uploads pass. See the SDK README for a working example. Every update needs review. A rejection leaves the previous release available. Approval replaces it and removes old APKs, so keep backups. Only a compatible file is downloaded. All variants share a download count and resumes do not add to it.
+
+**Authors.** NP-signed releases display 吹牛儿. Other authors use public nicknames. Login matches and likely contact details are masked. The market does not return login names or member IDs. Keep personal data and secrets out of APKs, certificates, screenshots, descriptions and release notes.
+
+**If your session expires during submission**, sign back in with the same account from the open form. Check the nickname and draft, then tap Send. Signing in never sends the draft automatically. Cancelling sign-in keeps the form open. Switching accounts, failing to verify the account or closing the form discards the draft and its temporary APK. For a group upload, keep the form open and tap Send again after reconnecting. The server keeps completed APKs for 15 minutes after the last complete file. Retry checks the receipt first. It returns the original submission number if available, skips complete APKs and restarts a partial file. After expiry or a service restart, all files may need to be sent again. If you closed the form or a single APK upload was interrupted, check My submissions before selecting files again.
+
+**Check the source first.** Third-party plugins are independent Android apps signed by their authors. Store review cannot guarantee safety. Sideloaded APKs may be unreviewed. Check the download source and requested permissions before installing. Compare the package name and SHA-256 certificate fingerprint with the values published by the author through a trusted channel. Names and icons do not prove identity. NP checks the package, version and matching NP signature for official extensions.
+
+1. Plugin center appears in the sidebar by default. You can also open it from Tool center → Utilities or the top-right menu in Tool center. Long-press Plugin center in the tool list to toggle Add to sidebar.
+2. After installing a v1 plugin APK, return to NP. Expand **Permissions and signature** in the prompt and check the source and permissions before tapping **Enable**. If the prompt is missing or you chose **Later**, refresh Plugin center and tap the plugin name to enable it. Select the actions you need under **Visible actions**.
+3. In a standalone plugin’s details, choose Disable to keep it installed or Uninstall to open Android’s confirmation dialog. Use Pause standalone plugins to suspend official and third-party plugin actions without losing settings. Built-in extensions are managed separately. Pausing, disabling or uninstalling cannot recall shared data.
+4. NP asks before sharing a file or selection. Plugins may save or upload it. Cancel if it contains sensitive information. Files are shared as one-time read-only streams without paths or adjacent files. Review and confirm a proposed text replacement. If the document or selection changes, select again. You can undo the change and decide when to save.
+
+Tap the safety notice at the top to expand or collapse it. To hide it, open the top-right menu → Preferences and clear **Show safety notice at the top**. Prompts still appear when enabling a plugin or granting access.
+
+**Official extensions**. Tap an extension for its features, installed version and release notes. Bundled notes are available offline, even before installation. Refresh checks release information without installing or updating anything.
+
+**Plugin appearance**. Compatible versions of NP and the plugin use the NP light or dark mode when opening an action or settings. On older hosts the samples follow Android. Reopen the plugin after switching modes. The SDK README covers `isNpNightMode()` and `themeForMode`.
+
+#### Check, try and troubleshoot plugins
+
+- **Before installation** choose **Check and install plugin APK** in the top-right menu of Plugin center and select one signed APK (up to 256 MiB). You can cancel while reading. The report distinguishes a new installation, a same-version reinstall and an update. Review the package, version code, signing certificate SHA-256, declared permissions and entry points. Check added permissions before enabling again. Declared permissions may not have been granted. Long-press a field to copy it or tap the copy icon for the full report.
+- **Verify the downloaded file** by pasting the **APK file SHA-256** published for that release through a trusted channel into the optional field below the report. Use 64 hex digits in either case, optionally grouped with spaces or colons. An invalid value or mismatch blocks installation. Check the source and version, then download again if needed. Leaving the field empty skips comparison. The certificate fingerprint identifies the signer. A matching file hash does not establish trust in the code. Tap Install and confirm in the system installer. After a first installation, return to NP and choose whether to enable the plugin.
+- **Installed but missing**. Select All, clear the search and refresh. Open Unrecognized plugins or choose Missing a plugin? in the top-right menu. Tap a package for the failed check and guidance. Copy the report for the author or search for the package under All. Unrecognized entries cannot be enabled or launched.
+- **Package absent from diagnostics**. NP can report only candidates returned by Android. Check that NP and the plugin use the same user or work profile and the app is enabled in Android. Select the original APK in Check and install plugin APK. Inspection does not install it automatically. If the plugin is listed but an action is missing, check pause, enablement, action visibility and file type.
+- **Find a plugin** by name, package or author. Search actions by name, ID, menu path or usage notes. Dotted extensions match exactly. For example, `.js` excludes `.json`. Search for `.json file_tools` to find JSON actions in the Plugins menu, or `.apk` for APK actions. Combine a package, extension and location. For example, `np.sample.json .json file_tools` finds the JSON Helper action in Plugins. Matching actions show their menu path and visibility. If there are no results, tap Show all to clear the query and filter. After rotation you can resume a search or continue editing Visible actions. Changes stay in draft until confirmed. If the plugin changes, review its actions again.
+- **Open a search result** to see details. If the plugin is disabled, review its identity and permissions, then enable it. Select hidden or pending actions in Visible actions. After enabling or saving, tap the highlighted action to try it. Searching, enabling and choosing actions do not launch the plugin or send it files.
+- **Filters and switches**. Use the top-left filter to see standalone plugins by status. Review needed lists outstanding actions and their changes. Tap an action to locate it in the details. Even if the plugin was disabled during an update, new actions and expanded access still need individual approval after you enable it. The switch disables immediately. Review details to enable. Pause standalone plugins in Preferences and tap the banner to resume.
+- **Try an action** in the details panel. Tools open directly. File actions require picking files and granting access. Enter test text to preview selection actions without editing a document. Tap a hidden entry to manage visibility. Long-press a field or action to copy it or use Copy all.
+- **Missing actions** can be explained by enabling **Show unavailable plugin actions** in Preferences. Long-press the selected files and open Plugins. If at least one extension matches, tap the unavailable action to check single-file restrictions, the number of mismatches and whether the plugin or entry is disabled. Tap Plugin center to locate that action. With file plugins installed, selecting more than 100 files shows one limit message. Folders, archive entries and the recycle bin are excluded.
+- **Choose again** reopens the system picker after an invalid selection from plugin details or the tool center. NP rejects the entire selection without sharing files. Confirm access after picking again.
+- **Call history** is off by default. Open Call history in the top-right menu and tap Enable, or turn on Keep the last 50 calls in Preferences. The 50 most recent entries are shared across third-party plugins. Only time, package, version code at invocation, action ID, entry point, file count and status are kept locally. Names, paths, selections and results are excluded.
+- **Troubleshoot one plugin** by opening Call history in its details. It covers that package across versions. Select Issues only to see launch errors, timeouts, invalid responses and plugin errors. Tap for guidance or long-press to copy diagnostics. Check the package and version before sharing. Older rows may lack a version code. Returned to NP can include cancellation. Confirm the result in the plugin.
+- **Clear history** removes only entries in the current list after confirmation. Clearing issues for one plugin keeps its other entries and all other plugins’ records. Turning history off clears all entries.
+
+#### Download the SDK or install a plugin
+
+**[Download the NP plugin SDK v1 (ZIP)](https://normalplayer.top/np/np-plugin-sdk-v1.zip)**. The button at the top of this page downloads the latest kit. Export plugin SDK and samples in the top-right menu of Plugin center saves the copy bundled with your NP version. Extract the entire project including the hidden `.agents` directory.
+
+- To use an existing plugin, get a signed APK from a trusted author, transfer it to your phone and tap it in the file manager. If needed, allow this trusted source to install apps temporarily. Return to NP in the same Android user profile and enable the plugin.
+- To develop or try the samples, build APKs from the source project. ZIP and AAR files cannot be installed as apps. All four samples open from NP and have no launcher icons.
+
+**Create a plugin**. Start in the independent `starter` module and keep all four samples for reference. Match action IDs in `starter/src/main/res/xml/plugin.xml` and MainActivity. Choose a stable applicationId in starter/build.gradle and sign your own releases. Your AI assistant can read AGENTS.md and .agents/skills/np-plugin-dev/SKILL.md.
+
+**Check and try**. The build checks the entry activity, IDs, extensions, multiple selection and output declarations. Run `:starter:checkPlugin` to check sources separately. Verify the signed APK in Plugin Center and test the actual features. Search for SDK, an action ID, a location or a file extension such as .json.
+
+**Text tools**. Enable `np.starter.text`, open Trim whitespace in details, enter `  abc  ` and tap Test. Confirm access and check for abc and 7 → 3. You can copy the preview. Only the editor can change a document. Use non-sensitive test text up to 32768 UTF-16 units. Select TXT, MD or JSON files and long-press → Plugins → Count file bytes to create size.txt. The combined input limit is 64 MiB.
+
+#### Build and install
+
+Open the folder containing `settings.gradle` in Android Studio. Use JDK 17 or 21 and install Android SDK Platform 34, Build Tools 34.0.0 and Platform-Tools in SDK Manager. First sync needs internet access. Run the first line below in Windows PowerShell or the second on macOS/Linux, from the project root.
+
+```text
+.\gradlew.bat :starter:assembleDebug :samples:assembleDebug
+sh gradlew :starter:assembleDebug :samples:assembleDebug
+```
+
+Install any of the APKs below manually or with ADB. For USB debugging, confirm your computer’s fingerprint. For wireless debugging on a trusted LAN, use `adb pair PHONE_IP:PAIRING_PORT`, enter the code when prompted, then use `adb connect PHONE_IP:CONNECTION_PORT` if needed. The connection port is on the main Wireless debugging screen. With multiple devices add `-s SERIAL` after adb in each command.
+
+```sh
+adb devices -l
+adb install -r starter/build/outputs/apk/debug/starter-debug.apk
+adb install -r samples/build/outputs/apk/json/debug/samples-json-debug.apk
+adb install -r samples/build/outputs/apk/report/debug/samples-report-debug.apk
+adb install -r samples/build/outputs/apk/workshop/debug/samples-workshop-debug.apk
+adb install -r samples/build/outputs/apk/translator/debug/samples-translator-debug.apk
+```
+
+After editing, rebuild and update with the same signing key. Routine updates keep your enabled and hidden actions. Disabled plugins stay disabled.
+
+**Missing an action after an update?** Look for a one-time reminder when returning to NP or check Plugin center. New actions, changed locations, more file extensions or new multi-select support require review. Other approved actions remain available. Open the plugin → Visible actions. Pending actions appear first. Check the menu path, new extensions, multi-select and file or folder output. Select an action to show it or choose “Keep hidden and dismiss reminder”. Leave both boxes clear to keep it hidden and pending, even after disabling and enabling the plugin. Confirm to save or cancel to discard your changes. You can show hidden actions here later. A different signer or entry component, a reinstall, downgrade, new Android permissions or missing upgrade history requires checking the source, signature and permissions before enabling again. Each file or selection request still requires consent.
+
+For a signature conflict, use the original key or a separate test applicationId. Uninstalling can erase app data.
+
+#### Test the actions
+
+**Translation plugins**
+
+Use a version of NP that supports translation engines. Enable a trusted plugin in Plugin center. Tap the translation action in its details to try it without changing the default. Build `:samples:assembleTranslatorDebug` and install `samples/build/outputs/apk/translator/debug/samples-translator-debug.apk` for a small offline dictionary.
+
+Select text in the editor or reader and choose Translate. System translation is separate. In ARSC or AXML translation mode, select entries and choose Auto translate. With no selection the current list is used. Pick a third-party engine and the source and target languages. Engine settings opens the plugin’s own configuration. If an engine is disabled or removed, choose another explicitly.
+
+Check the package, languages and text count before sharing. NP sends the texts and languages without the APK, paths or built-in credentials. A plugin may retain or upload the texts. Avoid sensitive data. Split jobs above 10000 entries or 2097152 UTF-16 units. Each entry is limited to 32768 units. A single approval covers all batches. Skip translated entries to keep existing translations. Unmatched entries remain unchanged. Cancel on the progress screen. Cancellation, timeout, disabling the plugin, mismatched counts or damaged placeholders discard the entire job. Review before saving. See `translation_engine` and `translateBatch` in the SDK README.
+
+| Sample | In NP | Expected result |
+| --- | --- | --- |
+| JSON `np.sample.json` | Tool center → Third-party plugins → Format JSON, enter `{"a":1}` | Indented JSON |
+| JSON | Long-press one .json file → Plugins, or Open with → Preview JSON | Read-only preview after consent |
+| JSON | Select JSON in an editable document outside comparison mode → More → Format JSON | Only the selection changes after confirmation. Undo is available |
+| Offline translator `np.sample.translator` | Auto translate → Translation engine → EN/ZH | Auto → Chinese translates `Hello` to 你好 |
+| APK `np.sample.report` | Tap an APK → Function → APK Features → Uncompressed size | Report by entry type |
+| File workshop `np.sample.files` | APK Features or long-press ZIP or multiple JPGs → Plugins | APK metadata, resources, annotated copy, ZIP index or PNG files |
+
+**Finding actions**. Details and Show entries list the full path for each action. Tap an APK, choose Function in its information window, then search for Uncompressed size in APK Features. APK Features and the Plugins list use text only.
+
+**Saving results**. JSON Helper and APK Report can return reports. File workshop can produce a new file or folder with subfolders. Approve new output types in Show entries after an upgrade. Choose Save with NP, review the name, size and text or file list preview, then select a writable folder. You can edit the name. Confirm the suggested new name if there is a conflict. New hosts allow up to 1 GiB per call depending on space, with at most 256 entries and eight levels. Previews may be shortened. Restart after cancellation, timeout or disabling. The plugin receives no access to the destination.
+
+**File workshop**. Build and enable workshopDebug. Tap an APK you built → Function → APK Features → Export APK resources to save the manifest, resource table and selected images. Add a note to a new APK writes assets/np-note.txt into a copy. Repacking invalidates the original signature and may affect alignment. Check alignment and sign before testing installation. Long-press a ZIP or select several small JPGs → Plugins to create a ZIP index or static PNG files. Attach the debugger to np.sample.files and set a breakpoint in WorkshopActivity.runAction. When you save the generated APK in the original folder and NP recognizes it, you can open the signing screen. Check the file and key before confirming.
+
+**Protecting originals**. Save as preserves existing files. Ordinary local files may offer Source folder. Android 8 and later may offer a separate confirmation to back up and replace one fully read original with a matching extension. An existing .bak or changed original stops replacement. Use Save as instead. NP can offer signing for recognized APKs saved to the source folder. Only modify files you are authorized to change. Never share signing keys with plugins.
+
+**Add a file action to Tool Center**. In plugin details open Show entries. Enable the APK, Plugins or Open with action, check Also show in Tool Center and confirm. Try APK information in File workshop. Long-press the action under Third-party plugins in Tool Center to add it to the sidebar or desktop. Select files and confirm read access each time. Clearing the second checkbox leaves the original menu action available. Editing a document still requires a selection in the editor.
+
+**Copy reports and troubleshoot**. In File workshop 1.1, choose Copy all before saving APK information. Text previews show up to 32 KiB. Truncated or filtered previews cannot be copied in full. Updated plugins can report input, limit, read or processing errors. Copy diagnostics from the error dialog or long-press an entry in the optional call history. Diagnostics contain the package, action ID, entry, file count and status without file names, paths or contents.
+
+**Settings and shortcuts**. Use Plugin settings in the details of a supported, enabled plugin. JSON Helper offers compact formatting. Long-press a standalone plugin in Tool center to add it to favorites, the sidebar or the home screen. Shortcuts are unavailable while paused, disabled or hidden. Recreate them after reinstalling.
+
+On a host with multi-select support, install JSON Helper 1.3, select two .json files and long-press → Plugins → Preview JSON. Check all names before granting access. The plugin shows each file name and its contents in order. The Plugins list uses text-only rows. Multi-select requires a file_tools action declaring multiple="true". All selected files must match, up to 100 files. Folders and mixed unsupported types hide the action. Older plugins still work with single files.
+
+Authors can set `icon="file"`, `icon="code"` or `icon="chart"` on an action in `plugin.xml`. Other or missing values show a plug. For missing actions check pause, enabled state, Visible actions, extension and selection. JSON files are limited to 32768 bytes in this sample. Selections and replacements each allow 32768 UTF-16 units. Check numbers and duplicate keys before accepting.
+
+#### Breakpoints and logs
+
+1. Select `jsonDebug` for samples. Open the JSON tool in NP and stay on the input screen. Set a breakpoint in `display` in `MainActivity.java`. Use **Attach debugger to Android process** to connect to `np.sample.json` and tap Format.
+2. To catch startup, exit the sample, check that no other debugging task is active and run both commands below. Break on the first statement in `MainActivity.onAction`. Trigger the action from NP and attach when the plugin waits.
+
+```sh
+adb shell am force-stop np.sample.json
+adb shell am set-debug-app -w np.sample.json
+```
+
+Use `adb logcat -v time -s NpPluginDemo:D` to see Debug action IDs. `action=selection` confirms entry into the selection handler. For APK analysis use `reportDebug` and `np.sample.report`. After a five-minute timeout, start again from NP.
+
+**Run `adb shell am clear-debug-app` after debugging or cancellation.** If the app still waits, run `adb shell am force-stop np.sample.json` and reopen it from NP.
+
+#### AI assistance and publishing
+
+The kit includes Chinese guides `快速入门.md` (quick start), `调试与排错.md` (debugging) and `AI开发示例.md` (prompts). Open the full project in your assistant and try this request.
+
+> Read README.md, AGENTS.md and .agents/skills/np-plugin-dev/SKILL.md. Adapt the JSON sample to remove duplicate lines offline, preserving order and line endings. Return a proposed replacement only. Give the APK path and install and debug steps. Test refusal, cancellation, confirmation and undo.
+
+Publish with your own applicationId, increasing versionCode and release key. Check the certificate SHA-256 with `apksigner verify --print-certs plugin.apk`. Publish the fingerprint, permissions and data use. No NP key is required. Never share keys or passwords with AI.
+
 ## 6. Settings
 
 Open Sidebar → Global → Settings or use Settings in the main screen’s top menu.
@@ -1035,6 +1324,9 @@ Open Sidebar → Global → Settings or use Settings in the main screen’s top 
 
 ### 6.2 Appearance settings
 
+- **Interface style** defaults to Classic. Select **Frosted glass** or **Liquid glass** to choose a background image. Both styles let you adjust brightness. Frosted glass adds panel opacity controls. Liquid glass adds tint density and edge refraction controls. Confirm to save the background and settings separately for each style. **Reset** affects only the current preview until you confirm.
+- On Android 8 and later, **Match app icon to system theme** controls the launcher icon separately.
+- Hide Feature search and Smart folders in the sidebar or File basket and File history in the top-right menu individually. Turning off **Enable file basket** hides all basket entries and disables drag-to-add. Your list returns when you enable it again.
 - Let night mode follow the system dark theme.
 - Choose the theme color.
 - **Language**. Choose Automatically detect to follow the system or select one of 15 languages in menu order.
@@ -1051,9 +1343,9 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 
 ### 6.3 Network storage
 
-- Load thumbnails.
+- Load image and video thumbnails.
 - Load only over Wi-Fi.
-- Set an image size limit.
+- **Thumbnail read limit** caps the size of each image and the amount read from each video.
 - Set a loading timeout.
 
 ### 6.4 Text editor
@@ -1066,6 +1358,7 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 
 ### 6.5 General
 
+- **List alphabet index** toggles the A–Z navigation bar in My Music, My Videos and the bookshelf list view.
 - Show a menu for video files or play them directly.
 - Create a `.bak` backup before modifying a file.
 - Keep multiple APK backups: when enabled, APK edits are saved as numbered backups `.bak1`, `.bak2`, `.bak3` and so on without replacing existing backups. Create backups must also be enabled.
@@ -1155,7 +1448,7 @@ Enter the password when browsing or extracting. NP Manager supports password-pro
 
 ### 7.7 How can an AI assistant analyze an APK?
 
-Start APK MCP and connect a compatible client to the address on the phone. Ask the assistant to inspect app information, resources, layouts, strings, DEX/Smali or supported Flutter/Dart snapshots. Under MCP settings → Tool groups, choose file transfer, storage analysis, folder comparison, batch tasks, the Python/FFmpeg/TermEx extension packs, remote servers (SSH/SFTP, off by default) and browser tools. See section 5.9 for browser access and screenshots, 5.10 for Python/TermEx/FFmpeg and 5.14 for remote servers; the Help button at the top right of APK MCP has the complete tool reference.
+Start APK MCP and connect a compatible client to the address on the phone. Ask the assistant to inspect app information, resources, layouts, strings, DEX/Smali or supported Flutter/Dart snapshots. Under MCP settings → Tool groups, choose file transfer, storage analysis, folder comparison, batch tasks, the Python/FFmpeg/TermEx extension packs, remote servers (SSH/SFTP, off by default) and browser tools. See section 5.9 for browser access, screenshots, file transfers and userscripts, 5.10 for Python/TermEx/FFmpeg and 5.14 for remote servers; the Help button at the top right of APK MCP has the complete tool reference.
 
 ### 7.8 How do I change the language or night mode?
 
@@ -1205,13 +1498,13 @@ Tap an APK in the file list, then tap Function in the app information window.
 | Obfuscate APK | Obfuscate DEX names. |
 | General editor | Open the general APK editor. |
 | XML translation mode | Translate XML string resources in bulk. |
-| Test signature check strength | Remove the signature check to test its strength. |
+| Test signature check strength | Evaluate the signature verification logic of your own app. Use it only with authorization. |
 | RES resource trim | Remove unused resources. |
 | Control flow obfuscation 8.0 | Obfuscate DEX control flow. |
 | DEX virtualization | Protect DEX using virtualization. |
 | APK DEX2C | Convert DEX to C for protection. |
 | APK VM protection | Protect the APK using a virtual machine. |
-| APK SO protection | Protect SO libraries. |
+| APK SO protection | Requires a third-party online service that may be temporarily unavailable. |
 | APK DEX2C PRO | Use enhanced DEX2C mode. |
 | Sign APK | Sign again with a selected key. |
 | Control flow deobfuscation | Attempt to restore the original control flow. |
@@ -1219,7 +1512,7 @@ Tap an APK in the file list, then tap Function in the app information window.
 | RES deobfuscation | Try to undo resource obfuscation. |
 | APK pseudo-encryption | Change ZIP encryption flags. |
 | Remove APK pseudo-encryption | Restore ZIP encryption flags. |
-| Super obfuscation 4.0 | Combine obfuscation methods. |
+| Super obfuscation 5.0 | Rename classes and members across DEX files with keep rules. Optional export includes the mapping and a compatibility report with up to 100 unresolved member lookups. Dynamic reflection may need manual rules. |
 | DEX string decryption | Decrypt encrypted DEX strings. |
 | Encrypt resource files 3.0 | Encrypt APK resources. |
 | Encrypt asset file contents | Encrypt resource file contents. |
@@ -1247,7 +1540,7 @@ Tap an APK in the file list, then tap Function in the app information window.
 
 ## 9. Feedback and updates
 
-- [Official website](http://normalplayer.top)
+- [Official website](https://normalplayer.top)
 - For release notes, open the changelog on the official website.
 - To report an issue, open Settings → Other → Contact us or email 2863678687@qq.com.
 

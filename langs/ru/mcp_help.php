@@ -62,7 +62,7 @@
                     <div class="step-content">
                         <p><strong>Скачайте и установите RikkaHub</strong></p>
                         <p>Откройте <a href="https://rikka-ai.com/download" target="_blank">rikka-ai.com/download</a>, скачайте APK и установите на устройство; можно воспользоваться прямой ссылкой ниже (arm64-v8a, без посещения сайта).</p>
-                        <p><a href="http://normalplayer.top:8991/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">&darr; Скачать RikkaHub 3.1.1 (arm64-v8a)</a></p>
+                        <p><a href="https://normalplayer.top:9443/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">&darr; Скачать RikkaHub 3.1.1 (arm64-v8a)</a></p>
                     </div>
                 </div>
 
@@ -161,7 +161,7 @@
         <!-- ========== Part 2: tool reference ========== -->
         <div class="card">
             <h2>Доступные инструменты</h2>
-            <p style="margin-bottom:16px;">По умолчанию включены все группы, кроме «Удалённые серверы (SSH/SFTP)»: она остаётся выключенной, пока вы не включите её в настройках MCP &gt; «Группы инструментов». Остальные группы можно ограничить кнопкой «Только базовые» и включать по мере необходимости. Если в списке нет инструментов Python или TermEx, включите «Shell и Python» и обновите список инструментов в клиенте. Изменения действуют сразу. При вызове отключённого инструмента возвращается ошибка TOOL_DISABLED.</p>
+            <p style="margin-bottom:16px;">По умолчанию включены все группы, кроме «Удалённые серверы (SSH/SFTP)»: она остаётся выключенной, пока вы не включите её в настройках MCP &gt; «Группы инструментов». Остальные группы можно ограничить кнопкой «Только базовые» и включать по мере необходимости. Если в списке нет инструментов Python, FFmpeg, TermEx, плагинов терминала или Linux, включите «Shell и Python» и обновите список инструментов в клиенте. Изменения действуют сразу. При вызове отключённого инструмента возвращается ошибка TOOL_DISABLED.</p>
 
             <div class="tool-grid">
                 <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">Открыть приложение</a><a href="#grp-2" data-target="grp-2">Просмотр</a><a href="#grp-3" data-target="grp-3">Правка</a><a href="#grp-4" data-target="grp-4">Dex</a><a href="#grp-5" data-target="grp-5">Библиотеки SO</a><a href="#grp-6" data-target="grp-6">Сборка и установка</a><a href="#grp-7" data-target="grp-7">Сеансы</a><a href="#grp-8" data-target="grp-8">Файлы</a><a href="#grp-9" data-target="grp-9">Вспомогательные</a><a href="#grp-10" data-target="grp-10">Удалённые серверы</a></nav>
@@ -291,6 +291,7 @@
                     <div class="tool-name">np_so_diff_read</div>
                     <div class="tool-desc">Читает comparisonId, полученный из np_apk_diff с diffType=so: постранично по домену, категории или поисковому слову, по itemId &mdash; метаданные, hex-байты или ассемблер функций (ограниченное окно), по окончании вызовите close. Результаты привязаны к текущему сеансу MCP и истекают после 15 минут без обращений или через 2 часа; постраничный просмотр идёт по одному снимку и не повторяет анализ. При разных архитектурах структура, зависимости, символы и байты остаются доступными, а домен функций прямо помечается &laquo;несравнимо&raquo;.</div>
                     <span class="tool-tag">Чтение</span>
+                    <span class="tool-birth">2026-10-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_xref_resource</div>
@@ -313,6 +314,7 @@
                     <div class="tool-name">np_apk_read_java</div>
                     <div class="tool-desc">Преобразует Smali класса в читаемый Java; если преобразование невозможно, автоматически возвращается к псевдокоду Smali (отладочный шум .line по умолчанию свёрнут, includeLineInfo=true даёт исходный вид).</div>
                     <span class="tool-tag">Чтение</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_resource</div>
@@ -389,6 +391,7 @@
                     <div class="tool-name">np_apk_dex_patch_instructions</div>
                     <div class="tool-desc">Правит код по позиции инструкции, в том числе в нескольких местах за один вызов; при выполнении условий сборка быстрая, иначе объясняется причина и выполняется полная сборка.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_delete_classes</div>
@@ -504,8 +507,9 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_verify_status</div>
-                    <div class="tool-desc">Показывает прогресс и результаты фоновых задач и позволяет остановить их на полпути; у задач индексации видны причина очереди и этап обработки, а при сбое сохраняются конкретная причина и совет по исправлению.</div>
+                    <div class="tool-desc">Проверьте очередь, подтверждение на телефоне и вывод SSH или отмените задание.</div>
                     <span class="tool-tag">Чтение</span>
+                    <details><summary>Инструкции и ошибки</summary>Для получения результата укажите исходный jobId и includeResult=true. При обрыве связи проверьте состояние перед повтором. В том же сеансе можно передать cancel=true для задач с поддержкой отмены. Уже записанные изменения сохранятся.</details>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
@@ -676,7 +680,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_read_text</div>
-                    <div class="tool-desc">Читает текст построчно, включая большие файлы; несколько безопасных системных информационных файлов доступны через ограниченное чтение и здесь не редактируются.</div>
+                    <div class="tool-desc">Читает текст построчно. Для продолжения используйте действие из ответа.</div>
                     <span class="tool-tag">Чтение</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -790,7 +794,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_session</div>
-                    <div class="tool-desc">Открыть вкладку или подключиться. Полный доступ снимает подтверждение для всех клиентов.</div>
+                    <div class="tool-desc">Токен сохраняет доступ к вкладке. Полный доступ отменяет запросы для всех клиентов.</div>
                     <span class="tool-tag destructive">Запись</span>
                     <details><summary>Инструкции и ошибки</summary>Авторизация по токену зависит от общей настройки MCP. Укажите адрес для start или подключитесь через attach. start принимает emulation: devicePreset (desktop-1920x1080, iphone-15, ...), viewport{width,height}, deviceScaleFactor, mobile, uaPreset (mobile/desktop/tablet/custom), userAgent, language, timezone и colorScheme. Ответ возвращает фактические cssViewport, screen, dpr, ua и mobile, а start всегда возвращает environment. Окно и UA применяются напрямую; эмулируемое окно выкладывается 1:1 по CSS-размеру и больше не ограничено шириной панели (1920x1080 открывается напрямую, слишком большое окно масштабируется для показа), а requested содержит только явные поля этого вызова. Явные deviceScaleFactor, language, timezone и colorScheme требуют канала отладки WebView (CDP) и при невозможности вернуть EMULATION_UNSUPPORTED с фактическими значениями вместо тихого предупреждения. Масштаб пресета носит рекомендательный характер и отдаётся в environment.presetScaleAdvisory; для обязательного DPR передайте deviceScaleFactor. environment.screenEmulated показывает, следует ли screen за эмуляцией, mode — native, density, density+cdp или cdp. Если фоновый запуск заблокирован, нажмите уведомление. Подтвердите доступ на телефоне. По умолчанию разрешена только текущая вкладка в пределах одного источника. Остановка, смена вкладки, выход или пять минут простоя отменяют доступ, дальнейшие вызовы возвращают SESSION_EXPIRED. При BROWSER_FOREGROUND_REQUIRED вернитесь в NP и повторите попытку. BROWSER_DENIED означает отказ в доступе или смену источника. При BROWSER_BUSY подождите, при BROWSER_STALE_REF обновите снимок. После BROWSER_TIMEOUT или BROWSER_FAILED проверьте результат перед повтором. start и emulate используют одну политику замера: не дольше 6 секунд (эмуляция) или 3 секунды (нативно), без ожидания прогресса 100 и до стабилизации высоты документа; environment.sampledEarly отмечает ранний замер. cssViewport отдаётся по запрошенному размеру, если innerWidth и ширина документа в пределах ±1px, поэтому 1366 не читается как 1365. Ширина/высота вне 200..10000 или DPR вне 0.5..5 дают VIEWPORT_OUT_OF_RANGE, некорректный UA — UA_REJECTED, неподдерживаемое окно — EMULATION_UNSUPPORTED без изменения активных значений. Полный доступ в настройках MCP или окне разрешения по умолчанию выключен. При включении все клиенты MCP могут управлять сайтами без подтверждения, включая личные кабинеты. Тайм-аут подтверждения — BROWSER_APPROVAL_TIMEOUT. attach повторно проверяет разрешение и возвращает environment. Измеренное значение documentWidth может отличаться от cssViewport.width на 1px без предупреждения. closeAll закрывает вкладки, открытые этой сессией MCP и её userscript, возвращает closedTabs и не трогает вкладки пользователя; release только отзывает доступ. attach сохраняет эмуляцию. Для возврата к обычному режиму вызовите np_browser_emulate с reset=true. closeAll возвращает closedTabs и skippedUserTabs, число сохранённых вкладок вне набора скриптов, без адресов. При retrySameArguments=false не повторяйте вызов автоматически. При BROWSER_DENIED проверьте разрешение. При BROWSER_NOT_READY проверьте status и вызовите wait при наличии доступа или start при его отсутствии. После пяти минут бездействия SESSION_EXPIRED требует нового start. При VIEWPORT_OUT_OF_RANGE и UA_REJECTED исправьте параметры. При EMULATION_UNSUPPORTED проверьте active и cdpFailureReason и удалите неподдерживаемые поля.</details>
                     <span class="tool-birth">2026-12-13</span>
@@ -807,6 +811,27 @@
                     <span class="tool-tag destructive">Запись</span>
                     <details><summary>Инструкции и ошибки</summary>Меняет окружение без переоткрытия вкладки. Параметры совпадают с emulation у session.start и передаются плоско: viewport{width,height}, deviceScaleFactor, mobile, uaPreset (mobile/desktop/tablet/custom), userAgent, language, timezone, colorScheme, devicePreset. Ответ содержит requested, фактическое environment и warnings; подмена ширины через viewport meta попадает в warnings, а requested содержит только явные поля этого вызова. Явные deviceScaleFactor, language, timezone и colorScheme требуют канала отладки WebView (CDP) и при невозможности возвращают EMULATION_UNSUPPORTED с фактическими active; масштаб пресета рекомендательный и отдаётся в environment.presetScaleAdvisory. Warnings возвращаются один раз в вызвавшем их ответе и не повторяются. Ширина/высота вне 200..10000 или DPR вне 0.5..5 возвращают VIEWPORT_OUT_OF_RANGE без тихого ограничения. Некорректный UA — UA_REJECTED. language задаёт Accept-Language для первого запроса и проверяет navigator.language. timezoneApplied и screenEmulated отражают реальные значения. renderingScale и panelClamped описывают масштаб предпросмотра. overflowX отмечает превышение меньшей из запрошенной и измеренной ширины окна более чем на 1px. Новые профили включают mobile-320x568, mobile-390x844, mobile-430x932, tablet-1024x768, desktop-1440x900 и desktop-1536x864. CDP повторно применяет заданный размер окна. Широкие элементы могут выходить за его границы. Проверяйте фактический размер по cssViewport, а горизонтальное переполнение по documentWidth и overflowX. Значение environment.dpr округляется до четырёх знаков после запятой.</details>
                     <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_upload</div>
+                    <div class="tool-desc">Выберите для сайта файлы или папку. Сначала проверьте адрес сайта.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Использование и ошибки</summary>Выберите поле или его подпись в свежем снимке. Полный снимок включает скрытые поля. Допустимы 1–100 файлов или одна папка со скрытыми файлами, до 1000 файлов, 16 уровней и 32 МиБ. За пределами каталога MCP нужно подтверждение на телефоне. Сайт может сразу отправить файлы. Проверьте ответ сайта. При BROWSER_UPLOAD_FAILED проверьте путь, тип, размер и поддержку выбора нескольких файлов.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_download</div>
+                    <div class="tool-desc">Скачайте файл по ссылке или кнопке с текущей авторизацией. Следите за загрузкой в списке.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Использование и ошибки</summary>Передайте URL файла или выберите ссылку либо кнопку на свежем снимке. Для HTTP возвращаются номер задачи и ожидаемый путь. Итоговое имя смотрите в списке загрузок. Для Blob того же источника до 8 МиБ сразу возвращается путь. При BROWSER_DOWNLOAD_FAILED или тайм-ауте проверьте очередь и папку перед повтором.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_script</div>
+                    <div class="tool-desc">Создавайте, проверяйте и устанавливайте скрипты. Запускайте только доверенный код.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Использование и ошибки</summary>Начните с шаблона или списка. Проверка анализирует синтаксис и заголовок. Пробный запуск меняет текущую страницу без установки. Скрипты с особыми правами или зависимостями проверьте и установите, затем обновите обычную вкладку. Чтение кода, запуск и изменения подтверждаются на телефоне. При BROWSER_SCRIPT_FAILED проверьте код, разрешения, совпадения имён и ревизию.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_sweep</div>
@@ -917,28 +942,71 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_python_run</div>
-                    <div class="tool-desc">С вашего согласия запускает скрипты на Python 3.11 (32 бита) или 3.13 (64 бита) из пакета расширения Python. Сначала установите или обновите пакет в настройках терминала. Для долгих задач можно передать async=true и опрашивать np_verify_status; при отсутствии пакета на устройстве появится приглашение установки или уведомление.</div>
+                    <div class="tool-desc">Запуск скриптов с вашего согласия. Расширение использует Python 3.11 в 32-разрядной среде и 3.13 в 64-разрядной.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Установите или обновите расширение в настройках терминала. Если его нет и уведомления разрешены, нажмите на уведомление для установки. Для длительных задач задайте async=true. Проверить или отменить задачу можно через np_verify_status.</details>
+                    <span class="tool-birth">2026-12-12</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ffmpeg_run</div>
-                    <div class="tool-desc">С вашего согласия запускает FFmpeg из пакета расширения FFmpeg (тот же бинарник, что и команда ffmpeg в терминале) для обработки медиа и анимаций. Сначала установите или обновите пакет в настройках терминала. Аргументы передаются как точные argv-токены, поэтому пути с пробелами не нужно брать в кавычки. Для долгих задач можно передать async=true и опрашивать или отменять через np_verify_status; при отсутствии пакета на устройстве появится приглашение установки или уведомление.</div>
+                    <div class="tool-desc">Обработка аудио, видео и анимаций расширением FFmpeg для терминала с вашего согласия.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Передавайте каждый аргумент отдельно. Для путей с пробелами дополнительные кавычки не нужны. Установите или обновите расширение в настройках терминала. Если его нет и уведомления разрешены, нажмите на уведомление для установки. Для длительных задач задайте async=true. Проверить или отменить задачу можно через np_verify_status.</details>
+                    <span class="tool-birth">2026-12-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">С вашего согласия запускает Bash, BusyBox или Git. Если Git недоступен, обновите TermEx. Не указывайте пароли или токены в аргументах (включая формы --password и --token): сохранённые в форме Git учётные данные хоста используются и Git в приложении, и np_termex_run; также подходит ~/.git-credentials в домашнем каталоге TermEx.</div>
+                    <div class="tool-desc">Запуск Bash, BusyBox или Git с вашего согласия. Если Git недоступен, обновите TermEx.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Не передавайте пароли и токены в аргументах. Git может использовать учётные данные сервера, сохранённые в защищённом хранилище через форму репозитория.</details>
+                    <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_list</div>
+                    <div class="tool-desc">Показать команды, версии и разрешения MCP для установленных плагинов терминала.</div>
+                    <span class="tool-tag">Чтение</span>
+                    <details><summary>Инструкции и ошибки</summary>Список включает отключённые команды. Проверьте packageName, available и mcpAuthorized. Включите доверенный плагин в центре плагинов и отметьте MCP рядом с каждой нужной командой. Для локального терминала действует отдельное разрешение. После обновления или переустановки выдайте разрешения заново.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_run</div>
+                    <div class="tool-desc">Запустить node, npm или другую команду с отдельным разрешением MCP и подтверждением.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Выберите доступную команду из np_terminal_plugin_list. Проверьте аргументы, ввод и рабочую папку перед подтверждением. Пример проверки версии Node.js <code>{"command":"node","args":["--version"],"confirm":true}</code>. Команда выполняется с правами плагина. При TERMINAL_PLUGIN_CWD_DENIED проверьте поддержку рабочей папки и доступ к ней.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_run</div>
-                    <div class="tool-desc">Команды в Alpine или запущенной ВМ Docker с подтверждением. Обмен через /mnt/shared.</div>
+                    <div class="tool-desc">Подтвердите команду для выбранного дистрибутива Linux или запущенной ВМ Docker.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Проверьте доступные среды через np_linux_distros. Если пропустить environment, всегда выбирается alpine независимо от настроек терминала. Для docker сначала запустите ВМ. При LINUX_BUSY проверьте np_linux_vm_status.</details>
+                    <span class="tool-birth">2026-12-21</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_distros</div>
+                    <div class="tool-desc">Проверьте версии и доступность дистрибутивов Linux без их запуска.</div>
+                    <span class="tool-tag">Чтение</span>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_sources</div>
+                    <div class="tool-desc">Просмотр источников и хода загрузки Linux или зеркал Docker Hub без обращения к ним.</div>
+                    <span class="tool-tag">Чтение</span>
+                    <details><summary>Инструкции и ошибки</summary>Укажите среду в environment, например ubuntu или docker. Сохраните полученное значение targetVersion. При STALE_TARGET_VERSION повторите запрос и проверьте изменения.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_manage</div>
+                    <div class="tool-desc">С вашего согласия можно проверить и сменить источники загрузки или зеркала Docker Hub, установить, докачать, переустановить или удалить дистрибутив.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Укажите id запроса. Из np_linux_sources возьмите тот же environment и актуальный targetVersion. Задайте confirm=true после согласования действия, доступа к сети и изменений на диске.<br>probe принимает первый корректный ответ, configure сохраняет настройки источников. Docker поддерживает только эти действия. Нужны запущенная ВМ и расширение Linux версии 0.3.4 или новее. После обновления перезапустите ВМ.<br>Для установки или докачки дополнительного дистрибутива используйте install. Действия reinstall и uninstall удаляют его данные и требуют отдельного подтверждения confirmDeletion=true. Передайте полученный jobId в np_verify_status и проверьте result.ok=true.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_vm_status</div>
-                    <div class="tool-desc">Показывает состояние ВМ Docker и занятость канала. Запускайте ВМ вручную только при off.</div>
+                    <div class="tool-desc">Проверьте состояние ВМ Docker и узнайте, в какой среде Linux выполняется команда.</div>
                     <span class="tool-tag">Чтение</span>
+                    <span class="tool-birth">2026-12-22</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
@@ -988,9 +1056,17 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ssh_exec</div>
-                    <div class="tool-desc">Выполняет команду на удалённом сервере через сохранённый SSH/SFTP-профиль (без PTY; возвращает код выхода, stdout/stderr, признаки усечения и тайм-аута). Опасные фрагменты команды требуют явного подтверждения пользователя через confirm=true; dryRun=true только классифицирует риски без подключения. При первом подключении к хосту ключ хоста автоматически принимается и его отпечаток записывается (TOFU, в ответе autoTrustedHostKey); последующее изменение ключа отклоняется с обоими отпечатками. При тайм-ауте отдельный канал в том же соединении отправляет TERM/KILL PID команды (по возможности; процессы, игнорирующие сигналы или отсоединившие потомков, могут остаться). Проверяйте результат команды по commandSucceeded. Для find -delete и запуска rm, chmod или chown через find -exec или -execdir требуется подтверждение.</div>
+                    <div class="tool-desc">Выполните команду SSH и проверьте лимиты. Удаление подтвердите на телефоне.</div>
                     <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>Синхронные команды выполняются до 50 секунд. С async=true доступно до 10 минут. Передайте jobId в np_verify_status и используйте полученные stdoutOffset и stderrOffset для продолжения чтения вывода.</details>
                         <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_sftp_delete</div>
+                    <div class="tool-desc">Сверьте пути и число объектов на телефоне. После отмены проверьте удалённые пути.</div>
+                    <span class="tool-tag destructive">Запись</span>
+                    <details><summary>Инструкции и ошибки</summary>dryRun проверяет запрос без подключения. Проверьте список перед отправкой confirm=true. Откройте NP на телефоне и подтвердите удаление в течение 90 секунд после появления списка. Отмена не восстановит уже удалённые файлы.</details>
+                        <span class="tool-birth">2026-12-26</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sftp</div>

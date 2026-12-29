@@ -62,7 +62,7 @@
                     <div class="step-content">
                         <p><strong>Download and install RikkaHub</strong></p>
                         <p>Visit <a href="https://rikka-ai.com/download" target="_blank">rikka-ai.com/download</a>, download the APK and install it on the device; you can also use the direct link below (arm64-v8a, no need to visit the site).</p>
-                        <p><a href="http://normalplayer.top:8991/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">&darr; Download RikkaHub 3.1.1 (arm64-v8a)</a></p>
+                        <p><a href="https://normalplayer.top:9443/member/view/fileDownload/RikkaHub_3.1.1.apk" download style="display:inline-block;padding:8px 18px;border:1px solid #4a90d9;border-radius:6px;color:#4a90d9;text-decoration:none;font-weight:bold;">&darr; Download RikkaHub 3.1.1 (arm64-v8a)</a></p>
                     </div>
                 </div>
 
@@ -161,7 +161,7 @@
         <!-- ========== Part 2: tool reference ========== -->
         <div class="card">
             <h2>Available tools</h2>
-            <p style="margin-bottom:16px;">All groups are on by default except Remote servers (SSH/SFTP), which stays off until you enable it in MCP settings &gt; Tool groups. Other groups can be trimmed with Basics only and enabled as needed. If Python or TermEx tools are missing, enable Shell and Python and refresh the tool list in your client. Changes take effect immediately. Calling a disabled tool returns TOOL_DISABLED.</p>
+            <p style="margin-bottom:16px;">All groups are on by default except Remote servers (SSH/SFTP), which stays off until you enable it in MCP settings &gt; Tool groups. Other groups can be trimmed with Basics only and enabled as needed. If Python, FFmpeg, TermEx, terminal plugin or Linux tools are missing, enable Shell and Python and refresh the tool list in your client. Changes take effect immediately. Calling a disabled tool returns TOOL_DISABLED.</p>
 
             <div class="tool-grid">
                 <nav class="group-nav" id="group-nav"><a href="#grp-1" data-target="grp-1">Open app</a><a href="#grp-2" data-target="grp-2">Inspect</a><a href="#grp-3" data-target="grp-3">Edit content</a><a href="#grp-4" data-target="grp-4">Dex</a><a href="#grp-5" data-target="grp-5">SO libs</a><a href="#grp-6" data-target="grp-6">Build &amp; install</a><a href="#grp-7" data-target="grp-7">Sessions</a><a href="#grp-8" data-target="grp-8">Files</a><a href="#grp-9" data-target="grp-9">Helpers</a><a href="#grp-10" data-target="grp-10">Remote</a></nav>
@@ -291,6 +291,7 @@
                     <div class="tool-name">np_so_diff_read</div>
                     <div class="tool-desc">Reads a comparisonId produced by np_apk_diff with diffType=so: page by domain, category or search term, inspect an itemId's metadata, hex bytes or function assembly (bounded window), and close it when done. Results are bound to the current MCP session and expire after 15 idle minutes or 2 hours; paging reuses the same snapshot instead of rerunning the analysis. Across architectures, structure, dependencies, symbols and bytes stay readable while the function domain is explicitly marked &ldquo;not comparable&rdquo;.</div>
                     <span class="tool-tag">Read-only</span>
+                    <span class="tool-birth">2026-10-30</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_xref_resource</div>
@@ -313,6 +314,7 @@
                     <div class="tool-name">np_apk_read_java</div>
                     <div class="tool-desc">Converts a class's Smali into readable Java; when conversion is not possible it falls back to a Smali pseudo-code view (with .line debug noise folded by default &mdash; pass includeLineInfo=true for the raw view).</div>
                     <span class="tool-tag">Read-only</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_edit_resource</div>
@@ -389,6 +391,7 @@
                     <div class="tool-name">np_apk_dex_patch_instructions</div>
                     <div class="tool-desc">Patches code by instruction position, including several places in one call; when conditions allow, the build is fast, otherwise the reason is explained and a full build is used.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <span class="tool-birth">2026-10-05</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_apk_dex_delete_classes</div>
@@ -504,8 +507,9 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_verify_status</div>
-                    <div class="tool-desc">Shows background job progress and results and can cancel mid-flight; index jobs expose queue reasons and processing stage, and failures keep the concrete cause plus a repair suggestion.</div>
+                    <div class="tool-desc">Check queue time, phone approval and live SSH output, or cancel a running job.</div>
                     <span class="tool-tag">Read-only</span>
+                    <details><summary>Usage and errors</summary>Use the original jobId and includeResult=true to retrieve the result. Check status before retrying after a disconnect. In the same session, use cancel=true for cancellable jobs. Completed writes remain in effect.</details>
                         <span class="tool-birth">2026-09-29</span>
                 </div>
                 <div class="tool-item">
@@ -676,7 +680,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_file_read_text</div>
-                    <div class="tool-desc">Reads text line by line, large files included; a few safe system-information files can be viewed through a restricted read and cannot be edited here.</div>
+                    <div class="tool-desc">Read text by line. Follow the returned action for more lines. Check versions before edits.</div>
                     <span class="tool-tag">Read-only</span>
                         <span class="tool-birth">2026-09-27</span>
                 </div>
@@ -790,7 +794,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_session</div>
-                    <div class="tool-desc">Open or attach to a tab. Full access skips approval for all clients on every site.</div>
+                    <div class="tool-desc">Open or resume a tab with its token. Full access skips approval for all clients.</div>
                     <span class="tool-tag destructive">Write</span>
                     <details><summary>Usage and errors</summary>Token authentication follows the global MCP setting. Use start with a URL or attach to the current page. start accepts optional emulation: devicePreset (desktop-1920x1080, iphone-15, ...), viewport{width,height}, deviceScaleFactor, mobile, uaPreset (mobile/desktop/tablet/custom), userAgent, language, timezone and colorScheme. The response reads back the effective cssViewport, screen, dpr, ua and mobile, and start always returns environment. Viewport and UA apply directly; emulated viewports are laid out 1:1 against the CSS size and no longer limited by the panel width (1920x1080 opens directly, oversized views are scaled for display), and requested echoes only this call's explicit fields. Explicit deviceScaleFactor, language, timezone and colorScheme need the WebView devtools (CDP) path and return EMULATION_UNSUPPORTED with the active values when they cannot be applied instead of a silent warning. Preset scale is advisory and exposed as environment.presetScaleAdvisory; pass deviceScaleFactor to require it. environment.screenEmulated tells whether screen followed the emulation and mode is native, density, density+cdp or cdp. If background launch is blocked, tap the notification. Confirm on the phone. By default only the current tab and origin are shared. Stop, switch tabs, leave the browser or idle for five minutes to revoke access; later calls return SESSION_EXPIRED. For BROWSER_FOREGROUND_REQUIRED, bring NP to the foreground and retry. BROWSER_DENIED indicates missing access or a different origin. Wait on BROWSER_BUSY. Refresh on BROWSER_STALE_REF. Verify effects before retrying BROWSER_TIMEOUT or BROWSER_FAILED. start and emulate share one sampling policy: at most 6s (emulated) or 3s (native), never blocking on progress 100, waiting until the document height is stable; environment.sampledEarly marks an early sample. cssViewport is reported at the requested size when inner width and document width both stay within 1px, so 1366 does not read back as 1365. Width/height outside 200..10000 or DPR outside 0.5..5 return VIEWPORT_OUT_OF_RANGE, an invalid UA returns UA_REJECTED, and an unrunnable viewport returns EMULATION_UNSUPPORTED without changing the active values. Optional full browser access in MCP settings or the approval prompt is off by default. When enabled all MCP clients can control signed-in sites without further prompts. Approval timeout returns BROWSER_APPROVAL_TIMEOUT. attach checks permission again and returns environment. documentWidth remains measured and can differ from cssViewport.width by 1px without a warning. closeAll closes tabs opened by this MCP session or its userscripts and returns closedTabs without touching user-opened tabs; release only drops access. attach keeps the current emulation. Use np_browser_emulate with reset=true to return to native rendering. closeAll reports closedTabs and skippedUserTabs, the number of retained non-script tabs, without URLs. retrySameArguments=false means avoid automatic replay. For BROWSER_DENIED check approval. For BROWSER_NOT_READY check status, then wait if attached or start otherwise. SESSION_EXPIRED after five idle minutes requires a new start. Correct invalid values for VIEWPORT_OUT_OF_RANGE or UA_REJECTED. For EMULATION_UNSUPPORTED check active and cdpFailureReason and drop unsupported fields.</details>
                     <span class="tool-birth">2026-12-13</span>
@@ -807,6 +811,27 @@
                     <span class="tool-tag destructive">Write</span>
                     <details><summary>Usage and errors</summary>Switches the rendering environment without reopening the tab. Parameters match session.start emulation and may be passed flat: viewport{width,height}, deviceScaleFactor, mobile, uaPreset (mobile/desktop/tablet/custom), userAgent, language, timezone, colorScheme, devicePreset. The response returns requested, the effective environment and warnings; a page viewport meta overriding the width appears in warnings, and requested contains only this call's explicit fields. Explicit deviceScaleFactor, language, timezone and colorScheme need the WebView devtools (CDP) path and return EMULATION_UNSUPPORTED with the active values when they cannot be applied; preset scale is advisory and exposed as environment.presetScaleAdvisory. Warnings are returned once by the call that produced them and never repeated on later calls. Width/height outside 200..10000 or DPR outside 0.5..5 return VIEWPORT_OUT_OF_RANGE and are never silently clamped. An invalid UA returns UA_REJECTED. language sends Accept-Language on the initial request and checks navigator.language. timezoneApplied and screenEmulated reflect actual values. renderingScale and panelClamped describe preview scaling. overflowX flags document width exceeding the smaller of requested and measured viewport widths by more than 1px. New presets include mobile-320x568, mobile-390x844, mobile-430x932, tablet-1024x768, desktop-1440x900 and desktop-1536x864. CDP reapplies the requested viewport so wide elements can overflow a narrow page. Check cssViewport for the actual size and use documentWidth and overflowX to detect overflow. The environment.dpr value is rounded to four decimal places.</details>
                     <span class="tool-birth">2026-12-13</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_upload</div>
+                    <div class="tool-desc">Select files or a folder for a web form. Check the site first.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Choose a file input or its label in a fresh snapshot. Full snapshots include hidden file inputs. Select 1–100 files or one folder including hidden files, up to 1,000 files, 16 levels and 32 MiB total. Approve paths outside the MCP root on the phone. The page may send files immediately. Check site feedback for receipt. For BROWSER_UPLOAD_FAILED check paths, types, size and multiple selection.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_download</div>
+                    <div class="tool-desc">Save a link or use a download button with the current login. Track progress in Downloads.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Use a file URL or a link or button in a fresh snapshot. HTTP downloads return a task ID and planned path. Check Downloads for the final name. Same-origin Blobs up to 8 MiB return the saved path directly. On BROWSER_DOWNLOAD_FAILED or timeout check the queue and folder before retrying.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_browser_script</div>
+                    <div class="tool-desc">Write, check, test and manage userscripts. Run only code you trust.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Start with a template or list. Check validates syntax and metadata. A test runs once on the live page without installing. Review scripts with privileged grants or dependencies before installing, then reload a normal tab. Approve source reads, tests and changes on your phone. For BROWSER_SCRIPT_FAILED check syntax, grants, duplicate names and the current revision.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_browser_sweep</div>
@@ -917,28 +942,71 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_python_run</div>
-                    <div class="tool-desc">With your approval, runs scripts in Python 3.11 (32-bit) or 3.13 (64-bit) from the Python extension pack. Install or update the pack in terminal settings first. Long runs can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install prompt or notification.</div>
+                    <div class="tool-desc">Run Python scripts with your approval. The extension uses Python 3.11 on 32-bit systems and 3.13 on 64-bit systems.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Install or update the extension in terminal settings. If it is missing and notifications are enabled, tap the notification for setup. Use async=true for long tasks and np_verify_status to check or cancel them.</details>
+                    <span class="tool-birth">2026-12-12</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ffmpeg_run</div>
-                    <div class="tool-desc">With your approval, runs FFmpeg from the FFmpeg extension pack (same binary as the terminal ffmpeg command) on media and animated images. Install or update the pack in terminal settings first. Arguments are passed as exact argv tokens, so paths with spaces need no quotes. Long transcodes can pass async=true to run in the background and poll np_verify_status; a missing pack triggers an on-device install prompt or notification.</div>
+                    <div class="tool-desc">Process audio, video and animated images with the terminal’s FFmpeg extension after approval.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Pass each argument separately. Paths with spaces need no extra quotes. Install or update the extension in terminal settings. If it is missing and notifications are enabled, tap the notification for setup. Use async=true for long tasks and np_verify_status to check or cancel them.</details>
+                    <span class="tool-birth">2026-12-18</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">Runs Bash, BusyBox or Git with your approval. Update TermEx if Git is missing. Never put passwords or tokens in the arguments (including --password and --token forms); host credentials saved with the Git form’s secure-save option are reused by both Git in the app and np_termex_run, and ~/.git-credentials in the TermEx home also works.</div>
+                    <div class="tool-desc">Run Bash, BusyBox or Git with your approval. Update TermEx if Git is missing.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Keep passwords and tokens out of arguments. Git can reuse host credentials saved securely in the repository form.</details>
+                    <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_list</div>
+                    <div class="tool-desc">List installed terminal plugin commands, versions and MCP permissions.</div>
+                    <span class="tool-tag">Read-only</span>
+                    <details><summary>Usage and errors</summary>The list includes disabled commands. Check packageName, available and mcpAuthorized. Enable a trusted plugin in Plugin center, then check MCP for each command in its details. Local terminal access is separate. Grant access again after updates or reinstallation.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_terminal_plugin_run</div>
+                    <div class="tool-desc">Run a command such as node or npm with separate MCP approval and your confirmation.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Choose an available command from np_terminal_plugin_list. Review arguments, input and working directory before approval. To check the Node.js version, use <code>{"command":"node","args":["--version"],"confirm":true}</code>. Commands use the plugin’s permissions. For TERMINAL_PLUGIN_CWD_DENIED, check that the plugin supports and can access the working directory.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_run</div>
-                    <div class="tool-desc">Confirm commands in Alpine or a running Docker VM. Share files via /mnt/shared.</div>
+                    <div class="tool-desc">Confirm a command to run in a chosen Linux distribution or a running Docker VM.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Check np_linux_distros for available environments. Omitting environment always selects alpine regardless of terminal preferences. Start the VM before selecting docker. For LINUX_BUSY, check np_linux_vm_status.</details>
+                    <span class="tool-birth">2026-12-21</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_distros</div>
+                    <div class="tool-desc">Check installed Linux versions and availability without starting a distribution.</div>
+                    <span class="tool-tag">Read-only</span>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_sources</div>
+                    <div class="tool-desc">View Linux sources and progress or Docker Hub mirrors without contacting mirrors.</div>
+                    <span class="tool-tag">Read-only</span>
+                    <details><summary>Usage and errors</summary>Set environment to the target, such as ubuntu or docker. Save the returned targetVersion. If you see STALE_TARGET_VERSION, query again and review the changes.</details>
+                    <span class="tool-birth">2026-12-29</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_linux_manage</div>
+                    <div class="tool-desc">With approval, test or change download sources and Docker Hub mirrors, or install, resume, reinstall or remove a distribution.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Use a request id. Read np_linux_sources and reuse the same environment and latest targetVersion. Set confirm=true only after approving the action, network access and storage changes.<br>probe uses the first valid response. configure saves the source settings. Docker supports only these two actions and requires a running VM with Linux extension 0.3.4 or later. Restart the VM after updating.<br>Use install to install or resume an optional distribution. reinstall and uninstall erase its data and require separate approval with confirmDeletion=true. Check the returned jobId with np_verify_status and verify result.ok=true.</details>
+                    <span class="tool-birth">2026-12-29</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_linux_vm_status</div>
-                    <div class="tool-desc">Read Docker VM state and command occupancy. Start manually only when off.</div>
+                    <div class="tool-desc">Check Docker VM state and see which Linux environment is running a command.</div>
                     <span class="tool-tag">Read-only</span>
+                    <span class="tool-birth">2026-12-22</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_list_installed_apps</div>
@@ -988,9 +1056,17 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_ssh_exec</div>
-                    <div class="tool-desc">Runs a command on a remote server through a saved SSH/SFTP profile (no PTY; returns exit code, stdout/stderr, truncation and timeout flags). High-risk command segments require explicit user consent via confirm=true; dryRun=true only classifies risks without connecting. On the first connection to a host the host key is trusted and its fingerprint recorded automatically (TOFU, response carries autoTrustedHostKey); a later key change is rejected with both fingerprints. On timeout a separate channel on the same connection sends TERM/KILL to the command pid (best-effort; processes that trap signals or detach children may survive). Check commandSucceeded for execution success. find -delete and find -exec or -execdir with rm, chmod or chown require confirmation.</div>
+                    <div class="tool-desc">Run SSH commands and check the effective limits. Approve deletions on your phone.</div>
                     <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>Synchronous commands run for up to 50 seconds. Use async=true for up to 10 minutes. Query np_verify_status with jobId and reuse stdoutOffset and stderrOffset to continue reading output.</details>
                         <span class="tool-birth">2026-12-19</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-name">np_sftp_delete</div>
+                    <div class="tool-desc">Review paths and item counts on your phone. After cancellation, check deleted paths.</div>
+                    <span class="tool-tag destructive">Write</span>
+                    <details><summary>Usage and errors</summary>dryRun checks the request offline. Review the scope before setting confirm=true. Open NP on the phone and confirm within 90 seconds of the preview appearing. Cancelling cannot restore files already deleted.</details>
+                        <span class="tool-birth">2026-12-26</span>
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_sftp</div>
