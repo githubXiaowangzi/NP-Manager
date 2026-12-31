@@ -956,7 +956,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">Запуск Bash, BusyBox или Git с вашего согласия. Если Git недоступен, обновите TermEx.</div>
+                    <div class="tool-desc">Запуск Bash, BusyBox или Git с согласия. Для определённого HTTPS-адреса Git выбирает одну учётную запись, отдавая приоритет репозиторию. Если Git недоступен, обновите TermEx.</div>
                     <span class="tool-tag destructive">Запись</span>
                     <details><summary>Инструкции и ошибки</summary>Не передавайте пароли и токены в аргументах. Git может использовать учётные данные сервера, сохранённые в защищённом хранилище через форму репозитория.</details>
                     <span class="tool-birth">2026-12-19</span>

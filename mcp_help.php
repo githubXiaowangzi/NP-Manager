@@ -1354,7 +1354,7 @@ $npLangFile = np_lang_content('mcp_help');
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">确认后用 TermEx 运行 Bash、BusyBox 或 Git。找不到 Git 时请更新扩展包。</div>
+                    <div class="tool-desc">经你确认后运行 Bash、BusyBox 或 Git。Git 只为明确的 HTTPS 目标复用一份凭据，优先使用仓库专用账号，参数中不要填写令牌。找不到 Git 时请更新 TermEx 扩展包。</div>
                     <span class="tool-tag destructive">写入</span>
                     <details><summary>使用说明与错误提示</summary>请勿在参数中传密码或令牌。Git 可复用在仓库表单中选择「安全保存」的主机凭据。</details>
                     <span class="tool-birth">2026-12-19</span>

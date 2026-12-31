@@ -1,7 +1,7 @@
 # NP Manager User Manual
 
-- Version v3.2.26
-- Updated on 2026-12-28
+- Version v3.2.27
+- Updated on 2026-12-31
 - Android 5.0 or later
 
 This guide shows you where to find each feature, how to use it and what to check along the way. Advanced features such as obfuscation, app protection and signature verification testing are listed for reference only. Make sure you have permission to modify the app and follow local laws and the app’s license terms.
@@ -30,7 +30,7 @@ NP Manager opens with two file panes side by side.
 - Use the top toolbar to change paths, search, sort, select all, show hidden files, filter, add bookmarks, go home or open Settings. The Tasks menu appears while jobs are running.
 - Tap the top-left menu button to open the sidebar with Local, Network, Bookmarks, Tools and Global sections.
 - Selecting files brings up the action bar at the bottom.
-- Use **Feature search** at the top of the sidebar to find tools, settings and file actions. For **Storage cleanup**, select a folder and start the analysis. Cleanup opens when the scan finishes.
+- Use **Feature search** in the sidebar to find tools, settings and file actions. For **Storage cleanup**, select a folder and start the analysis. Cleanup opens when the scan finishes.
 
 ### 1.2 File access methods
 
@@ -88,6 +88,8 @@ In multiple-choice dialogs with both actions, Select all checks every item on th
 - Long-press a file and choose Rename.
 - With several files selected, the same command opens batch rename.
 - If renaming fails, check for invalid characters, duplicate names in the folder and missing write access.
+
+- To remove a prefix, enable regular expressions, find `^IMG_` and leave the replacement empty. Check for duplicate names in the preview. Copy the preview or reuse the full rule set from history.
 
 ### 2.4 Deleting files and using the Recycle Bin
 
@@ -238,7 +240,21 @@ Long-press a file and open Tools.
 
 **Permanent deletion.** Both folders must be ordinary local folders. Select files present on only one side. Open the top-right menu, choose **Delete permanently** and select the side to clean up. Review the list, tap **Verify file contents** and confirm after verification. This bypasses the recycle bin and cannot be undone.
 
-**Git repositories**. Long-press one local folder → Tools → Git, or use the top menu (turn it off with Show Git in the top menu under Settings → Appearance settings). Supports cloning HTTPS repositories (for private ones enter a token or password in the “Token or password” field; the eye icon at the end of the field toggles plain-text display; the folder name is optional and defaults to the repository name without the .git suffix, and if the target already exists the error is shown in the field and the dialog stays open so you can rename it), pulling, and committing selected files and pushing. The commit form has a “Push to remote after committing” option; if the branch is not published yet you are asked whether to publish and push (setting upstream). Choosing Push from the Git menu also asks to publish and push when the current branch has no upstream. Tap or long-press a branch in the branch list to switch, create a branch from it, merge it into the current branch, publish / push it to the remote, or delete the local branch; the “Delete branch” button at the bottom lets you delete a local or remote branch (the current branch cannot be deleted; unmerged local branches require a second confirmation for force deletion), and “New branch” lets you pick a local or remote branch as the source with a filterable picker. On a merge conflict the merge is aborted automatically and a dialog lists the conflicting files so you can resolve the differences manually; diverged pulls and rejected pushes show clear messages. In History and version comparison you can view commits, tap a commit for its details (subject, body, author, email, date, short hash and changed files), and compare two versions as text; file lists in Changes, commit details and version comparison are colored by status (modified green, added/untracked blue, deleted red, renamed/copied purple, conflicted orange-red) and can be browsed as a directory tree or a list. Author details are no longer stored in app settings; they are written to Git configuration: by default into the current repository’s .git/config, and the commit form or the first merge without an identity opens a setup dialog; checking “Also save to global config (shared by all repositories)” additionally writes to the global config (the terminal home .gitconfig), so the app UI, terminal and APK MCP Git commits/merges share the same configuration (repository config takes precedence over global). Host credentials (username and token/password) are still kept in the system secure storage and never written into the repository: enter the username and token or password in the Clone/Pull/Push form and check “Securely save this host’s username and token/password”; credentials are stored per host (including port) in the system secure storage, reused automatically by Git actions in the app and by Git commands run through APK MCP (`np_termex_run`), and sent only to the matching host as a temporary request header without being written into the repository, arguments or output. Unchecking the option on a later operation clears that host’s saved credentials. On authentication failure the dialog asks you to enter the username and token or password and check the save option; update it if expired or lacking permission, then try again; publishing or deleting a remote branch also prompts for credentials in place on authentication failure. Only local folders NP Manager can read and write directly are supported, and the address cannot contain a user name, query or fragment. Requires the TermEx extension pack with Git; update it under Settings → Plugin center if missing.
+**Git repositories**. Long-press one local folder → Tools → Git, or use the top menu (turn it off with Show Git in the top menu under Settings → Appearance settings). Supports cloning HTTPS repositories (for private ones enter a token or password in the “Token or password” field; the eye icon at the end of the field toggles plain-text display; the folder name is optional and defaults to the repository name without the .git suffix, and if the target already exists the error is shown in the field and the dialog stays open so you can rename it), pulling, and committing selected files and pushing. The commit form has a “Push to remote after committing” option; if the branch is not published yet you are asked whether to publish and push (setting upstream). Choosing Push from the Git menu also asks to publish and push when the current branch has no upstream. Tap or long-press a branch in the branch list to switch, create a branch from it, merge it into the current branch, publish / push it to the remote, or delete the local branch; the “Delete branch” button at the bottom lets you delete a local or remote branch (the current branch cannot be deleted; unmerged local branches require a second confirmation for force deletion), and “New branch” lets you pick a local or remote branch as the source with a filterable picker. On a merge conflict the merge is aborted automatically and a dialog lists the conflicting files so you can resolve the differences manually; diverged pulls and rejected pushes show clear messages. In History and version comparison you can view commits, tap a commit for its details (subject, body, author, email, date, short hash and changed files), and compare two versions as text; file lists in Changes, commit details and version comparison are colored by status (modified green, added/untracked blue, deleted red, renamed/copied purple, conflicted orange-red) and can be browsed as a directory tree or a list. Author details are no longer stored in app settings; they are written to Git configuration: by default into the current repository’s .git/config, and the commit form or the first merge without an identity opens a setup dialog; checking “Also save to global config (shared by all repositories)” additionally writes to the global config (the terminal home .gitconfig), so the app UI, terminal and APK MCP Git commits/merges share the same configuration (repository config takes precedence over global). Host credentials (username and token/password) are still kept in the system secure storage and never written into the repository: enter the username and token or password in the Clone/Pull/Push form and check “Securely save this host’s username and token/password”; credentials are stored per host (including port) in the system secure storage, reused automatically by Git actions in the app and by Git commands run through APK MCP (`np_termex_run`), and sent only over HTTPS to the matching host and port as a temporary request header without being written into the repository, arguments or output. Unchecking the option on a later operation clears that host’s saved credentials. On authentication failure the dialog asks you to enter the username and token or password and check the save option; update it if expired or lacking permission, then try again; publishing or deleting a remote branch also prompts for credentials in place on authentication failure. Only local folders NP Manager can read and write directly are supported, and the HTTPS URL cannot contain a user name, query or fragment. Requires the TermEx extension pack with Git; update it under Settings → Plugin center if missing.
+
+Open Repository overview to see the branch, upstream, latest commit and changes. Tap a file for its diff. Use the plus and minus buttons to stage and unstage. Partially staged files appear in both groups. Compare before committing. Working tree commits the full working copies of selected files. Commit staged changes includes the entire index, even files you did not select.
+
+Rollback backs up selected files, including new ones, to the local Git stash by default. If sensitive files should stay out of Git’s object database, disable the backup or cancel. To recover, open the stash history, select the NP Manager rollback entry and choose Apply and restore staging. To forget credentials, open More → Saved Git accounts. HTTP in the app allows anonymous access only.
+
+Long-press a local file in a repository and choose Tools → Git, or save the file in the text editor and open Git there. Review working and staged changes separately, stage files or hunks, view history and blame. Archive entries, network copies and third-party content are excluded.
+
+Choose More → Interactive rebase on a commit to use it as the base. Tap later commits to move them or choose pick, squash, fixup or drop. This requires a clean worktree and 1 to 100 linear commits absent from local remote-tracking branches. Fetch and check publication status first. A backup branch under np-backup/ is created before rewriting. Continue or abort from conflict resolution.
+
+In-app SSH accepts ssh://user@host:port/path and user@host:org/repo.git. Save one matching SSH account in Terminal and verify its host key first. The device needs system toybox nc -U. Keep SSH secrets out of the HTTPS form. More → Submodules shows gitlinks, opens checked-out repositories and stages updated gitlinks. Git LFS pointers checks standard staged pointers and verifies size and SHA-256 in the default local cache. The UI does not fetch submodules or transfer LFS objects.
+
+Select Only for this repository in an HTTPS form to use a separate account for this URL. Repository credentials take priority over those for the same host and port. Check the username after switching scope. After stopping a transfer, check the folder and remote branch before retrying. A push may already have arrived.
+
+Open More → Resolve conflicts, choose a file and select Resolve by block. For UTF-8 text up to 256 KiB, choose either side, keep both or edit manually. A common base is available with diff3 markers. Save and stage, then continue the operation. In Reflog and commit recovery, create a branch at an earlier commit without moving the current branch or replacing local changes.
 
 **Stage a Git commit.** In a local folder, choose **Git → Initialize repository**. Existing files stay uncommitted. In **Changes**, long-press a file and choose **Stage** or **Stage by hunk or line**. Review the selection, then choose **Commit staged changes** in Git. **Unstage** keeps your edits. Rolling back discards uncommitted edits. Use **Stashes** to set work aside and **Remotes** to add or change remote URLs.
 
@@ -246,6 +262,15 @@ Long-press a file and open Tools.
 
 - **Find files and duplicates.** Search by size or compare file contents. Duplicate searches have no total size limit and only list matches. To choose which copies to keep or remove, see Storage cleanup in section 5.4.
 - **Add prefixes or recycle files.** Add filename prefixes in bulk or move `.bak` and `.tmp` files to the recycle bin. Each operation can cover up to 500 files totaling at most 64 MiB. Preview the list, select files and confirm. Changes require the file management and editing group in MCP settings. Recycling also requires the recycle bin.
+- **Grouping and naming.** Preview file groups uses headers or extensions and leaves files in place. Rename using metadata can use APK names and versions, JPEG capture dates or Markdown headings. Review the proposed names before confirming.
+
+**Built-in analysis tools.** Find these actions in Feature search and follow the file selection prompts. Basic analysis works without plugins. Extract archived files first.
+
+- **Identify file type** checks one or more file headers for extension mismatches. A ZIP header alone does not establish the subtype.
+- **Extract exceptions** reads up to the first 8 MiB of one UTF-8 Java or Android log, skipping oversized lines and invalid text.
+- **APK size analysis** shows the breakdown of one local APK or compares entry sizes and compression in two APKs. ZIP metadata does not verify content or signatures.
+
+**Location check before sharing.** NP checks JPEG headers among the first 100 items. Continuing sends the originals. If GPS fields are found, cancel, remove location data in the image editor and share the exported copy.
 
 ### 2.15 Background tasks
 
@@ -277,6 +302,16 @@ After Android mounts a removable drive, it appears in the sidebar, even if read-
 For example, choose the e-book reader for a novel’s shortcut and keep TXT files opening in the editor from the file list. The action applies only to this shortcut.
 
 Recreate the shortcut after moving or renaming the file. Network files need the saved connection. Shortcuts cannot run remote scripts directly.
+
+### 2.18 Folder backup
+
+The menu entry is visible by default. To hide it, turn off **Show folder backup in the top-right menu** under Settings → Appearance settings. You can still open Folder backup through Feature search. Scheduled backups continue to run.
+
+1. Add an SMB or WebDAV connection. In the main menu open Folder backup and create a backup. Choose a local folder and an existing remote folder. Include the share name for SMB.
+2. Separate exclusions with commas, e.g. `*.tmp,*.bak`. Run manually, every six hours or daily. You can require Wi-Fi and limit automatic runs to charging periods.
+3. Choose Preview backup to review uploads, separate versions and exclusions, then save and back up. Uploads are one-way. Different contents under the same name are saved separately. Deleting local files or removing the task keeps remote copies.
+
+The quick check skips backed-up files by size and modification time. Choose Verify contents to read and compare both copies without writing to the server. This may use substantial data. Review the result before choosing Back up differences.
 
 ## 3. APK tools
 
@@ -411,6 +446,8 @@ Tap a text file or long-press a file and choose Edit text.
 - Convert between Java and Smali.
 - Other tools include import, export, statistics, automatic drafts, magnification, guides and symbol input.
 
+- In Markdown, use `[[Note]]` to link a note or `![[Note]]` to embed it. For a flowchart, label a fenced block `mermaid` and enter `graph LR` followed by `A --> B` on the next line. Preview offline and check diagrams and cross-document headings after export.
+
 ### 4.2 Hex editor
 
 Long-press a file and choose Hex edit.
@@ -463,6 +500,8 @@ The function view links positions across pseudocode, assembly and the control fl
 3. The constants page shows and edits Dart AOT string constants. The references page lists call sites and object pool entries; tap one to jump there, and step through them with the bottom reference bar. Only strings marked Edit can be changed. Keep the encoding and byte length, avoid control characters and duplicate constants. All references to the string are affected. Hash lookups may change, so test on a copy first.
 
 Available details depend on the snapshot version and remaining symbols. If the instruction table cannot be parsed, the ELF index is still available.
+
+Filter by Dart file path or class, then find a function. Use the call tree to inspect callers and callees. Jump from pseudocode to assembly to check arguments and branches. Export an index for lookup or a Dart skeleton for structure. The skeleton cannot recover original source code.
 
 ### 4.6 Viewing and editing images
 
@@ -672,6 +711,7 @@ Open Tools in the sidebar. Use Tool center to choose which tools appear there.
 
 | Tool | Purpose |
 | --- | --- |
+| Gallery | Browse photos and videos by capture date and manage albums. See 5.17. |
 | App Management | Manage installed apps and extract APKs. |
 | Toolbox | Open common file and encoding utilities. |
 | APK MCP | Let an AI assistant inspect, analyze or process APKs through an MCP client. Enable groups for file transfer, storage analysis, folder comparison, batch tasks, the Python extension pack and browser actions as needed. |
@@ -911,7 +951,7 @@ In local and SSH terminals, use font settings to import a TTF or OTF file. A fai
 
 **Through APK MCP**, the client calls the same interpreter with `np_python_run`. A missing or untrusted extension pack returns `PYTHON_UNAVAILABLE`; install or update the Python extension pack in terminal settings first. If the tool is missing, enable Shell and Python under APK MCP → Settings → Tool groups, then refresh the client’s tool list. This also enables shell command tools.
 
-**Git via APK MCP**: use `np_termex_run` with `program="git"` and `args=["-C","/sdcard/My Repo","status","--short"]`. Replace the path with a local repository accessible to the app. Set `confirm=true` only with explicit approval for each command. Use preconfigured credentials for remotes: credentials saved in the app’s Git form with “Securely save this host’s username and token” are reused automatically for the matching host by `np_termex_run` (sent only to that host as a temporary request header, never written to arguments, files or output). For Git in the terminal or pure command-line use, run `git config --global credential.helper store` in the terminal home directory and place one `https://<username>:<token>@host` line per host in `~/.git-credentials` (mode 0600), or add an `http.<url>.extraHeader` entry to `~/.gitconfig`. Never put tokens in arguments, URLs or logs; `--password=`, `--token=` and separate-value forms are rejected (`INVALID_ARGUMENT`) with configuration guidance. When credentials are missing or invalid, Git commands return `ok=true` and a non-zero `exitCode` with `data.credentialRequired=true` and `data.credentialHint`. For repositories on shared storage such as `/sdcard`, Git may report dubious ownership because the directory belongs to another UID (especially when pushing to a local bare repository); keep repositories under app-private storage or set `safe.directory` in the terminal home Git config. If an older TermEx pack lacks Git (`TERMEX_UNAVAILABLE`), update it in terminal settings.
+**Git via APK MCP**: use `np_termex_run` with `program="git"` and `args=["-C","/sdcard/My Repo","status","--short"]`. Replace the path with a local repository accessible to the app. Set `confirm=true` only with explicit approval for each command. Save credentials in the Git form and use an HTTPS URL or HTTPS remote. Only `clone`, `fetch`, `pull`, `push` and `ls-remote` reuse saved credentials, scoped to the HTTPS host and port. Run the command directly or after `-C <directory>`. HTTP receives no app-saved credentials. Never put tokens in arguments, URLs or logs; `--password=`, `--token=` and separate-value forms are rejected (`INVALID_ARGUMENT`) with configuration guidance. When credentials are missing or invalid, Git commands return `ok=true` and a non-zero `exitCode` with `data.credentialRequired=true` and `data.credentialHint`. For repositories on shared storage such as `/sdcard`, Git may report dubious ownership because the directory belongs to another UID (especially when pushing to a local bare repository); keep repositories under app-private storage or set `safe.directory` in the terminal home Git config. If an older TermEx pack lacks Git (`TERMEX_UNAVAILABLE`), update it in terminal settings. Automatic reuse requires one identified HTTPS target. Use `-C` with an absolute directory for named remotes. Unknown options and multiple targets skip automatic credentials. Authenticated commands using app credentials disable hooks and redirects.
 
 **Terminal plugins via MCP**
 
@@ -1116,29 +1156,49 @@ For long operations add `"async":true` and save the returned `jobId`. If the con
 
 **Refresh and sort.** Pull down in Plugin center to refresh. Tap Sort to order by name, package, installation date or last update. Open an installed plugin and expand **Plugin information** or **Permissions and signature**. The store description and usage guide appear when available. You can also uninstall an installed plugin from its store page.
 
-**Five optional plugins.** Check the store for availability. Enable each plugin in Plugin center after installing it.
+#### Enhancement models
 
+Open **Tool center → Plugin center → ⋮ → Enhancement models**, or search for **Enhancement models** in **Feature search** in the sidebar.
+
+- View local models and models exposed by enabled plugins. Filter by installed, update available or processing to check storage use and progress.
+- Tap the main button or open the model’s menu. Download, update, import, delete and settings depend on the plugin. For imports, choose a compatible package as described in the plugin guide.
+- If a model for 离线抠图 or 选图检索 is missing, check that the plugin is installed and enabled, then check its version. If only settings are available, manage the model there.
+
+**Optional plugins.** Check the store for availability. Enable each plugin in Plugin center after installing it.
+
+Long-press a file or select several, then open Plugins. Available actions depend on the file type.
+
+- **选图检索**　The Visual Search plugin uses Chinese descriptions to find pictures or scenes in the first 18 seconds of an MP4. Import the model first. Video search also requires FFmpeg.
+- **离线抠图**　The Offline Cutout plugin extracts the foreground after model import. Refine edges manually and save a transparent PNG copy.
+- **图片放大 3 倍**　The 3× Image Upscaler plugin compares standard resizing with optional model enhancement and saves a PNG copy.
+- **短录音降噪**　The Short Recording Denoiser plugin lets you compare original and processed audio and save a mono WAV copy. Requires FFmpeg.
+- **段落检索**　The Passage Search plugin finds keywords in selected UTF-8 text files. Import an optional model for semantic search in Chinese.
+- **文件类型识别**　The File Type Identification plugin reads file headers offline. An optional Magika model suggests types for small files.
+- **APK 对比解读**　The APK Comparison plugin breaks down one APK by size or compares entry sizes and compression methods across two APKs to explain size changes.
+- **日志归组与解读**　The Log Analysis plugin groups repeated Java and Kotlin exceptions across files and shows likely causes, troubleshooting tips and original lines.
 - **DeepSeek Translate.** Enable the plugin and enter your API key in its settings. Tap **Translate** on selected text or **Automatic translation** for AXML or ARSC resources. Choose DeepSeek below the dictionaries. If missing, check whether plugins are paused and the engine is enabled under **Visible actions**. Online requests send text to DeepSeek and are billed by usage. From plugin version 1.0.1, a single short label such as “Save” can reuse a translation for 10 minutes without a new request if the text and language direction match. Saving or deleting the key or ending the plugin process clears the cache.
-- **Offline OCR.** Long-press an image or PDF and choose **Plugins → Offline OCR**. Copy the recognized Chinese or English text or save it as TXT or a searchable PDF.
-- **Offline subtitles.** Install the FFmpeg extension. Long-press audio or video, tap **Plugins** and choose SRT, VTT, LRC or multiple formats. For speech and English songs, import the Vosk ZIP for your language without extracting it. In plugin 1.3.0 or later, choose Mandarin and enable song mode to switch to SenseVoiceSmall. Download `model.int8.onnx` (about 228 MiB), then import the ONNX model in the plugin. Import once for offline reuse. Keep the plugin in the foreground during recognition and review the result before saving.
+- **Offline OCR.** Long-press an image or PDF and choose **Plugins → Offline OCR**. Copy the recognized Chinese or English text or save it as TXT or a searchable PDF. Offline OCR now recognizes selected regions in images and PDF pages, masks sensitive details in screenshots and improves recognition of mixed Chinese, English and digits. Version 1.3.1 shows built-in model versions and storage use.
+- **Offline subtitles.** Install the FFmpeg extension. Long-press audio or video, tap **Plugins** and choose SRT, VTT, LRC or multiple formats. For speech and English songs, import the Vosk ZIP for your language without extracting it. In plugin 1.3.0 or later, choose Mandarin and enable song mode to switch to SenseVoiceSmall. Download `model.int8.onnx` (about 228 MiB), then import the ONNX model in the plugin. Import once for offline reuse. Keep the plugin in the foreground during recognition and review the result before saving. Offline Subtitles 1.3.1 lets you import and remove individual speech models in plugin settings.
 - **Resource QA.** Select **Check resource folder** in Tool center and choose the Android project’s `res` folder. Alternatively, long-press XML or ZIP files and start the check under Plugins. Review missing or empty translations and placeholder errors, then export a JSON report.
 - **Node.js terminal.** Requires Android 11 or later. Allow `node` and `npm` separately under **Manage permissions** in plugin details. Open a new local terminal and run `node -v` and `npm -v` to verify the installation.
 
 **Publishing agreement.** Read and accept the agreement for each submission or update. Confirm your distribution rights and disclose permissions, network use and data handling. Cracking, bypassing licensing or payment, account theft, malware and unauthorized data collection are prohibited. NP records the accepting account, time and version of the agreement. Administrators must have permission and accept for each APK. Submissions remain subject to review, rejection or removal.
 
-**Signing terminal plugins.** Sign the APK with your own key. One APK can include several commands and native tools for multiple architectures. Keep the package name and signing key and increase versionCode for updates. Both official and third-party market plugins run under their own Android identities. Users authorize each command separately. Only extensions loaded directly by NP require the NP signature.
+**Signing terminal plugins.** Sign the APK with your own key. One APK can include several commands and native tools for multiple architectures. Keep the package name and signing key and increase versionCode for updates. Both official and third-party market plugins run under their own Android identities. Commands require user authorization. Only extensions loaded directly by NP require the NP signature.
 
-**Third-party terminal commands.** Enable the plugin, then open **Manage permissions** in its details and authorize each local terminal command. Open a new local terminal and try nphello hello | npupper with the sample. Commands run under the plugin’s own permissions. Use pipes or redirection for files. Never send secrets through arguments or standard input. Tap again to revoke access and grant it again after updates. SSH and Linux guests are excluded. See 终端插件.md in the SDK. If the system blocks startup, tap the notification to return to NP, approve the prompt and wait for the command to continue.
+**Third-party terminal commands.** Enable the plugin, then open **Manage permissions** in its details to grant terminal and MCP access separately. Or tap **Enable all** in either view and review the list to grant both access to visible commands. Hidden commands and Android file permissions stay unchanged. Open a new local terminal and try nphello hello | npupper with the sample. Commands run under the plugin’s own permissions. Use pipes or redirection for files. Never send secrets through arguments or standard input. Tap again to revoke access and grant it again after updates. SSH and Linux guests are excluded. See 终端插件.md in the SDK. If the system blocks startup, tap the notification to return to NP, approve the prompt and wait for the command to continue.
 
 **Working directory.** With the plugin’s own storage permission, supported plugins can follow the current directory in a local terminal. In a readable shared folder try `npcopy a.txt b.txt`. Each call uses the new folder after cd. Private NP directories are excluded. Without access use pipes or absolute paths where supported.
 
-**Full access (Android 11+).** For a terminal plugin declaring All files access, tap Full access in its details or the initial command prompt. Verify the app in Android settings and turn on access. Enable the command separately in NP. The file sample accepts absolute paths, e.g. npcopy /sdcard/Download/a.txt /sdcard/Download/b.txt. It refuses to overwrite existing files. Run npcopy --access to check.
+**Full access (Android 11+).** For a terminal plugin declaring All files access, tap the all-files setting in its details or File permissions in the command prompt. Verify the app in Android settings and turn on access. Enable the command separately in NP. The file sample accepts absolute paths, e.g. npcopy /sdcard/Download/a.txt /sdcard/Download/b.txt. It refuses to overwrite existing files. Run npcopy --access to check.
 
-Only trust apps you know. The whole plugin can read, change, delete or upload shared files even when no command runs. Disabling it, revoking a command or updating does not revoke Android access. Open Full access in plugin details to turn it off in system settings. This grants no access to other apps’ private directories, Root or Shizuku.
+Only trust apps you know. The whole plugin can read, change, delete or upload shared files even when no command runs. Disabling it, revoking a command or updating does not revoke Android access. Open the all-files setting in plugin details to turn it off in system settings. This grants no access to other apps’ private directories, Root or Shizuku.
 
 **Share a specific folder.** Enable the plugin, then open its details → **Manage permissions → Share NP file access**. Choose a supported action or local terminal command and a local or configured network folder. Selecting a file only shares that file. Folder grants are separate and do not apply to text selections, translation, plugin settings or MCP calls.
 
-- Access defaults to read-only. Allow file creation or deletion only as needed. Access includes subfolders and deletion cannot be undone. Prefer a working folder. Sharing a whole volume excludes `Android/data` and `Android/obb`. Select restricted folders separately. NP must already have access.
+- Access defaults to read-only. You can separately allow creating files, creating folders, appending to existing files and deleting files. Access includes subfolders and deletion cannot be undone. Prefer a working folder. Sharing a whole volume excludes `Android/data` and `Android/obb`. Select restricted folders separately. NP must already have access.
+- A plugin can create folders one level at a time, create a log and append entries without repeated prompts. Appending changes existing files and is available only for regular files on ordinary local storage. Grant it only to trusted plugins. To add permissions, revoke the previous grant and grant access again.
+- A persistent folder grant lets a plugin keep writing logs beyond five minutes. The channel closes when the plugin returns, the host is destroyed or the local terminal command ends. One-time folder access, selected file inputs and outputs sent to NP for saving still expire after five minutes.
 - A one-time grant covers the next call to that action within 5 minutes. For repeated use, select **Allow until disabled or updated**. Tap **Revoke** next to a grant in **Manage permissions** to withdraw it. Manage the plugin’s Android permissions separately.
 - For example, a converter can read originals and create new files without permission to delete. NP refreshes the file list after saving results. Automatic refresh after using the system Save as dialog requires plugin support.
 
@@ -1278,7 +1338,9 @@ Check the package, languages and text count before sharing. NP sends the texts a
 
 **Protecting originals**. Save as preserves existing files. Ordinary local files may offer Source folder. Android 8 and later may offer a separate confirmation to back up and replace one fully read original with a matching extension. An existing .bak or changed original stops replacement. Use Save as instead. NP can offer signing for recognized APKs saved to the source folder. Only modify files you are authorized to change. Never share signing keys with plugins.
 
-**Add a file action to Tool Center**. In plugin details open Show entries. Enable the APK, Plugins or Open with action, check Also show in Tool Center and confirm. Try APK information in File workshop. Long-press the action under Third-party plugins in Tool Center to add it to the sidebar or desktop. Select files and confirm read access each time. Clearing the second checkbox leaves the original menu action available. Editing a document still requires a selection in the editor.
+**Image and video plugins**. Long-press the image preview or open the video player’s More menu, then choose Plugins to process the current file. Enable the plugin in Plugin Center first. Supported preview entries are checked by default. In plugin details, open Visible actions to turn off the file menu, image preview or video player independently. Confirm to save. Turning off the action itself hides it everywhere.
+
+**Add a file action to Tool Center**. In plugin details open Visible actions. Enable the APK, Plugins or Open with action, check Also show in Tool Center and confirm. Try APK information in File workshop. Long-press the action under Third-party plugins in Tool Center to add it to the sidebar or desktop. Select files and confirm read access each time. Clearing Also show in Tool Center leaves the original menu action available. Editing a document still requires a selection in the editor.
 
 **Copy reports and troubleshoot**. In File workshop 1.1, choose Copy all before saving APK information. Text previews show up to 32 KiB. Truncated or filtered previews cannot be copied in full. Updated plugins can report input, limit, read or processing errors. Copy diagnostics from the error dialog or long-press an entry in the optional call history. Diagnostics contain the package, action ID, entry, file count and status without file names, paths or contents.
 
@@ -1310,6 +1372,12 @@ The kit includes Chinese guides `快速入门.md` (quick start), `调试与排�
 
 Publish with your own applicationId, increasing versionCode and release key. Check the certificate SHA-256 with `apksigner verify --print-certs plugin.apk`. Publish the fingerprint, permissions and data use. No NP key is required. Never share keys or passwords with AI.
 
+### 5.17 Gallery
+
+Open Gallery in Tool center. Photos and videos are grouped by capture date by default. Jump to a year or month, pinch to resize the grid or use search and favorites. Long-press a file to select several items for batch actions or locate the original.
+
+Pin or hide albums in Albums. Hiding removes an album from the list and leaves its files in place. Choose Restore hidden albums to show it again. Set a photo as its album cover or restore the default cover.
+
 ## 6. Settings
 
 Open Sidebar → Global → Settings or use Settings in the main screen’s top menu.
@@ -1337,9 +1405,14 @@ Chinese, English, Portuguese, Russian, Turkish, Vietnamese, Finnish, Japanese, K
 - Show folder aliases.
 - Show custom folder badges.
 - Show Git in the top menu: when off, the top menu no longer offers Git, but Git repositories can still be opened from the folder tools. See 2.14.
+- **Show folder backup in the top-right menu** — Enabled by default. Turning it off only hides the menu entry. See 2.18.
 - Adjust the bottom toolbar’s lower margin.
 - Show bookmarks in the sidebar: when enabled, tap Bookmarks in the sidebar to expand or collapse the list; swiping up from the bottom toolbar still opens the complete bookmarks panel.
 - Items hidden in NP lets you restore multiple items at once. See 2.7.
+
+In either glass theme, choose a material preset before adjusting gradients and opacity. Check text contrast in light and dark modes. The launcher icon defaults to the light style and retains existing theme preferences.
+
+In Settings, open Sidebar shortcut positions. Place Feature search, Smart folders and the file basket independently at the top of the sidebar or in the Tools section. For shortcuts in Tools, use Tool center to show or hide them and drag to reorder.
 
 ### 6.3 Network storage
 

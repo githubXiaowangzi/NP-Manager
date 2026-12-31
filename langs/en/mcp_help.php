@@ -956,7 +956,7 @@
                 </div>
                 <div class="tool-item">
                     <div class="tool-name">np_termex_run</div>
-                    <div class="tool-desc">Run Bash, BusyBox or Git with your approval. Update TermEx if Git is missing.</div>
+                    <div class="tool-desc">Run Bash, BusyBox or Git with approval. Git uses one saved account for an identified HTTPS target, preferring the repository account. Update TermEx if Git is missing.</div>
                     <span class="tool-tag destructive">Write</span>
                     <details><summary>Usage and errors</summary>Keep passwords and tokens out of arguments. Git can reuse host credentials saved securely in the repository form.</details>
                     <span class="tool-birth">2026-12-19</span>
